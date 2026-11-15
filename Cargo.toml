@@ -36,7 +36,7 @@ exclude = ["rust", "third_party"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-license = "Apache-2.0"
+license = "MIT"
 repository = "https://github.com/bfxh/ADV"
 
 [workspace.lints.rust]
@@ -83,3 +83,18 @@ strip = "symbols"
 # 注：panic=abort 与 catch_unwind 互斥（RESEARCH X8 调和方案）——默认档放弃 unwind 隔离，
 # 不可信输入隔离走 worker 进程池（M6 沙箱里程碑落实）。profile.test/dev 自动豁免。
 codegen-units = 1
+
+# 构建缓存（2026-10-25，与 fmnr / deepseek-recipe 同一套）
+# 只设了 [profile.release]，dev/test 走默认 debug = 2，target 会按源码规模数倍膨胀。
+# 依赖不带调试信息；本仓库 crate 保留行号级，backtrace 仍有 file:line。
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.test]
+debug = 1
+
+[profile.test.package."*"]
+debug = false
