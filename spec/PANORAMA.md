@@ -151,8 +151,8 @@ ROUNDLOG 由 bench/log_round.py 自 S38 起追加，但 **S54-S71 十八轮未�
 
 ## 五、现状坐标（2026-09-14 @ v2.56.0）
 
-**工具面 81/14 组**（selftest 口径）：appaudit(3) sys(6) attack(6) engine(2) fs(4) game(2)
-guard(4) ide(23) learn(1) meta(3) metrics(3) ops(7) scan(14) search(3)。
+**工具面 90/15 组**（selftest 口径）：appaudit(3) sys(6) attack(9) engine(2) fs(4) game(2)
+guard(4) hub(6) ide(23) learn(1) meta(3) metrics(3) ops(7) scan(14) search(3)。
 
 **Rust 原生化进度**：24 个工具已薄壳化（含 S148/S149 的 sys 域六件）(fs_write、
 search 双件 code_search/code_semantic、scan 六件 bug_scan/std_check/ui_check/
@@ -226,7 +226,7 @@ engine_query 34-52→25ms（预算 15s，余量 300 倍）；内存基线 27.8MB
 Δ+0.1MB 无泄漏信号（bench/s94_perf.py 留档滚动历史）；架构健康复核无上帝对象
 （tools 最大 lsp.py 705 行，rust 最大 pyast.rs 2989=解析器合理单体）。
 
-**部署拓扑**：开发仓 `D:\开发\unified-rx-mcp`（GitHub bfxh/unified-rx-mcp）→
+**部署拓扑**：开发仓 `D:\开发\ADV`（GitHub bfxh/ADV）→
 稳定克隆 `D:\rj\MCP`（origin 指开发仓，git ff 同步）→ 宿主 config.json mcpServers
 unified_rx 条目（`python -X utf8 D:\rj\MCP\server.py`，沙盒 `D:\开发;D:\rj\MCP`，
 PYTHONUTF8=1）→ Yan Agent GUI 实测 57 工具连接成功。
@@ -315,3 +315,5 @@ H1 口径已校正为"解决率增益+可核验性"，非"省 token"）。
 | README.md / spec/README.md | 项目定位 / 工具契约（早期口径，工具数以 selftest 为准） | 对外介绍 / 契约速查 |
 | skills/*.md | 12 域工具使用契约（含 S80+ 契约变化注记） | 写工具调用前 |
 | workflow.md | 每轮流程（圈定→对照→实现→双绿→文档→PR→同步） | 每轮开工前 |
+| PLAYBOOKS.md | 场景族（playbook）设计：种子文档批判分析 + 字段映射 + 开源对标 + 三档待办 | 讨论场景编排/族层施工前必读 |
+| HUB.md | 平台层设计：MCP 第二协议通道（网页）+ 团队多用户 + **防骗验证体系**（平台跑↔直跑对拍九道机制） | 平台层/网页控制台施工前必读 |

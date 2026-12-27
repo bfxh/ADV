@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>ADV 平台</title>
+<style>
+:root { --b:#24292f; --bd:#d0d7de; --muted:#57606a; --link:#0969da; --ok:#1a7f37; --bad:#cf222e; --warn:#9a6700; }
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.55 -apple-system,"Segoe UI","Noto Sans CJK SC",sans-serif; color:#1f2328; background:#f6f8fa; }
+header { background:var(--b); color:#fff; padding:10px 18px; display:flex; gap:14px; align-items:center; }
+header b { font-size:16px; }
+.pill { border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:1px 10px; font-size:12px; }
+.pill.red { background:#82071e; border-color:#82071e; }
+main { max-width:1080px; margin:16px auto; padding:0 16px; display:grid; grid-template-columns:340px 1fr; gap:16px; }
+.card { background:#fff; border:1px solid var(--bd); border-radius:6px; }
+.card h3 { margin:0; padding:10px 14px; border-bottom:1px solid var(--bd); font-size:14px; }
+.item { padding:10px 14px; border-bottom:1px solid #eaeef2; }
+.item:last-child { border-bottom:0; }
+.muted { color:var(--muted); font-size:12px; }
+button { background:#1f883d; color:#fff; border:0; border-radius:6px; padding:4px 12px; cursor:pointer; font-size:12px; }
+button.ghost { background:#f6f8fa; color:#1f2328; border:1px solid var(--bd); }
+button:disabled { opacity:.5; cursor:default; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td { text-align:left; padding:7px 10px; border-bottom:1px solid #eaeef2; }
+th { color:var(--muted); font-weight:600; background:#f6f8fa; }
+.v-green { color:var(--ok); font-weight:600; } .v-red { color:var(--bad); font-weight:600; }
+.v-green_with_skips { color:var(--warn); font-weight:600; }
+pre { background:#f6f8fa; border:1px solid var(--bd); border-radius:6px; padding:10px; overflow:auto; font-size:12px; }
+#banner { display:none; background:#fff8c5; border:1px solid #d4a72c; color:#4d2d00; padding:8px 14px; margin:0 16px; border-radius:6px; }
+input { border:1px solid var(--bd); border-radius:6px; padding:4px 8px; font-size:12px; width:100%; }
+.row { display:flex; gap:8px; align-items:center; }
+.ovl { display:none; position:fixed; inset:0; background:rgba(31,35,40,.55); z-index:9;
+       align-items:center; justify-content:center; }
+.ovl.show { display:flex; }
+select { border:1px solid var(--bd); border-radius:6px; padding:4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <b>ADV 平台</b>
+  <span class="pill" id="inst">实例 …</span>
+  <span class="pill" id="ver">v…</span>
+  <span class="pill" id="chain">链 …</span>
+  <span style="flex:1"></span>
+  <span id="who" style="color:#c9d1d9;font-size:12px"></span>
+  <button class="ghost" id="ubtn" style="display:none" onclick="users()">用户</button>
+  <button class="ghost" onclick="logout()">退出</button>
+</header>
+<div id="banner"></div>
+<main>
+  <section class="card">
+    <h3>管线</h3>
+    <div id="pipes" class="muted" style="padding:10px 14px">加载中…</div>
+  </section>
+  <section>
+    <div class="card" style="margin-bottom:16px">
+      <h3>运行账本（尾 20）<button class="ghost" style="float:right" onclick="load()">刷新</button></h3>
+      <div id="runs">加载中…</div>
+    </div>
+    <div class="card">
+      <h3>运行详情</h3>
+      <div id="detail" class="muted" style="padding:10px 14px">点上方一行查看（判定 / 封条 / 指纹 / 独立复核命令）。</div>
+      <div style="padding:0 14px 12px">
+        <button class="ghost" onclick="live()">实时日志</button>
+        <span class="muted" id="livestate"></span>
+      </div>
+      <pre id="live" style="margin:0 14px 12px; display:none; max-height:280px"></pre>
+    </div>
+  </section>
+</main>
+<div id="login" class="ovl">
+  <div class="card" style="width:340px">
+    <h3>登录（团队身份）</h3>
+    <div class="item"><label class="muted" for="lu">用户名</label><input id="lu" /></div>
+    <div class="item"><label class="muted" for="lt">令牌</label><input id="lt" type="password" /></div>
+    <div class="item"><button onclick="doLogin()">登录</button> <span class="v-red" id="lerr"></span></div>
+    <div class="item muted">首跑 admin 令牌只在服务端 stderr 打印一次；admin 可用「用户」面板给成员发新令牌。</div>
+  </div>
+</div>
+<div id="users" class="ovl">
+  <div class="card" style="width:460px">
+    <h3>用户管理（admin）<button class="ghost" style="float:right" onclick="hide('users')">关闭</button></h3>
+    <div id="ulist" class="item muted">加载中…</div>
+    <div class="item">
+      <label class="muted" for="un">新用户（小写字母/数字/_/-，2..32 位）</label>
+      <div class="row" style="margin-top:6px">
+        <input id="un" style="flex:1" />
+        <select id="ur" class="ghost"><option>viewer</option><option>operator</option><option>admin</option></select>
+        <button onclick="addUser()">创建</button>
+      </div>
+      <div class="muted" id="ntok"></div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let PIPES = [];
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  return r.json();
+}
+
+async function load() {
+  const rr = await fetch('/api/runs?limit=20');
+  if (rr.status === 401) { $('login').classList.add('show'); $('who').textContent = ''; return; }
+  $('login').classList.remove('show');
+  const st = await api('/api/status');
+  ME = st;
+  $('who').textContent = (st.user || '') + (st.role ? ' · ' + st.role : '');
+  $('ubtn').style.display = st.role === 'admin' ? '' : 'none';
+  $('inst').textContent = st.instance === 'stable' ? '稳定版' : '开发版';
+  $('ver').textContent = 'v' + st.version;
+  const c = st.chain || {};
+  $('chain').textContent = c.ok ? `链 OK (${c.count})` : '链 断';
+  if (st.degraded) {
+    $('banner').style.display = 'block';
+    $('banner').textContent = 'degraded：' + (st.degraded_reasons || []).join('；');
+  } else { $('banner').style.display = 'none'; }
+
+  const p = await api('/api/pipelines');
+  PIPES = p.pipelines || [];
+  $('pipes').innerHTML = PIPES.map(m =>
+    `<div class="item"><div class="row"><b>${esc(m.title)}</b></div>
+     <div class="muted">${esc(m.id)} · ${esc(m.resource_class)} · ${esc(m.when)}</div>
+     <div class="row" style="margin-top:6px">
+       <button onclick="run('${esc(m.id)}')">运行</button>
+       <span class="muted">${esc((m.steps||[]).join(' → '))}</span>
+     </div></div>`).join('') +
+    (Object.keys(p.invalid || {}).length ? `<div class="item v-red">非法 manifest：${esc(JSON.stringify(p.invalid))}</div>` : '');
+
+  const r = await rr.json();
+  const rows = r.runs || [];
+  $('runs').innerHTML = rows.length ? `<table><thead><tr><th>运行</th><th>管线</th><th>判定</th><th>actor</th><th>时间</th></tr></thead><tbody>` +
+    rows.map(x => `<tr style="cursor:pointer" onclick="detail('${esc(x.id)}')">
+      <td>${esc(x.id)}</td><td>${esc(x.pipeline)}</td>
+      <td class="v-${esc(x.verdict || '')}">${esc(x.verdict || '(进行中)')}</td>
+      <td class="muted">${esc(x.actor)}</td>
+      <td class="muted">${new Date((x.ts||0)*1000).toLocaleString()}</td></tr>`).join('') +
+    '</tbody></table>' : '<div class="muted" style="padding:10px 14px">暂无运行。</div>';
+}
+
+async function run(pid) {
+  const r = await api('/api/runs', { method:'POST', headers: { 'Content-Type':'application/json' },
+    body: JSON.stringify({ pipeline: pid }) });
+  if (!r.ok) { alert('失败：' + (r.error || JSON.stringify(r).slice(0,200))); }
+  load();
+}
+
+async function detail(id) {
+  curRun = id;
+  if (es) { es.close(); es = null; }
+  $('live').style.display = 'none'; $('livestate').textContent = '';
+  const d = await api('/api/runs/' + encodeURIComponent(id));
+  if (!d.ok) { $('detail').textContent = d.error; return; }
+  const x = d.run, fp = x.fingerprint || {};
+  $('detail').innerHTML = `
+    <div class="item"><b>${esc(x.id)}</b> <span class="v-${esc(x.verdict||'')}">${esc(x.verdict||'进行中')}</span></div>
+    <div class="item muted">管线 ${esc(x.pipeline)} · actor ${esc(x.actor)} · seal <code>${esc((x.seal||'').slice(0,16))}…</code></div>
+    <div class="item"><div class="muted">指纹</div><pre>${esc(JSON.stringify(fp, null, 1))}</pre></div>
+    <div class="item"><div class="muted">步骤</div><pre>${esc(JSON.stringify(x.steps||[], null, 1))}</pre></div>
+    <div class="item"><div class="muted">独立复核（how_to_verify）</div><pre>${esc((d.how_to_verify||[]).join('\n'))}</pre></div>`;
+}
+
+let es = null, curRun = null, ME = null;
+
+function hide(id) { $(id).classList.remove('show'); }
+
+async function doLogin() {
+  const r = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ user: $('lu').value.trim(), token: $('lt').value.trim() }) });
+  const d = await r.json();
+  if (!r.ok) { $('lerr').textContent = d.error || '登录失败'; return; }
+  $('lerr').textContent = ''; $('lt').value = ''; load();
+}
+
+async function logout() { await fetch('/api/logout', { method:'POST' }); ME = null; location.reload(); }
+
+async function users() {
+  const r = await fetch('/api/users'); const d = await r.json();
+  if (!r.ok) { alert(d.error || '需要 admin'); return; }
+  $('ulist').innerHTML = (d.users || []).map(u =>
+    `<div class="row" style="padding:3px 0"><b style="flex:1">${esc(u.name)}</b>
+     <span class="muted">${esc(u.role)}</span>
+     <button class="ghost" onclick="delUser('${esc(u.name)}')">删</button></div>`).join('');
+  $('users').classList.add('show');
+}
+
+async function addUser() {
+  const r = await fetch('/api/users', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ name: $('un').value.trim(), role: $('ur').value }) });
+  const d = await r.json();
+  $('ntok').textContent = d.ok
+    ? `已创建 ${d.name}（${d.role}）——一次性令牌：${d.token}（只显示这一次，请立即保存）`
+    : (d.error || '创建失败');
+  if (d.ok) { $('un').value = ''; users(); }
+}
+
+async function delUser(name) {
+  if (!confirm('删除用户 ' + name + '？')) return;
+  const r = await fetch('/api/users/' + encodeURIComponent(name), { method:'DELETE' });
+  const d = await r.json();
+  if (!d.ok) alert(d.error || '删除失败');
+  users();
+}
+
+function live() {
+  if (!curRun) { alert('先点一行运行'); return; }
+  if (es) { es.close(); es = null; }
+  const box = $('live');
+  box.style.display = 'block'; box.textContent = '';
+  $('livestate').textContent = '连接中…';
+  es = new EventSource('/api/stream?run=' + encodeURIComponent(curRun));
+  es.addEventListener('log', ev => {
+    const d = JSON.parse(ev.data);
+    box.textContent += '[' + d.step + '/' + d.stream + '] ' + d.text;
+    box.scrollTop = box.scrollHeight;
+  });
+  es.addEventListener('done', ev => {
+    const d = JSON.parse(ev.data);
+    box.textContent += '\n[done] ' + d.verdict;
+    $('livestate').textContent = '已结束';
+    if (es) { es.close(); es = null; }
+  });
+  es.onerror = () => {
+    $('livestate').textContent = '连接断开';
+    if (es) { es.close(); es = null; }
+  };
+}
+
+load();
+setInterval(load, 5000);
+</script>
+</body>
+</html>

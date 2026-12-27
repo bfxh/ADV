@@ -6,6 +6,7 @@ extend-exclude = [
   "bench/results",             # 跑批产物（SWE 语料里的 np.arange 等是代码原文）
   "bench/manual_snaps",        # 合成语料（故意写坏）
   "bench/manual_review_pack.txt",  # 生成的评审包
+  "spec/branch-prune.json",    # 生成的分支删除台账：40 位十六进制 sha 串会被判成错词
 ]
 
 [default.extend-words]
@@ -29,3 +30,4 @@ extend-exclude = [
 "Ue" = "Ue"           # 高熵测试密钥串片段（…nT8yUe）
 "unparseable" = "unparseable"  # 合法英文拼法（typos 词典只认 unparsable——误报）
 "appliable" = "appliable"      # swe_p3/UPGRADE 的输出列名（历史报告同口径；改=动输出契约/失真历史）
+"sav" = "sav"                  # S191 存档规则的 token 子串（覆盖 save/.sav/SaveData——故意取前缀）

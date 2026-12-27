@@ -3,6 +3,12 @@
  "entries": [
   {
    "file": "conftest.py",
+   "sink": ".open",
+   "count": 1,
+   "why": "S212 stall 护栏的转储文件。为什么交裸 fd 而不是文件对象：CI 的 Python 3.11 矩阵上，给 faulthandler 传我们持有的 Python 文本写对象会与主线程并发写同一缓冲对象，内层 pytest 进程直接 access violation（rc=0xC0000005，崩在 pytest 终端报告阶段）；裸 fd 由 C 层直写、不经 Python 写对象，且关闭前先 cancel 停表。路径来源只有两处：默认落临时目录下固定名，或 env UNIFIED_RX_TEST_STALL_LOG 且已被 realpath+commonpath 钳制在临时目录内（越界即拒绝并关护栏，见 conftest._bounded_stall_log）；mode 0o600、内容只有线程栈；env 由操作者/CI 提供，非远程输入（S212 人工确认）"
+  },
+  {
+   "file": "conftest.py",
    "sink": ".replace",
    "count": 1,
    "why": "构建期测试配置：os.pathsep→';' 字符串替换（env 派生，非用户输入；S139 人工确认）"
@@ -12,6 +18,24 @@
    "sink": "os.makedirs",
    "count": 1,
    "why": "测试基建（S140 打点隔离）：创建 pytest 专用 tmp 目录 %TEMP%/unified-rx-pytest/_stats，路径为进程内常量，无外部输入（S140 人工确认）"
+  },
+  {
+   "file": "hub_mutate.py",
+   "sink": "subprocess.run",
+   "count": 1,
+   "why": "突变引擎按 argv 列表字面量跑选测 pytest 子进程（无 shell、cwd=隔离根、超时兜底；S189 人工确认）"
+  },
+  {
+   "file": "hub_runner.py",
+   "sink": "subprocess.run",
+   "count": 1,
+   "why": "S180 人工确认：`_git(args)` 是**内部函数**——args 只被 fingerprint() 以字面量调用（rev-parse HEAD / status --porcelain），无外部输入路径；argv 列表 + shell=False + 清掉 GIT_* 定位变量。与协议层内部子进程同族"
+  },
+  {
+   "file": "scripts/arch_gate.py",
+   "sink": "os.walk",
+   "count": 1,
+   "why": "架构守卫只读扫描：os.walk 枚举 .py 文件（路径仅用于 ast.parse 读取，非用户输入、不落写盘；S188 人工确认）"
   },
   {
    "file": "scripts/audit_copy.py",
@@ -44,6 +68,24 @@
    "why": "账本门自读两份**本仓内固定产物**（spec/audit-ledger.json 与 spec/HARDENING.md）；S169 为让金丝雀自带输入而把路径改成可用环境变量改向（未设即原路径），于是『env→路径→读文件』被判 definite。良性依据：① 读到的文本只做计数/正则比对，不进 shell/exec/eval，最坏后果只是判据失效；② 改向用的环境变量与既有的 UNIFIED_RX_AUDIT_MAX_DAYS/COMMITS 同一信任面（能设环境变量者本就能调阈值）；③ 非 MCP 工具面，只在仓的 gate/CI 里跑（S169 人工确认）"
   },
   {
+   "file": "scripts/bench_anchor_gate.py",
+   "sink": ".glob",
+   "count": 1,
+   "why": "门枚举 bench/*.py 源码做锚引用扫描——路径为仓内常量、只读、无用户输入（S198 人工确认）"
+  },
+  {
+   "file": "scripts/claim_gate.py",
+   "sink": ".read_text",
+   "count": 3,
+   "why": "S194 人工确认：读的是**它要复算的那几个文件**（登记表指向的文档与真值源），路径全来自 spec/claim-checks.json 的显式声明（仓内相对路径，非用户输入）"
+  },
+  {
+   "file": "scripts/claim_gate.py",
+   "sink": "subprocess.run",
+   "count": 2,
+   "why": "S194 人工确认：真值源只跑仓内自证命令——`server.py --selftest`（与 ci_gate 同口径：沙盒=ROOT、argv 列表、shell=False、固定超时）与 `python -c` 算 profile 件数；无外部输入"
+  },
+  {
    "file": "scripts/coverage_gate.py",
    "sink": "subprocess.run",
    "count": 1,
@@ -68,6 +110,18 @@
    "why": "S172 凭据泄漏门：① subprocess.run 以固定 argv 调 gitleaks（shell=False，钉版 8.30.1）；② read_text 读**自己写到 TEMP 的 JSON 报告**（仓外路径）；③ unlink 删同一份临时报告。与 lint/type/typos 各门同族（S172 人工确认）"
   },
   {
+   "file": "scripts/handoff_gate.py",
+   "sink": ".read_text",
+   "count": 1,
+   "why": "交接卡门只读仓内登记账文件（spec/handoff.json 与 ROUNDLOG，路径由 env 显式覆盖、金丝雀夹具自带输入）：内容按 JSON/markdown 解析消费，不执行、不落写盘（S200 人工确认）"
+  },
+  {
+   "file": "scripts/hub_gate.py",
+   "sink": ".write_text",
+   "count": 1,
+   "why": "S185 人工确认：防骗门的**夹具写盘**——临时小仓的迷你源文件与临时管线 manifest，内容全为字面量（模块名/命令/断言数据），路径由 tempfile.mkdtemp 进程内生成（非外部输入），随 finally 清理。与既有各门脚本的夹具同族"
+  },
+  {
    "file": "scripts/local_gate.py",
    "sink": ".write_text",
    "count": 1,
@@ -78,6 +132,12 @@
    "sink": "subprocess.run",
    "count": 1,
    "why": "本地审核门（S145）：以**固定 argv 列表**运行本仓门脚本（shell=False、无字符串拼接）；argv 形参即来源是已知模式，与 server.py 条目同族（S145 人工确认）"
+  },
+  {
+   "file": "scripts/name_ledger_gate.py",
+   "sink": "subprocess.run",
+   "count": 1,
+   "why": "真值源子进程：argv 固定列表 [sys.executable,'-X','utf8','-c',模块级字面量, root]，无 shell、snippet 不拼接输入（S197 人工确认）"
   },
   {
    "file": "scripts/perf_gate.py",
@@ -102,30 +162,6 @@
    "sink": "subprocess.run",
    "count": 1,
    "why": "S173 质量-速度契约门：以固定 argv 调 git log（shell=False，无字符串拼接；读的是提交信息元数据，不进 shell/exec/eval）。与 lint/type/typos 各门同族（S173 人工确认）"
-  },
-  {
-   "file": "scripts/type_gate.py",
-   "sink": "subprocess.run",
-   "count": 1,
-   "why": "S171 类型门：以**固定 argv** 调 `python -m mypy`（shell=False，无字符串拼接）；cache 目录由 TEMP 派生 + 固定名。与 lint_gate/perf_gate 同族（S171 人工确认）"
-  },
-  {
-   "file": "scripts/vuln_hunt.py",
-   "sink": ".mkdir",
-   "count": 2,
-   "why": "S171 一键挖掘脚本：沙箱根/审计根由 --sandbox 派生（操作者本地提供，非远程输入）；隔离纪律要求克隆体就落在这两处，建目录是设计内行为"
-  },
-  {
-   "file": "scripts/vuln_hunt.py",
-   "sink": ".write_text",
-   "count": 1,
-   "why": "S171：审计报告落盘（--report 或沙箱内 reports/ 派生），内容是本脚本汇总的发现清单与封印，非外部输入拼装"
-  },
-  {
-   "file": "server.py",
-   "sink": "subprocess.run",
-   "count": 1,
-   "why": "协议层内部子进程（argv 列表 + env，无 shell；非用户可控命令拼接；S139 人工确认）"
   }
  ]
 }

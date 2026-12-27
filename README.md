@@ -1,36 +1,54 @@
-# unified-rx-v2
+# ADV
 
 **本地工具代替智能体体力活的平台** — 凡是 AI 要做的确定性体力活，全部下沉为本地工具；AI 只保留决策层。
 > 定位：**工具箱，不是智能体，不是内核**。MCP 只是通道，价值在"工具 + 工作流"的完整链路。
 > 七维"掌握"：**结构 / 语义 / 定位 / 探索 / 记忆 / 反馈 / 质量**
-> 设计哲学：**少而准**（71 个工具，不用 183 个噪音）· **零依赖可跑**（纯 stdlib）·
+> 设计哲学：**少而准**（90 个工具，不用 183 个噪音）· **零依赖可跑**（纯 stdlib）·
 > **写文件通道必须可靠**（fs_write 带授权直传）· **单点接开源最强**（语义引擎/LSP 不自研）·
 > **库选型三问**（理念契合 > 版本前沿 > 省 token；本仓红线下的合法形态=探测薄壳，
 > 协助开发其他项目同此纪律——[spec/LIBRARY-POLICY.md](spec/LIBRARY-POLICY.md)）
-
-**当前 v2.76.0（S160）**：81 工具 / 14 域（core 档 54 件）；**CI 审核再加两道硬门**——
+> 协作纪律：**一个 PR 一个功能**——过程发现的问题另开 PR 引用出处，依赖变更自成 PR 引用需求方，不搭车、不捆包（[spec/PR-DISCIPLINE.md](spec/PR-DISCIPLINE.md)）
+**当前 v2.94.0（S207）**：90 工具 / 15 域（core 档 54 件）；**平台层落地**——
+MCP 之外的第二协议通道（`server_web.py` + `console/`：团队网页面，与工具面**同一份能力层**）
++ **实时日志**（`/api/stream` SSE：**日志文件即总线**——跨进程且就是账上被哈希的那份；
+`read1` 真流式，判据"运行结束前可见"，实测 gap≈2 s）+ **防骗判据门**
+（`scripts/hub_gate.py`：平台跑↔直跑 parity、金丝雀三态、账本哈希链 + 篡改注入必红、
+复核计划真执行、授权矩阵、live-log、**资源级准入**、**鉴权分层**、manifest 版本/依赖声明、
+**构建凭证**、**账本截断必红**——**判据先于平台**：门红 = 平台当前不可信）。
+**S187 两件**：① pipeline manifest 可声明 `version`/`requires`（**校验器认格式，不引解析器**；
+依赖只判"id 在不在"，带版本的条目如实标"未解析"——不假装校验过）；② `hub_runs` 附
+**构建凭证形状**（源码哈希/环境哈希/签发者/时刻/轨迹/封条/账本锚，是**账本最终行的纯函数**，
+可用 `hub_gate.py --credential <run_id>` 独立重算）——签名档位**如实标 `unsigned`**：
+纯 stdlib 无 Ed25519，能验"记录未被改"，**不能**验"谁签的"。
+团队面：**读面要会话 + RBAC 全量**（admin 管用户，最后 admin
+不可删/降；`/api/status` 摘要态未登录也看得见降级）。
+**CI 审核既有两道硬门**——
 ①**性能门**（`scripts/perf_gate.py`）：判据 = **同机并行 vs 串行比值**（7 处并行度
 收敛到 `rust/src/par.rs`，`UNIFIED_RX_NO_PAR=1` 强制串行做 A/B）——扣进程启动基线、
-工作量 <8ms 不判、per-case 上限、≤2 核只判不倒退；实测比率 0.44–0.66（五例）。
+工作量 <8ms 不判、per-case 上限、≤2 核只判不倒退；
+**S182 起口径升级为统计判定**（`scripts/stat_judge.py`）：默认 **5 轮采样 → 中位数 +
+Bootstrap 95% 区间 → 三态**（`pass` / `inconclusive` 噪声带不算真回归 / `fail` 区间下界
+也超阈）；`PERF_STRICT=1` 可把 inconclusive 计为红。**为什么改**（独占机器实测）：
+单点比值极差 0.15–0.54、三次抽到 ≥0.95（1.001/0.998/1.272）⇒ 单点口径**必然假红**。
 ②**协议面门**（`scripts/mcp_surface_gate.py`）：对真实 stdio server 握手校验 21 条契约
 （annotations 上线路/top-level title/不可信前缀/写类 __authorized/握手留痕字段/未知
 方法形态/**S161 模型适配三件**：失败回包也是 JSON、错误带 `next`、`structuredContent`
 与文本同形…）——**首跑抓到真违约**：未知方法原先返回"工具级 isError 结果"（JSON-RPC
 客户端会当成功），已改为 `error{code:-32601}`。
-**门清单 34 项**：本地门 18 步（速档 14 步 ~8s）+ pytest 内 16 个门套件，CI 与本地同源。
+**门清单 37 步**：本地门 37 步（快档 30 步 ~21s）+ pytest 内门套件，CI 与本地同源。
 **自提交 PR 的双门**：**key 门**（明文红线：工作树 + 历史 diff 两路）与**路径门**
 （`scripts/path_gate.py`：无符号链接 / 文件名卫生 / ≤1MB / 无越界写路径 / 无软链接逃逸），
 两者都在 `.githooks/pre-commit` 的快门上（`core.hooksPath=.githooks` 已设）。
 历史链：S147 审核三新门（历史明文/依赖红线/审计账本）+ 首个第三方仓审计（DeepSeek-Reasonix 报告 + 可移植套件）；S146 协议双支持（2025-06-18 +
 顶层 title）与握手账本加固；（用户指令：不需要 GitHub/Linux，就地把审核搞强）：`scripts/local_gate.py`
-一条命令跑完与 CI **同一套脚本**的全部门禁——快门 6 步（secrets / self-attack /
-data-flow / toolface / tool-evals / selftest，**4 秒级**）与全门 9 步（+pytest 全量 +
+一条命令跑完与 CI **同一套脚本**的全部门禁——快档 30 步（secrets / self-attack /
+data-flow / toolface / tool-evals / selftest / guard-gate / name-ledger / bench-anchor …，**~21 秒级**）与全档 34 步（+pytest 全量 +
 cargo test + clippy）；`.githooks/` 版本化钩子（pre-commit 快门、pre-push 全门）经
 `git config core.hooksPath .githooks` 一次安装——**审核在本机即可完整跑完，CI 降格为
 镜像/备份**；本地门与 CI 不漂移（core.yml 出现的门脚本必须都在 local_gate 步骤里）
 由测试锁死，`UNIFIED_RX_GATE_FORCE_FAIL` 注入必红做真门验证；②**协议协商 + 握手
 留痕（B1 部分兑现）**：initialize 按规范协商版本（命中白名单回显、否则回我方最高
-支持），并落 `~/.unified-rx/clients.jsonl`（客户端名/版本/请求版本/协商结果）——
+支持），并落 `~/.ADV/clients.jsonl`（客户端名/版本/请求版本/协商结果）——
 **下个 ZCode 会话重启即取得宿主实际请求版本**（证据驱动，不猜）；③**审核流程两处
 实锤修复**：`taint_gate.py --update-baseline` 曾把既有 why 全清成占位（改为按
 (file,sink) 继承旧 why，只新条目落占位）、`audit_copy.py` 增加脏树护栏（副本必须
@@ -49,7 +67,7 @@ S141 烧量三件套：`burnwatch` 会话哨兵（model-io 体积越阈分级告
 definite 对照 `spec/taint-baseline.json` 基线，新增即红（入册须人工填 why，占位未填
 被元锁拦截）；`scan.yml` 周扫扩成**审计三连**（secrets + attack + taint）；与
 Secrets/Self-attack 并列为三道硬门。
-②**LIBRARY-POLICY §六 首次跨项目落地**：对 `D:\开发\RUST WL`（vxl-phys 物理引擎）
+②**LIBRARY-POLICY §六 首次跨项目落地**：对 `D:\开发\RUST WL`（vxl-phys 物理引擎） <!-- naming:allow（历史轮次日志） -->
 出具只读选型体检（`docs/LIBRARY-AUDIT.md`）——三问逐件评估 + lock 全量归属反查 +
 5 条收敛项（edition 2024 / MSRV / 依赖写法等），结论"极小面+纪律齐、无高危"；
 格式即后续外部体检模板。历史链：S138 审计复审机制化（Self-attack gate + Mimosa
@@ -61,18 +79,18 @@ shell=True→argv）；S125 `ide_callgraph` + CI 首绿（`SECRETS-GATE OK` / `C
 [spec/PANORAMA.md](spec/PANORAMA.md)，逐轮决策与证据见 [spec/ROUNDLOG.md](spec/ROUNDLOG.md)，
 加固红线与 CI 门禁见 [spec/HARDENING.md](spec/HARDENING.md)。
 
-## 与旧版 unified-rx-mcp 的关系
+## 与旧版 ADV 的关系
 
-| | 旧 unified-rx-mcp | unified-rx-v2（本仓） |
+| | 旧 ADV | ADV（本仓） |
 |---|---|---|
-| 工具面 | 183（注入面 200+） | **81 个组合工具 / 14 域**（core 档 54 件） |
+| 工具面 | 183（注入面 200+） | **90 个组合工具 / 15 域**（core 档 54 件） |
 | server | 7462 行上帝文件 | 协议薄层 + tools/ 按域 |
 | 依赖 | mcp SDK + 多扩展 | **纯 stdlib 零依赖**（Rust 侧 `[dependencies]` 恒空） |
 | 写文件 | 授权剥离（写不了） | `__authorized` 直传，可控 |
 | 检索 | 5 套并行 | code_search 统一（可接 codegraph） |
 | 代码智能 | 手写 AST 文本规则 | 结构化扫描层 + **真 LSP 客户端** + 23 件 ide 工具 |
 
-## 工具面（14 域 · 81 工具）
+## 工具面（15 域 · 90 工具）
 
 | 域 | 工具 |
 |---|---|
@@ -87,9 +105,10 @@ shell=True→argv）；S125 `ide_callgraph` + CI 首绿（`SECRETS-GATE OK` / `C
 | ⚙️ ops (5) | `backup` `scan_log` `usage_stats` `session_burn`（S141：会话烧量监测）`lesson_stats` |
 | 🎮 game (2) | `game_check` `blender_verify` |
 | 🚀 engine (2) | `engine_status` `engine_query` |
-| 🕵️ attack (6) | `input_fuzz` `path_probe` `big_input` `rust_taint_scan` `auth_gate_sweep` `attack_cruise`（S133：全攻击面一键巡航） — 自攻面常驻 |
+| 🕵️ attack (9) | `input_fuzz` `path_probe` `big_input` `rust_taint_scan` `auth_gate_sweep` `attack_cruise`（S133：全攻击面一键巡航）`cargo_audit`（Rust 依赖安全审计：RustSec 薄壳，需授权）`cargo_machete`（Rust 未使用依赖检测：cargo-machete 薄壳，需授权）`cargo_semver_checks`（Rust API 兼容检查：cargo-semver-checks 薄壳，需授权） — 自攻面常驻 |
 | 🧬 appaudit (3) | `app_audit` `app_clone` `app_clean` |
 | 🧰 meta (3) | `local_run` `process` `gpu_status` — 授权门控 / GPU 遥测 |
+| 🚀 hub (6) | `hub_status`（实例/版本/用户数/账本链/降级原因——不带病报绿）`hub_pipelines`（manifest 清单 + 非法条目如实列出）`hub_runs`（账本尾 N：判定/封条/指纹/**构建凭证**/独立复核指引）`hub_run`（**需授权**：独占护栏内顺序执行，原始日志落盘+哈希入账）`hub_propose`（**需授权，G1**：隔离工作树里跑白名单机械修复，只出 patch 与建议——永不改主树、永不提交/合并）`hub_impact`（**只读**：变更 → import 反向闭包 → 建议测试集，保守不漏；不可信即 fallback=full） — 平台层（[spec/HUB.md](spec/HUB.md)）：第二协议通道 + 团队网页面 + 提案流 + 语义选测，防骗判据见 §六；方向判定见 [spec/FRONTIER-CI.md](spec/FRONTIER-CI.md) |
 
 已于 S15 移除的废物面（证据驱动）：kb_query / chatlog_search / cmd_cheatsheet /
 code_complete / ide_references / cost_report / trend_analysis / pipeline / parallel / pure_*。
