@@ -206,8 +206,8 @@ impl Analyzer {
         let mut for_at: Option<usize> = None;
         let mut in_at: Option<usize> = None;
         let mut with_as: Option<usize> = None;
-        for k in start..end {
-            match &self.toks[k].tk {
+        for (k, tok) in self.toks.iter().enumerate().take(end).skip(start) {
+            match &tok.tk {
                 Tk::Op(o) => {
                     if is_opener(o) {
                         depth += 1;
@@ -534,8 +534,8 @@ impl Analyzer {
     /// `(` 的配对 `)` 下标。
     pub(crate) fn match_close(&self, open: usize, end: usize) -> Option<usize> {
         let mut depth = 0usize;
-        for k in open..end {
-            if let Tk::Op(o) = &self.toks[k].tk {
+        for (k, tok) in self.toks.iter().enumerate().take(end).skip(open) {
+            if let Tk::Op(o) = &tok.tk {
                 if is_opener(o) {
                     depth += 1;
                 } else if is_closer(o) {
