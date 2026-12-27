@@ -39,6 +39,7 @@ jobs:
         with:
           scan-type: fs
           scan-ref: .
+          version: v0.77.0
           format: sarif
           output: trivy.sarif
           severity: HIGH,CRITICAL
@@ -103,6 +104,7 @@ jobs:
           path: .
           format: spdx-json
           output-file: sbom.spdx.json
+          upload-artifact: false
 
       - name: 上传 SBOM 产物
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -113,16 +115,12 @@ jobs:
       # ---- Gitleaks：密钥/凭据扫描 ----
       - name: Gitleaks 密钥扫描（SARIF）
         uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
-        with:
-          report-format: sarif
-          report-path: gitleaks.sarif
-          exit-code: '1'
 
       - name: 上传 Gitleaks SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
         with:
-          sarif_file: gitleaks.sarif
+          sarif_file: results.sarif
           category: gitleaks
 
       # ---- TruffleHog：verified 密钥扫描（第二意见） ----
