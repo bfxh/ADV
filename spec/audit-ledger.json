@@ -72,6 +72,15 @@
    "findings": 46,
    "verdict": "inconclusive",
    "head": "c079e6c"
+  },
+  {
+   "round": "复审八（Rust 1.101 工具链升级后；副本 vuln_hunt 扫描）",
+   "date": "2026-12-28",
+   "copy": "D:\\tmp\\adv-audit-copy-20261228 @076fce6（副本审计；本机无 MIMOSA，改用 ADV 自带 vuln_hunt 5 面扫描；报告 D:\\tmp\\adv-vuln-20261228.json；self_attack clean，taint 200 条截断、secrets 29 命中、audit 3 命中均未逐条 triage，记档不宣称安全）",
+   "seal": "sha256:fbe93e03",
+   "findings": 3,
+   "verdict": "issues（未逐条 triage）",
+   "head": "076fce6"
   }
  ]
 }
