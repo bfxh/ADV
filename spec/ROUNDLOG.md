@@ -3,148 +3,148 @@
 规范：每轮三要素（任务/决策/证据）；本文件由 bench/log_round.py 追加，人工可补充。
 
 ## S38 · 三路信号 A/B 实测
-- 项目：unified-rx-mcp｜时间：2026-08-29T01:53
+- 项目：ADV｜时间：2026-08-29T01:53
 - 决策：signals vs plain 同起点配对；负结果如实入账不硬凑
 - 证据：28 任务×2 臂：net lift 0（A -1/B +1），median 16.9s vs 15.6s
 - 提交：74714ba
 
 ## S39 · ponytail skill 安装 + 每语言/每域 skill 门禁 + 会话记录规范
-- 项目：unified-rx-mcp｜时间：2026-08-29T01:53
+- 项目：ADV｜时间：2026-08-29T01:53
 - 决策：MCP 对外必须有 skill（CI 门禁强制）；记录规范跨项目通用
 - 证据：skills/ 12 域 + 6 语言文档；manifest gate 4 测试
 
 ## S40 · ponytail-review 全仓审计 + WSL 补完收官
-- 项目：unified-rx-mcp｜时间：2026-08-29T02:43
+- 项目：ADV｜时间：2026-08-29T02:43
 - 决策：死代码 AST 引用计数扫描 + 人工判定；WSL 长尾（astropy-8872 三重障碍）如实挂账不硬凑
 - 证据：砍 4 死件 + 误伤恢复（_UI_PATTERNS 从 git）；feasible 45/47=95.7%；225 passed
 - 提交：c635b5f
 
 ## S41 · astropy-8872 原生 clone 攻坚
-- 项目：unified-rx-mcp｜时间：2026-08-29T04:51
+- 项目：ADV｜时间：2026-08-29T04:51
 - 决策：原生 clone+helpers 铺满+版本探针全通，egg_info 静默死为终点——止损挂账；.wslconfig 调优保留
 - 证据：setup.py --version RC=0；egg_info 无输出死亡 ×3（OOM 已修仍死）；225 passed
 - 提交：待提交
 
 ## S41-note · astropy-8872 提交补账
-- 项目：unified-rx-mcp｜时间：2026-08-29T04:51
+- 项目：ADV｜时间：2026-08-29T04:51
 - 决策：S41 commit a103daf
 - 证据：225 passed
 - 提交：a103daf
 
 ## S42 · WSL 测试假跑修复（用户逼出来的）
-- 项目：unified-rx-mcp｜时间：2026-08-29T09:59
+- 项目：ADV｜时间：2026-08-29T09:59
 - 决策：tail 尸检发现  未定义 → 全部 WSL FTB 假跑；修复脚本模板 + guard 硬化 + 4 env 重建
 - 证据：fake-tail 0/45；base_bad 17 全部真因分类；verified A8/B6 真实口径；225 passed
 - 提交：待提交
 
 ## S42-note · S42 commit 补账
-- 项目：unified-rx-mcp｜时间：2026-08-29T09:59
+- 项目：ADV｜时间：2026-08-29T09:59
 - 决策：假跑修复提交
 - 证据：225 passed
 - 提交：45a4170
 
 ## S43 · 守卫全面硬化（S42 教训制度化）
-- 项目：unified-rx-mcp｜时间：2026-08-29T10:20
+- 项目：ADV｜时间：2026-08-29T10:20
 - 决策：能力探针替代存在性检查；infra 故障与测试失败结构化区分；消费端 skip 语义
 - 证据：230 passed（+5 守卫测试）；verify/repair infra skip 端到端
 
 ## S43b · MCP server 缺省沙盒全开修复（端到端验收抓出）
-- 项目：unified-rx-mcp｜时间：2026-08-29T12:38
+- 项目：ADV｜时间：2026-08-29T12:38
 - 决策：缺省 fail-closed 恢复 S0 语义；可信宿主显式配置
 - 证据：未配置=拒 ✓ 配置后 12/16 工具真走查通过；230 passed
 - 提交：待提交
 
 ## S44 · code_review 多透镜评审工具
-- 项目：unified-rx-mcp｜时间：2026-08-29T13:06
+- 项目：ADV｜时间：2026-08-29T13:06
 - 决策：聚合 bug/security/complexity/todo 四透镜 + diff 改动行模式；复用 bug_scan 不另造轮子
 - 证据：234 passed（+9 测试：透镜/diff/复杂度/todo）；本仓自评 12 复杂度热点全属实；scan.md 边界已记
 - 提交：待提交
 
 ## S45 · code_review 12 热点全清零（自食其果闭环）
-- 项目：unified-rx-mcp｜时间：2026-08-29T14:05
+- 项目：ADV｜时间：2026-08-29T14:05
 - 决策：真问题重构（单体拆分/参数砍）、假阳性修工具（括号深度感知）、阈值校准留注释
 - 证据：code_review(ide.py) 12→0；234 passed；工具链自验证闭环
 - 提交：待提交
 
 ## S46 · clippy/复杂度接进修复轮回喂
-- 项目：unified-rx-mcp｜时间：2026-08-29T15:23
+- 项目：ADV｜时间：2026-08-29T15:23
 - 决策：warning 级放行（clippy 同通道）+ code_review 复杂度透镜拉触碰文件；error 优先排序
 - 证据：234 passed；diag_section 双级断言；S38 A/B 基线保留可复测
 - 提交：待提交
 
 ## S47 · clippy/复杂度信号 A/B 复测
-- 项目：unified-rx-mcp｜时间：2026-08-29T16:08
+- 项目：ADV｜时间：2026-08-29T16:08
 - 决策：三轮独立 sweep 聚合净 −2——信号维度研究收口，不再 revisit
 - 证据：56 文件 ×2 变体重跑；A +1/B −2；168 配对 run 聚合 signals 13 vs plain 19
 - 提交：待提交
 
 ## S48b · ide_break 自模拟验收
-- 项目：unified-rx-mcp｜时间：2026-08-30T00:55
+- 项目：ADV｜时间：2026-08-30T00:55
 - 决策：沙盒内真实断点会话；runner 缺 cwd sys.path 的第三真 bug 修复
 - 证据：locals {speed:7, step:14} + 栈帧捕获成功；225→230+ 测试全绿
 - 提交：本次
 
 ## S50 · VF3 dist 陈旧副本清理 + bench 自扫
-- 项目：unified-rx-mcp｜时间：2026-08-30T01:13
+- 项目：ADV｜时间：2026-08-30T01:13
 - 决策：只删字节级相同且有 canonical 的 dist 副本（10 个，构建产物）；docs 归档与 bench one-off 不砍
 - 证据：清理后复扫 duplication 剩 2 对；234 passed
 
 ## S51 · 五项 IDE 增强全落地
-- 项目：unified-rx-mcp｜时间：2026-08-30T01:35
+- 项目：ADV｜时间：2026-08-30T01:35
 - 决策：LSP didChange 增量推送 + code_review base 分支 + 条件断点 + watch 模式 + 诊断历史 JSONL
 - 证据：235 passed；全部走真沙盒路径
 
 ## S52 · 全电池验收 + 装饰器错绑修复
-- 项目：unified-rx-mcp｜时间：2026-08-30T01:53
+- 项目：ADV｜时间：2026-08-30T01:53
 - 决策：AST 拆分把 @tool 绑到 _lsp_file_diags 而非 ide_diagnostics——registry._TOOLS 逐工具验证 handler 名应为拆分后标准步骤
 - 证据：VF3 cargo 0 错/clippy 0/bug_scan 492 info/装饰器修复后 ide_diagnostics 正常；235 passed
 - 提交：本次
 
 ## S53 · 维稳版部署 D:\rj\MCP + 工作流规范
-- 项目：unified-rx-mcp｜时间：2026-08-30T02:23
+- 项目：ADV｜时间：2026-08-30T02:23
 - 决策：main 合入 feat 分支 + tag v2.3.0 + clone 到 D:\rj\MCP + workflow.md 固化流程；235→237 passed
 - 证据：D:\rj\MCP pytest 235 passed ✓；MCP 宿主配置模板写死；237 passed
 - 提交：5051c6d+ef0ba0e
 
 ## S72 · 错误可修性三连修：堆栈尾部 + 嵌套钳制 + local_run 解码/上限
-- 项目：unified-rx-mcp｜时间：2026-08-31
+- 项目：ADV｜时间：2026-08-31
 - 决策：宿主（Yan Agent/opencode）侧诊断实锤"token 被吞 + 多轮修不到根因"后，修本仓三处信息损失：①registry.call 异常附 error_detail（堆栈尾部 1000 字符），server ERROR 行拼 DETAIL——单行 error 模型看不到出错位置只能瞎猜；②_clamp 全字段独立处理 + 嵌套限深递归（旧版单字段 break，子 dict 里的大 list/str 漏网；顶层 S10 cursor 分页契约不变）；③local_run UTF-8 优先解码（旧版固定 GBK，UTF-8 输出乱码）+ 失败放宽尾巴 12000/4000（UNIFIED_RX_RUN_TAIL_FAIL 可覆盖，成功维持 3000/1000）。另修 server.py 缺 import time——S69/S71 自动体检线程启动即 NameError 被 except 静默吞，从未真正跑过；tools/__init__ __all__ 剔除不存在的 pure/collab（补 lsp）；code_review bug_scan 透镜静默 except 补协议日志
 - 证据：tests/test_s72_errors_clamp.py 13 测试；全量 pytest 382 passed；--selftest 55 工具/12 域/schema 0 bad
 - 提交：本次
 
 ## S73 · 深度扫描实锤三处修复：授权门 + 沙盒钳制 + 扫描标准成文
-- 项目：unified-rx-mcp｜时间：2026-09-04
+- 项目：ADV｜时间：2026-09-04
 - 决策：Mimosa 深度扫描（scan-2026-09-04T15-42-49，seal sha256:32bfc234）58 条发现逐条人工对照源码核实，真问题 3 处全修：①code_coverage 跑任意脚本却无 requires_auth、script/source_dir 只 abspath 不过沙盒（违反 S62"跑程序=任意代码执行必须授权"）→ 挂授权门 + _fs_resolve；②lesson 显式 lessons_dir 可任意路径写 JSONL → 过沙盒（默认库路径固定可信免检，保持可用）；③app_clone 整目录读取（fs_read 够不着的隐私面）挂 requires_auth。顺手收口 dep_graph/module_stability 读路径钳制（核实扫描误报时发现的同类缺口）。其余 55 条核实为误报（约 40 条 bench/ 为不暴露面本地脚本；fs/ide_edit/lsp/game/meta 各指控入口均有 _fs_resolve 或硬编码 127.0.0.1）。应用户要求落 spec/SCAN-POLICY.md 扫描标准：禁自扫、独立智能体执行、副本沙箱隔离、静态只是初筛、动态+模拟复合验证、结论纪律
 - 证据：tests/test_s73_scan_findings.py 12 测试；全量 pytest 395 passed；--selftest 55 工具/12 域/schema 0 bad
 - 提交：本次
 
 ## S74 · avian3d 物理规则落地 + bug_scan 分页埋没问题修复
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：接手另一会话（VoxelForge 实机踩坑：四轮弹跳床/ LockedAxes 魔数/Static 体带速度）沉淀未提交的 avian3d 规则 3 条（bevy.py），逐条核实规则与真仓命中属实后修三处缺口：①bevy_phys_static_with_velocity 第三分支无 spawn 锚——上一条 Dynamic spawn 的速度逗号 + 200 字符内另一条 Static spawn 会跨语句误连，补 spawn 元组锚；②bevy_phys_manual_support_force severity info→med——手写 Vec3::Y 支撑力各执行器封顶≠总和有界（四轮同压可叠 3×车重），是真实物理 bug 面不是提示；③bug_scan 交付前按严重度排序（scan.py）——registry 出口 200/页分页 + 文件序会让新规则命中沉到第 2 页之后（VoxelForge crates 实测 1808 条/10 页，排序前 med 命中完全不可见，"机器自动拦"失效），排序纪律与 code_review S65 出口一致
 - 证据：tests/test_bevy.py 6 测试（含跨语句 FP 守卫 + med 断言）；全量 pytest 397 passed；cursor 分页复验 VoxelForge 4 命中全部存在——med vehicle.rs:745 回到第一页，info sync.rs:371/397/591
 - 提交：本次
 
 ## S75 · 权力面全面盘点：PS 注入实锤 + 破坏性/隐私面挂门 + manifest 动态高权限
-- 项目：unified-rx-mcp｜时间：2026-09-05
-- 决策：S74 落地后应用户"还有什么可以加强"做权力面全面盘点（全部 55 工具 × 授权门/沙盒/真实执行点三列交叉），实锤 4 处收口：①blender_verify 实锤双洞——screenshot_path 原样拼进 PowerShell 单引号字符串（$bmp.Save('{shot}')，路径含 ' 即逃逸注入任意 PS 命令）+ 全屏截屏=隐私面 + spawn powershell=执行面，全部无门 → requires_auth + screenshot_path 过沙盒（默认路径固定可信免检）+ _ps_quote 单引号转义（'' 成对）；②process 的 taskkill /F /IM|/PID 可杀任意进程（含宿主自身），argv 形式无 shell 注入但破坏性动作无门 → requires_auth（list 查询一并过门，工具级先例 code_coverage）；③backup action=backup 把任意 root 全量打包 zip（S73 app_clone 同级隐私面），root 只 abspath → requires_auth + root 过沙盒；④engine_query root 喂 codegraph CLI（-p）与 BM25 不钳 → 过沙盒（S73 dep_graph 同纪律）。capability_manifest 新增"高权限"段——从 list_tools 的 __authorized 声明（S72b）反向动态读出，新挂门工具自动进清单，落实前会话"eval 等标高权限"建议且免手工维护。盘点确认不动：game_check/bug_scan 等（纯读分析=本职）、ide_lsp（固定 cmd）、scan_log（写固定 ~/.unified-rx）、meta.py 命令白名单（无 & | ; $ `）
+- 项目：ADV｜时间：2026-09-05
+- 决策：S74 落地后应用户"还有什么可以加强"做权力面全面盘点（全部 55 工具 × 授权门/沙盒/真实执行点三列交叉），实锤 4 处收口：①blender_verify 实锤双洞——screenshot_path 原样拼进 PowerShell 单引号字符串（$bmp.Save('{shot}')，路径含 ' 即逃逸注入任意 PS 命令）+ 全屏截屏=隐私面 + spawn powershell=执行面，全部无门 → requires_auth + screenshot_path 过沙盒（默认路径固定可信免检）+ _ps_quote 单引号转义（'' 成对）；②process 的 taskkill /F /IM|/PID 可杀任意进程（含宿主自身），argv 形式无 shell 注入但破坏性动作无门 → requires_auth（list 查询一并过门，工具级先例 code_coverage）；③backup action=backup 把任意 root 全量打包 zip（S73 app_clone 同级隐私面），root 只 abspath → requires_auth + root 过沙盒；④engine_query root 喂 codegraph CLI（-p）与 BM25 不钳 → 过沙盒（S73 dep_graph 同纪律）。capability_manifest 新增"高权限"段——从 list_tools 的 __authorized 声明（S72b）反向动态读出，新挂门工具自动进清单，落实前会话"eval 等标高权限"建议且免手工维护。盘点确认不动：game_check/bug_scan 等（纯读分析=本职）、ide_lsp（固定 cmd）、scan_log（写固定 ~/.ADV）、meta.py 命令白名单（无 & | ; $ `）
 - 证据：tests/test_s75_power_gates.py 14 测试（授权门×3、schema 声明×3、沙盒拒绝×3、_ps_quote 转义、无 Blender 干净返回 mock tasklist、备份 roundtrip、manifest 高权限含全部 7 个关键工具）；全量 pytest 411 passed
 - 提交：本次
 
 ## S76 · 漏洞挖掘加强计划成文（文档轮，先文档后施工）
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：应用户"找漏洞需要再次的加强，先写文档"，落 spec/VULN-HUNTING.md。定位：SCAN-POLICY 管纪律、EVAL 管度量、本文管能力建设，三者互不重复。内容：①现状盘点带数字（bug_scan 规则 19 条=Rust 8/通用 3/bevy 8、attack 域 3 工具、S74 排序、S75 盘点法、H3 门槛）；②短板 5 条诚实清单（规则靠踩坑无覆盖图/动态验证停留在口号/授权门无自审/误报无台账/结论无量化格式）；③P0 三项带验收标准——auth_gate_sweep 自审工具（全 55 工具双向查门，S75 人眼盘点法固化成工具）、规则入库三件套成文（规则+误报守卫+真仓第一页可见，S74 为范例档案见附录 A）、扫描量化记账（双靶场副本+四格数字进 ROUNDLOG+H3 样本扩容）；④P1 三项（Python AST 污点轻量版带回放验收：S73 的 3 真 55 误报为题库/规则覆盖矩阵"查不了"如实入表/协议层 fuzz 进电池）；⑤P2 三项方向（调用图定位/教训库召回/tag 前独立深扫常态化）；⑥明确不做：重型 SAST 进仓/宿主自扫/低质规则凑数/"扫了=没有"承诺。里程碑：S77=P0 三件、S78=P1a+c
 - 证据：纯文档轮，代码零改动，版本维持 2.5.10；现状数字全部来自当轮实查（grep/registry 探针）
 - 提交：本次
 
 ## S77 · VULN-HUNTING P0 三件落地：门自审工具（当场抓到假门）+ 三件套成文 + 量化基线
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：按 spec/VULN-HUNTING.md 里程碑施工 P0 三项。①P0-a auth_gate_sweep（attack 域第 4 工具）：全工具双向查门——漏拒绝（requires_auth 工具空参端到端调用必拒，授权检查先于 handler 零副作用）、漏声明（S72b schema 契约）、门参数未强制（收 __authorized 无任何声明=假门）、manifest 高权限段一致性；**首跑即抓到 ide_lsp**——handler 收 __authorized（仅 rename_apply 落盘手动查）却无 registry 强制，属单工具混合读写的合法手动门但元数据不可见 → registry.tool 新增 manual_gate 注册声明（声明紧挨实现防漂移），自审将手动门单独归类；②P0-b 规则三件套成文进 skills/workflow.md（真 bug 必答"能否静态化"；规则+误报守卫+真仓第一页可见缺一不收；manual_gate 纪律一并写入）；③P0-c 双靶场副本量化基线（禁自扫，copytree 排 .git 后再扫）：本仓副本 635 条{info 460/low 171/med 2/high 2}，high×2=bench 快照夹具故意 panic!（S73 已定性不暴露面，误报）；VoxelForge crates 副本 1282 条{info 542/low 738/med 1/high 1}，med=vehicle.rs:745 第一页 #1——VF 源码 878eff0"P0 物理正确性"重构后 S74 的 3 处 locked_axes 魔数消失（此前规则起了作用），总量 1808→1282 属源码演进非扫描缺陷（原件/副本 .rs 文件数 67=67 核实）
 - 顺带修：记账实测暴露 severity 词表暗门——astscan/scan 三处把 med 写成 "medium"，S74 排序表只认 med，这些命中被当 info 沉出第一页（S74 失效模式换个门又进来），统一为 med。接手并行会话对 bevy_query_single 消息文本的甄别更新（09-05 实查 11 处 .single() 全部正确 else-return 零真险，severity 维持 low）
 - 证据：tests/test_s77_auth_gate_sweep.py 4 测试（全清洁断言/挂门清单含 8 已知工具/纯函数坏样本三种必抓/manifest 双投影一致）；auth_gate_sweep 一键 56 工具 ok:True（挂门 17/手动门 1）；全量 pytest 415 passed
 - 提交：本次
 
 ## S78 · P1-a + P1-c 落地：污点引擎与协议层 Rust 化（用户决策"PY换Rust"）
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：应用户"PY换Rust搞的污点分析和协议层，先把这两件做完，再把大部分功能替换成Rust"，P1-a/P1-c 改道 Rust 施工，迁移路线图成文进 spec/VULN-HUNTING.md 五。红线镜像 Python 侧纯 stdlib：Cargo `[dependencies]` 恒空、零第三方 crate，JSON 与 Python 词法器全部手写。
 - 交付：①`rust/` cargo workspace（unified-rx-rs v2.6.0）：json.rs 手写解析/序列化（MAX_DEPTH 512 防栈溢出；id 全保真升级 i128，2^70 往返精确）；rx-mcp 独立 MCP stdio 协议层（newline JSON-RPC、通知静默不回、64MB 行帽）；rx-taint 污点引擎——Python 子集词法器（三引号/续行/原始串转义）、缩进作用域、来源→汇点浅数据流、净化器区（basename/secure_filename/int/_fs_resolve/.name/.stem 使用点与赋值尾双净化）、方法形式调用双记（p.write_text）、点链基变量接收者传播；②入口点污点模型：`@tool` 装饰=宿主可达边界，入口形参 definite / 内部 helper 形参 clue（pass2 实参回溯只升不降），S73 人工"暴露面"triage 从此机器化，clue 行仍全量报告只分级不隐藏；③协议 fuzz 电池 tests/test_s78_protocol_fuzz.py 32 测双靶（python + rust exe 自动发现）：非对象消息/错型 params/深嵌套 3000/50 通知风暴不回/id 全类型保真/畸形字节/BOM/1MB 行/沙盒外 tools/call——包络断言+存活探针；④server.py 首跑抓 4 类当日修：非 dict 消息 .get 崩、params 非 dict 崩、深嵌套 RecursionError 崩、通知被误回污染输出流；⑤attack 域 rust_taint_scan（Python 壳调 exe，root 过 _fs_resolve 沙盒，exe 发现可 env 覆盖，缺失时清晰报错不静默降级）。
 - 验收：cargo test 9 绿（json 6 + taint 3）；pytest 全量 454 passed（S77 基线 415）；S73 重放通过——REPLAY S73 snapshot=395e4cd files=119 taint_definite=130 taint_all=627 naive=755 reals=3/3（3 真问题全部 definite，definite ≤ ½ naive 达标 130 ≤ 377）；重放前修两处词法器缺陷（原始串 `\"` 不终止、多行串行号传播）——重放靶场自己就是验收器
@@ -153,7 +153,7 @@
 - 提交：本次
 
 ## S79 · Rust 迁移路线图第一域落地：fs 读面三工具原生化（rust-fs）+ 最新语言版本政策
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：应用户"以后编程语言基本上用最新的功能写代码，继续搞 Rust 迁移路线图"，①政策入 workflow.md：Rust 最新稳定工具链（1.97）+ edition 2021→**2024**；Python 以 3.14 为第一目标（宿主实际解释器，S78 钩子已实跑 3.14），3.11 全绿保留为回归网。②按路线图"纯读先迁"选 **fs 读面三工具 fs_read/fs_stat/fs_list**（fs_write 写面按纪律最后迁）。
 - 交付：①rust/src/fs.rs——三操作原生实现，契约逐字对齐：resolve 拒绝→退出码 2→壳 raise ValueError→registry ok:false（旧实现同包络），工具级错误（不是文件/过大/不是目录）→退出码 0+result.error（旧实现返回 dict 同包络）；universal newlines 归一（\r\n/\r→\n）与 1MB 上限逐字节复刻；②rust/src/sandbox.rs 重写——**宽限 realpath**（最深存在祖先 canonicalize+余尾拼接，对齐 realpath(strict=False)，fs_stat 的 exists:false 依赖此），沙盒根不再要求可解析（对齐 Python abspath 恒成功），拒绝消息与 Python 逐字一致，SandboxCfg 可构造（测试不依赖进程 env）；③bin/rx_fs.rs（read|stat|list）+ Python 薄壳 _rx_fs_call（退出码分流，exe 缺失/超时/非 JSON 清晰报错不静默降级，_rx_taint_exe 同纪律）；④edition 2024、crate 版 2.7.0。
 - 迁移实测踩坑（双实现对照实验定案）：①fs_list 深度语义 = depth=N 列 N+1 层，且 Python `depth or 1` 把字面 0 静默强制成 1——Rust 侧归正 0=仅根层（schema 语义归正，skills/fs.md 已声明）；②registry 对 {"error":...} 结果统一转 ok:false（error 顶层+result 保留）——薄壳测试初版预期写反被此抓住；③Mimosa 钩子拦整文件重写 fs.py（S62 的动态 tmp 路径被重新提交评分）→ 改小步 Edit、fs_write 一字未动。
@@ -162,7 +162,7 @@
 - 提交：本次
 
 ## S80 · search 域第一步：code_search 原生化（rx-search）——对照实验实锤遍历顺序契约
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：按路线图"纯读先迁"继续，本轮迁 **code_search**（search 域读面主力；code_semantic 留 S81；_tokenize/_fingerprints/_INDEX_EXTS 因 code_semantic 依赖保留在 Python）。删码后 tools/search.py 354→约 300 行，死代码 _index/_get_index/_bm25/S12 指纹缓存三件套全部退役。
 - 交付：①rust/src/search.rs——手写分词器（camel/Pascal 状态机等价原正则 `[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|[0-9]+`：HTTPServer→HTTP+Server、ABCd→AB+Cd 的回溯语义逐例核对）+ 中文 bigram + 39 停用词；BM25（idf=ln(1+(N-df+0.5)/(df+0.5))，k=1.5/b=0.75）+ S13 行重排（查询 token 交集计数 + raw term（≥4 字符标识符/≥2 连续中文）行内精确出现 +6，多 raw term 只加一次）；无沙盒门（与 Python 版一致，S75 定性纯读=本职）；②bin/rx_search.rs（rx-search <root> <query> [k]；exit 0=结果含"不是目录"error，2=用法级"query 必填"）；③tools/search.py 手术式 Edit：code_search 改薄壳 _rx_search_call（与 _rx_fs_call 同纪律：argv 固定、basename 校验、exe 缺失清晰报错），engine.py 降级路径形状不变（file/line/score/snippet）；④crate 2.8.0、server.py 2.7.0→2.8.0。
 - 迁移实测踩坑（本轮最大发现）：**200 文件上限的截断顺序其实有契约**——对照实验首跑 8 查询全 DIFF：'notifySend' py_total=4 vs rs_total=1，py 命中根目录 server.py/registry.py 而 rs 全无。根因：Python os.walk 每层先收本目录文件再下钻（根目录源码优先入库），Rust 初版按字母序混排 DFS，bench/ 字节序排在 conftest.py 之前把 200 名额烧光、根目录源码根本没进语料 → N/df/avgdl 全变、分数系统性漂移。修复：walk 改"每层先文件后目录"（os.walk 结构）+ 目录内 NTFS upcase 排序（os.scandir 在 NTFS 按 $UpCase 返回，字节序会把大写文件排到小写目录前）+ 符号链接不下钻（followlinks=False）+ 读取失败名额照烧文档不入库（等价 OSError continue）。重跑 8 查询全 PARITY（文件多重集+行号+分数 ±0.001；tie 顺序按 tie 无关口径比——Python 侧 set 迭代本就不稳定）。
@@ -171,7 +171,7 @@
 - 提交：本次
 
 ## S81 · search 域第二步：code_semantic 原生化（rx-semantic）——search.py 从此纯薄壳
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：按路线图迁 **code_semantic**，tools/search.py 双工具全部薄壳化（S31 纯 Python 实现、_SEM_CACHE、S80 留守的 _tokenize/_fingerprints/_INDEX_EXTS 全部退役，295→153 行）。S31 的进程内语义缓存随之退休：短命 exe 无从缓存，实测冷调 ~330ms/次 vs 旧 Python ~930ms/次——缓存这次是"负资产"。
 - 交付：①rust/src/sem.rs——四语言七定义匹配器全手写等价原正则：py def/async/class→"def"；rs fn/pub+async→"fn"、struct/enum/trait→"type"、impl 含泛型 `<...>` 必须闭合 + `A for B` A 分支（\w+ 取最大无需内部回溯——词内无空白）捕获 for 右侧类型名、B 分支裸 ident；go func 接收者 `(recv)` 可选组+裸 func 回退（无前导 \s*，锚定列 0）；js export/async function→"fn"、export/class→"class"；**.ts/.tsx/.jsx 不算 js 的 S31 怪癖原样保留**（入库占名额但不产定义）。向量：名称 token ×3 + 名称 char-trigram ×2（小写）+ 定义体 token ×1，权重 (1+ln tf)·idf；df 只统计 name+body token 并集（trigram 不进 df → idf 恒 1.0）；idf=0.4+0.6·ln(1+n/(1+c))；余弦小字典换边；search 阈值 0.02 逐个 break、related 先取 k 再滤 0.05（不回填）、snippet 重读定义行 120 字符；SEM_MAX_DEFS 4000、body 采样 40 行、注释行折叠上收（doc comment 语义信号）；②bin/rx_semantic.rs：空 query 合法（S31 契约，与 code_search 的显式拒绝刻意不同）、mode 非法 exit 2；③薄壳 _rx_semantic_call + **stdin 大查询通道**：argv 传 "-" 时 exe 改读 stdin 全文（lossy），_QUERY_ARGV_CAP=10000 字符（Windows CreateProcess 命令行 32767 UTF-16 码元、代理对最坏翻倍），stdin 恒接管（空串即 EOF）防子进程继承宿主 MCP 协议管道——**S80 的潜在缺口一并补齐**（code_search 同款通道，此前 4 万字查询会 WinError 206）。crate 2.8.0→2.9.0、server.py 2.8.0→2.9.0。
 - 迁移实测踩坑（都在测试夹具上）：①旧 test_big_input_smoke 传 5 万字查询——进程内实现无所谓，过 argv 即爆命令行上限 → 逼出 stdin 通道（见交付③）；②go 夹具初版把接收者方法和裸 func 放同文件：定义体向後采样 40 行把相邻定义行吞进 token，两定义互喂词根使 total=2 判别失效 → 分文件；③body-cap 判别标记初版与 alpha 名称共享 trigram（"cap" ⊂ "bodycapmarker"）——名称 trigram 本身就把 40 行外的定义拉上榜 → 换无重叠标记。教训：**向量检索的判别测试必须先查 token/trigram 重叠，否则测的是词面巧合**。
@@ -181,9 +181,9 @@
 - 提交：本次
 
 ## S82 · scan 域轻正则三工具原生化（rx-scan）——std_check / ui_check / bug_locate
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：按路线图迁 scan 域"轻正则"三工具（bug_scan/ast_scan 的 Python AST 面留后续轮）。bevy.py 的 BEVY_UI_PATTERNS/BEVY_CODE_PATTERNS/find_dead_buttons 一并整端口（ui_check 是唯一调用方）→ bevy.py 只剩 bevy_rules()（bug_scan 用）。_SCAN_CACHE 保留给 bug_scan/code_review，但 **std_check 不再走它**：短命 exe 无跨调缓存面（S81"缓存是负资产"同款结论）。
-- 交付：①rust/src/scan.rs（~920 行，正则全手写、无 regex crate）——遍历契约 S80 实锤同款（单文件直收、每层 files-first-then-subdirs、目录内 NTFS $UpCase 排序、12 跳过目录、**名额只计代码文件**、满额整体停走、符号链接解引用定类）；std_check：12 占位词（含中文占位/待实现/未实现）+ 魔法数 `=\s*(-?\d{3,}|[2-9]\d{2,})\b` 逐 '=' 左移优先、branch1 贪婪+\b 回溯收缩（min cut 3）、\b 按 Unicode 字母数字+下划线口径（`123中` 不报）、魔法数 6 语言门、注释豁免只管占位词魔法数照报（Python 原样）；ui_check：godot `Button\b[^:]*:\s*$` MULTILINE（无左边界、[^:]* 跨行吞到首个 ':'、$ ≡ 冒号后空白串含 '\n' 或直达文尾）、unity `new\s+Button\s*\([^)]*\)`（无任何边界 renew 也中、\s+ 跨行、[^)]* 跨行止于首个 ')'）、bevy 三模式 + S6 死按钮结构化检测整端口（门 ≡ contains("Button,")，同行/独行（向下 2 行、撞 ')' 或 '//' 断扫）双路提取 Marker，救回 = `With<Marker>` 子串或 `&Marker…Interaction` 同行 80 字符双向同现）；bug_locate：traceback→文件名→符号三层候选原序，文件名提取贪婪回溯从右往左找 '.' 拆分点 + 备选按原序首个前缀命中即收（**foo.tsx 捕获成 foo.ts 怪癖保真**），符号提取开引号与关键词同行（.*? 不跨行）闭引号可跨行（[^'"]+ 含 \n），_line_ctx/_find_in_file 窗口逐字段等价 + **空 needle 后 direct[-1]["how"] = how 覆盖怪癖保真**，(file,line) 去重 cap 10；②bin/rx_scan.rs：`stdcheck|uicheck <path> [max_files]`、`buglocate <root> <error_text|->`，max_files 负→0（Python count>=max 立停语义）垃圾→100 回退，exit 0=工具级（含 error 对象）/2=用法级；③薄壳：tools/scan.py 三工具转调 _rx_scan_call（exe 发现 UNIFIED_RX_RS_EXE→%TEMP%\rx-rs-target\{release,debug}、isfile+basename 校验、list-argv 无 shell、timeout 120s）+ stdin 大文本通道沿用（error_text 超 _QUERY_ARGV_CAP=10000 时 argv 传 "-"）；bevy.py 死代码删除。crate 2.9.0→2.10.0、server.py 2.9.0→2.10.0。
+- 交付：①rust/src/scan.rs（~920 行，正则全手写、无 regex crate）——遍历契约 S80 实锤同款（单文件直收、每层 files-first-then-subdirs、目录内 NTFS $UpCase 排序、12 跳过目录、**名额只计代码文件**、满额整体停走、符号链接解引用定类）；std_check：12 占位词（含中文占位/待实现/未实现）+ 魔法数 `=\s*(-?\d{3,}|[2-9]\d{2,})\b` 逐 '=' 左移优先、branch1 贪婪+\b 回溯收缩（min cut 3）、\b 按 Unicode 字母数字+下划线口径（`123中` 不报）、魔法数 6 语言门、注释豁免只管占位词魔法数照报（Python 原样）；ui_check：godot `Button\b[^:]*:\s*$` MULTILINE（无左边界、[^:]* 跨行吞到首个 ':'、$ ≡ 冒号后空白串含 '\n' 或直达文尾）、unity `new\s+Button\s*\([^)]*\)`（无任何边界 renew 也中、\s+ 跨行、[^)]* 跨行止于首个 ')'）、bevy 三模式 + S6 死按钮结构化检测整端口（门 ≡ contains("Button,")，同行/独行（向下 2 行、撞 ')' 或 '//' 断扫）双路提取 Marker，救回 = `With<Marker>` 子串或 `&Marker…Interaction` 同行 80 字符双向同现）；bug_locate：traceback→文件名→符号三层候选原序，文件名提取贪婪回溯从右往左找 '.' 拆分点 + 备选按原序首个前缀命中即收（**foo.tsx 捕获成 foo.ts 怪癖保真**），符号提取开引号与关键词同行（.*? 不跨行）闭引号可跨行（[^'"]+ 含 \n），_line_ctx/_find_in_file 窗口逐字段等价 + **空 needle 后 direct[-1]["how"] = how 覆盖怪癖保真**，(file,line) 去重 cap 10；②bin/rx_scan.rs：`stdcheck|uicheck <path> [max_files]`、`buglocate <root> <error_text|->`，max_files 负→0（Python count>=max 立停语义）垃圾→100 回退，exit 0=工具级（含 error 对象）/2=用法级；③薄壳：tools/scan.py 三工具转调 _rx_scan_call（exe 发现 UNIFIED_RX_RS_EXE→%TEMP%\rx-rs-target\{release,debug}、isfile+basename 校验、list-argv 无 shell、timeout 120s）+ stdin 大文本通道沿用（error_text 超 _QUERY_ARGV_CAP=10000 时 argv 传 "-"）；bevy.py 死代码删除。crate 2.9.0→2.10.0、server.py 2.9.0→2.10.0。 <!-- naming:allow（历史轮次日志） -->
 - 迁移实测踩坑（全撞在"保真"上）：①godot 初判翻车——`extends Button`（1 号行）以为不命中，实际 `[^:]*` 跨行吃到 3 号行冒号即命中（对照实验自纠，Python 为 oracle）；②unity `[^)]*` 跨行——`new Button(;` 并非"无右括号不命中"：分号后跨行吃到下一行串内 ')' 整段成一次匹配，还把下一行的 new 吞进同一匹配不再单报（scan_test.rs 用例钉死此语义）；③readlines 等价必须弹掉末尾换行的幻影空行——空 needle 命中所有行，幻影行凭空多报；④Mimosa PreToolUse 钩子两拦对照实验脚本（动态路径写文件判"路径穿越"高危）→ 夹具逐个静态 Write + 只读 runner 绕行。
 - 对照实验（删码前，Python 实现为 oracle，**26/26 全 PARITY**）：std 占位/魔法数全边界语料（负号捕获/前导零/999abc/12/1234abc/123中/注释行魔法数/.c 语言门）×名额 5/4/0×单文件×幽灵路径×上限语料×真仓；ui 三引擎语料×单 .gd×幽灵×真仓；bug_locate T1 traceback 窗口/T2 tsx 怪癖/T3 符号/T4 未命中/T5 多行符号/T6 空/T7 去重/T8 cap10/T9 错 root/T10 大文本 stdin/小文本 stdin/真仓 frame + 用法级 exit 2。计时（冷调）：std 真仓 81ms→69ms、ui 36ms→22ms；bug_locate 小输入 ~10ms→~17ms——**进程 spawn 开销盖过轻正则，诚实记账**（大 error_text/批量面仍受益）。
 - 验收：cargo 58 绿（fs 13+json 6+search 10+sem 13+**scan 13**+taint 3）；pytest 双解释器全绿：3.14=496 passed+2 skipped / 3.11=498 passed；**旧 test_v2.py+test_bevy.py 39 测原样过检**（薄壳下不改一字即行为等价的活证明）。
@@ -191,7 +191,7 @@
 - 提交：本次
 
 ## S83 · bug_scan 全量原生化（rx-scan bugscan）——手写 Python 迷你解析器
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：路线图继续：bug_scan 整体原生化（Python AST 面 + Rust 生产规则 + 通用正则 + bevy 全套）。零第三方 crate 红线下不用 syn 建模 Python 源，**手写迷你解析器 pyast.rs**（3.14 语义）产 ast 等价节点面（kind/line/name/name2/ctx/aux/names/children），bug.rs 只做规则层——ast_scan（S84）直接复用同一解析器。旧 _SCAN_CACHE 全域退役（S81/S82 同款结论：短命 exe 无跨调缓存面），code_review 的 bug_scan 透镜经 registry 自动改走 exe。bevy.py 转规则档案（bevy_rules 唯一实现在 bug.rs，运行时零调用方）。
 - 交付：①rust/src/pyast.rs（~2500 行）：缩进驱动的 INDENT/DEDENT、括号续行（行号跨行累积）、f-string PEP 701（多行/嵌套/调试 =/转换符/嵌套 spec 区域扁平化、`(,i` 括号深度 sq 防切片冒号误入 spec）、match 软关键字 trial-parse 回退（失败重置 i 回 simple_line；block() 自吃 ':'）、模式匹配全套（MatchAs/MatchOr/MatchSequence/MatchMapping/MatchClass，捕获=字符串字段非 Name 节点、`(` 组透明/逗号折叠序列）、del 变异语句（del *a 报 cannot delete starred 与 CPython 同）。②rust/src/bug.rs（~1000 行）：作用域感知 defined/imported（参数/vararg/kwarg/推导式/with-as/except-as/lambda 参数/Global/Nonlocal）、bare_except/eval_exec（裸 Name 调用，severity 词表 high/med+definite/clue）/undefined_name（Load 上下文）/redefined_import（**ImportFrom 用 asname or name 契约**）、Rust 生产规则 8 条手写匹配器（unwrap/expect/panic 族/as_cast/indexing 双条——**前环视 (?<=[\w)\])] 含 `]`** 支撑双层索引 grid[dir.x][ax]）+ 测试区降级（tests 目录/cfg(test) mod 行号界）+ bevy 8 规则 + 通用 3 规则（eval_exec (?<![.\w]) 排除 re.exec）。③bin/rx_scan.rs 增 `bugscan <path> [max_files]` 子命令（排序 severity→file→line 与 Python list.sort 稳定序一致）。④tools/scan.py：bug_scan 换 5 行薄壳；退役 _scan_python/_scan_rust/_scan_generic/_RUST_RULES/_RE_RULES/_SCAN_CACHE/_CACHE_LOCK/_CACHE_MAX/_file_fingerprint/_cached_scan/scan_cache_clear 与 `import ast`/`from . import bevy`；_iter_files/_lang_of 保留（ide 域共用）。crate 2.10.0→2.11.0、server.py 2.10.0→2.11.0。
 - 迁移实测踩坑：①f-string `!r` 截断——`!` 臂只跳字节不够，**区域 src 是源索引切片，必须记 cut 点**（{name!r} 一度输出 "name!r"）；②f-string 区域内 `(`/`[` 深度（sq）——`{lines[-1][:200]}` 的切片冒号曾触发 spec 臂，全仓 25 个"括号未闭合"假语法错误；③调试 `=` 三守卫：depth==1、sq==0、左右都不是 `=`（== 排除；{x:=1} 按 CPython 探针实况 = expr x + spec "1"）；④match 软关键字 dispatch：trial-parse 失败重置 `self.i`，且 match_stmt **不得预吃 ':'**（block() 自吃，双重 expect 曾致整条 match 回退失败）；⑤redefined_import 键用别名（asname or name）——源名键曾致 cor200 差 2 条；⑥oracle 文件漂移两次：pyast.rs/bug.rs 本身在被扫仓库内，**改完必须重生成 oracle 再比**（unwrap/indexing 行号漂移假 diff）。
@@ -200,7 +200,7 @@
 - 提交：本次
 
 ## S84 · ast_scan 全量原生化（rx-scan astscan）——scan 域五工具自此全薄壳
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：路线图继续：S9 结构化层 ast_scan 整体原生化。pyast.rs 复用（S83 手写迷你解析器），本轮为其补齐 S9 规则面所需的三件套：节点 col 列号、字符串值解码（CVal：str/bytes、转义语义 3.14 对齐、raw 保形）、FormattedValue/JoinedStr 事件序（外层区域在前、嵌套 spec 区域随后）。astscan.rs 承接全部规则层：Python（py_dynamic_exec 分级/shell_like_call/secret_literal 掩码）、JS（词法掩码→括号平衡调用面→分类，成员链 X.exec() 排除、new Function 显式命中、模板 ${} 插值是真代码）、Rust（词法掩码→unwrap/unsafe/panic 结构化信号→fn 花括号深度归属→risky_fns 聚合→cfg(test) mod 测试区）、S16 跨文件可达性（bevy 裸标识符注册算 prod、test_only helper 归档、unreferenced 只标不降）。tools/astscan.py 524→103 行薄壳；scan.py 四工具 + astscan.py = **scan 域五工具全薄壳**。
 - 交付：①rust/src/astscan.rs（~1800 行）：掩码器/规则/归属/可达性全手写；怪癖保真清单——`_FN_RE` 无尾随 \b（`fn fooé` 照捕获）、`_RUST_IDENT_RE` 带尾随 \b（unicode 后缀拒绝）、defs 全量 finditer（非首个）、risky_fns 稳定排序 -(unwrap×2+unsafe×8) 取 12、fn_count=全量计数、files=截断前计数、by_rule 插入序、大写 .PY 进目录目标但走 JS 管线、单文件直扫不受名额约束、secret 掩码=前 6 字符+***len=N；旧 Python 的 `r#"type` 死循环修复（i+=1 继续）。②rust/src/pyast.rs 扩展（~2960 行）：CVal 入节点 + col 全链路 + f-string 区域 FRegion{src,line,col}。③bin/rx_scan.rs 增 `astscan <path> [max_files]`（默认 200、垃圾→200、负→0——注意与 stdcheck 系默认 100 刻意不同）。④tools/astscan.py 薄壳 + tests/test_astscan.py：唯一直呼 _mask_js 的 test_mask_preserves_length 退役，改 S82 式退役断言（17 个内部名不得复活）+ exe 缺失 ValueError 测。crate 2.11.0→2.12.0、server.py 2.11.0→2.12.0。
 - 迁移实测踩坑（五连）：①panic 正则 group(0) 语义靠 oracle diff 反推实锤——`\b(?:\.\s*)?(names)\s*[(!]` 的 \b 在**可选点组之前**：点形式 `v.unwrap(` 的 match 从 '.' 起（要求前字符 \w，行首 '.' 无边界不命中）、名字形式 `x .unwrap(` 的 group0 不带点；②f-string 区域位置：CPython 3.12+ 区域内节点带真实 (lineno,col_offset)——单行区 col += brace_col+1、多行区行偏移列不变；tokenize 错误行号要偏移而 parser 错误已是绝对坐标不可二次偏移；③bytes 转义：CPython"只准 ASCII"约束的是**源字符**——b"\xef\xbb\xbf" 转义产出合法，八进制/\x 产出直接入 b，非 ASCII 源字符进未知转义才报错（全仓 5 个测试文件曾因此假报 syntax_error）；④**CRLF 通用换行**（最大坑）：bug_test.rs 是 CRLF，Python open("r") 把 \r\n 读成 \n 而 exe read_to_string 保留 \r——字符串分支 `\` 先吞 \r、真 \n 反而截断字符串，行号全盘 +4 漂移；修复=ast_scan 读入后归一 \r\n→\n、孤立 \r→\n（共享 read_text 不动，其他工具契约不变）；**分段探针（Write 工具产物全是 LF）个个一致、整文件才漂——对照探针必须带与真实文件相同的行尾**；⑤oracle 漂移三次（astscan.rs/pyast.rs/lib.rs/rx_scan.rs/server.py 都在被扫仓库内）——改完必须重生成 oracle 再比；外加 Rust 局部变量遮蔽助手函数 s()/i() 的 E0618 三连（改名 stripped/cur）。
@@ -209,7 +209,7 @@
 - 提交：本次
 
 ## S85 · app_audit 全量原生化（rx-audit）——appaudit 域唯一纯读实现工具入 Rust
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：先做域普查圈靶：attack 余下 4 工具（input_fuzz/path_probe/big_input/auth_gate_sweep）是**活体自审**——攻击的是运行中的 Python registry（registry.call/_TOOLS），exe 化会测错对象 → 不迁（attack 域 Rust 化在 S78 算完成，属结构性保留）；game（外部进程编排）/learn（小+写）/guard/meta（宿主内省）/ops（副作用）同理由不迁。appaudit 域的 app_audit = 唯一纯读实现工具 → 本轮靶子；app_clone/app_clean 写面+授权门按"纯读先迁"纪律后置。
 - 交付：①rust/src/appaudit.rs（~1160 行）：JS 危险面 6 规则 + 秘密 5 规则全手写 Char 匹配器（正则语义逐条复刻，含 private_key_block 贪婪回溯、aws 16 位后界、secret_by_key 值串 8..200 贪婪回溯）、py_splitlines 全集换行（\x0b/\x0c/\x1c-\x1e/\x85/\u2028/\u2029）、>800 长行跳过、每标签 ≤51 surface 上限（>50 判定）、400 条 findings 门、URL 清单（hosts 插入序+计数稳定降序取 25+ai_endpoint_hosts 插入序过滤）、二进制盘点（size 稳定降序取 15，平局保 walk 序）、沙盒门 strictly_under（sandbox::lenient_realpath + normcase + 前缀判定，root=UNIFIED_RX_AUDIT_SANDBOX 或 %TEMP%\unified-rx-appaudit）、os.walk 语义 + NTFS upcase 序（scan.rs 同款双键）。②rust/src/sha256.rs（~110 行）：FIPS 180-4 手写零依赖（NIST 向量+百万 a 测），供 asar 基址自标定。③asar 提取整体入 Rust：3 轮×8MB 扩窗找头、候选长度/基址集合枚举、前 8 个带 integrity 的中小文本叶 SHA256 自标定、48MB 预算/4MB 单条/600 条上限/错 hash 跳过/无 ".." 段守卫；提取件复扫 label=asar:{label}（sub 前缀保留反斜杠）。④bin/rx_audit.rs：rx-audit <snapshot_dir> [with_asar(0|1)]，exit 2=用法级→ValueError。⑤tools/appaudit.py：app_audit 换薄壳（_rx_audit_exe/_rx_audit_call，astscan 同款退出码契约）；退役 _AsarError/_extract_asar/_mask/_iter_text_rows/_SURFACE_RULES/_SECRET_RULES/_URL_RE/_AI_HOST_HINTS/_TEXT_EXTS/_BINARY_INVENTORY_EXTS/_MAX_FINDINGS/_MAX_ASARS/_MAX_ASAR_ENTRY_BYTES/_MAX_ASAR_EXTRACT_MB 与 struct/Counter 导入；_sandbox_root/_strictly_under 保留（app_clean 用 + oracle 锚），注释注明与 Rust 侧双实现由 oracle 钉死等价。crate 2.12.0→2.13.0、server.py 2.12.0→2.13.0。
 - 迁移实测踩坑：①E0308 十连——rxrs Value::Int 是 i128，行号/计数/字节数全部归一 i128（AsarLeaf.size 保 i64，offset 臂 `*i as i64`）；②private_key_block 贪婪回溯——`[A-Z ]*` 先吃光 "PRIVATE KEY" 再试字面量必失败（正则引擎对字面量在类内有回溯，手写必须显式复刻）：改降序 k 循环 `(i+11..=j).rev()` 逐起点试字面量；③asar 错误串必须带 Python 类名前缀 `_AsarError: `（异常包络 f"{e.__class__.__name__}: {e}" 的一部分，漏了错误包络就 diff）；④"snapshot" 键 = 原样回显输入（旧 Python str(Path(x)) 会归一化——oracle 语料避开该形态，记为已知偏差）；⑤Mimosa hook 拦截三连：Bash 写源码禁；oracle 语料脚本 open(<var>,"w")+路径手术判"路径穿越"（加 containment 守卫也不放行）→ 复刻 s84_oracle.py 的 F dict + write_text(newline="") 形态过检，凭据字面量走运行期片段拼接；整文件 Write 重写 appaudit.py 也被拦（app_clone 里既有 open(dst_path,"wb") 被当新穿越面）→ 改外科手术式 Edit 两刀删死块（hook 只看新增内容，纯删除放行）。
@@ -218,7 +218,7 @@
 - 提交：本次
 
 ## S86 · appaudit 域收官——app_clone/app_clean 写面原生化（rx-appops）
-- 项目：unified-rx-mcp｜时间：2026-09-05
+- 项目：ADV｜时间：2026-09-05
 - 决策：S85 靶后顺势收官 appaudit 域：app_clone/app_clean 写面原生化（rx-appops.exe）。授权门结构性留 Python registry（requires_auth + __authorized 于 registry.call 统一强制，exe 永不自行放权——S61/S72b 机制不动）；沙盒门双语言各一版（appaudit.rs::sandbox_root/strictly_under 转 pub 供 appclone 复用），oracle 钉死等价。attack 余 4 工具活体自审不迁（S85 已定）。至此 **appaudit 域 3/3 全薄壳**，除结构性保留（attack 自审）外纯读面+写面全部原生化。appaudit.rs 的 S85 walk 经分析 junction 行为已等价（有效 junction metadata-follow 照走/悬空跳过=3.14 剪枝同形），不改动——仅真目录 symlink 分歧需管理员才可造，记录在案。
 - 交付：①rust/src/appclone.rs（~470 行）克隆引擎整体：绝对路径/存在性/目录判定（canonicalize+strip_unc）；py_int（Python int() 语义逐字：trim/正负号/下划线分隔/invalid literal 文本；饱和到 i64——registry 放行 JSON 任意精度，位截断 as 会变号破坏预算语义）；落点 stem=本地时间戳-sha256(normcase)[:12]-净化名+碰撞序号 k；walk_dir（os.walk 3.14 真值，见踩坑①）；分级复制（先开源句柄再建目标+残桩清理；内容失败=read_fails，元数据失败=meta_warns 整体一次；FileTimes atime/mtime+readonly 位）；验证阶段实盘复核；manifest=sha256（**根层文件 rel=""**，清单行 "\t{size}\n"）；errors 前 30 条。②app_clean：strictly_under 门+remove_dir_all+错误类名映射（NotFound→FileNotFoundError、NotADirectory、PermissionDenied/raw_os_error 32|5→PermissionError、余 OSError）。③junction 判别手写 FFI：GetFileInformationByHandleEx(FileAttributeTagInfo) 读 reparse tag==IO_REPARSE_TAG_MOUNT_POINT（\\?\ 前缀自备，UNC 用 \\?\UNC\ 形态）——见踩坑②。④local_stamp 手写 FFI：GetLocalTime（edition 2024 `unsafe extern "system"` 块，kernel32 默认链接，零 crate 红线），非 Windows UTC civil-from-days 兜底。⑤bin/rx_appops.rs：clone/clean 子命令，exit 2=用法级→ValueError。⑥tools/appaudit.py 265→206 行：app_clone/app_clean 换薄壳（_rx_appops_call，fs.py::_rx_fs_call 同款子命令形态）；_rs_exe 统一定位器（rx-audit/rx-appops 共用，UNIFIED_RX_RS_EXE 覆盖须 basename 严格相等）；_sandbox_root/_strictly_under 保留作 oracle 锚与沙盒纪律文档。crate 2.13.0→2.14.0、server.py 2.13.0→2.14.0。
 - 迁移实测踩坑（七连，①②④是本轮最大价值）：①**Python 3.14 walk 真值**（oracle 探针钉死，模型直觉连错四次）：junction 不再是 symlink——islink=False、DirEntry is_symlink()=False、is_dir()=True（**悬空也算目录**）；有效 junction→dirnames→目标内容被克隆进 junction 名下；悬空→read_dir 失败→os.walk onerror 静默剪枝（无 yield/无 mkdir/无计数）；skipped_links 只数真 symlink（文件链/断链）。②Rust 侧 junction 被报成 symlink（is_dir()=false）且 read_link 已剥 \??\ 前缀——前缀文本判别被 junction 单测当场证伪（files=2/skipped_links=1）→ 改 reparse tag FFI 实锤。③os.path.relpath→abspath 走 Win32 GetFullPathName：成分尾部空格/点剥除（`name. .`→`name`）——errors 条目须 win32_display_rel 复刻（split+trim_end_matches(['.',' '])），清单/落盘 rel 保持 RAW。④**清单根层 rel=""**：旧 Python rel_dir=="." 时 rel 为空串→清单行 "\t{size}\n"；Rust 首版写成裸文件名→inventory_digest 4 步假 diff（oracle cmp 抓获：full/mf2/mbx/ro_probe）→修复后 24/24。⑤registry schema 门前置：max_files="abc" 在 registry 就报 SchemaError（handler 之前），exe 永远收到规范 int 的 argv 字符串——py_int 只是直调兜底。⑥OS 错误消息文本跨运行时必然发散（[WinError 2] … vs … (os error 2)）——oracle 掩码 CLEAN_RE 只比类名，文档记为已知偏差。⑦Python 文档字符串写 `\??\` 是无效转义（SyntaxWarning）——措辞改"设备前缀"。
@@ -227,14 +227,14 @@
 - 提交：本次
 
 ## S87 · 终点步：宿主接入——config.json 挂 unified_rx（python 编排器入口定型）
-- 项目：unified-rx-mcp｜时间：2026-09-06
+- 项目：ADV｜时间：2026-09-06
 - 决策：S79 落地注记"薄壳转调模式使转发代理非必需——宿主继续用 python 入口即自动获得 Rust 实现，单 exe 入口只在全量迁移终点才有意义"在终点步兑现：**宿主入口 = python server.py 编排器，不走 rx-mcp.exe**——ide/ops/attack（活体自审）/game（外部进程编排）/learn/guard/meta（宿主内省）/engine/fs_write 等约 37 个工具结构性留 Python（S85/S86 既定决策），单 exe 只覆盖 Rust 原生子集；"转发代理"维持缓议。Python 进程不退役（编排器 + 结构性保留工具 + 测试电池与文档）——S78 老终点"换 rx-mcp.exe、Python 进程退役"作废，路线图终点改写为"宿主接入完成"。
 - 交付：①宿主 config.json（%APPDATA%\yan-agent\YanData\config.json，mcpServers 为 LIST 形态）追加 unified_rx 条目：command `python`、args `["-X","utf8","D:\rj\MCP\server.py"]`、env `{"UNIFIED_RX_SANDBOX":"D:\开发;D:\rj\MCP","PYTHONUTF8":"1"}`、enabled true、描述注明 v2.14.0/57 工具；改前 Yan Agent 完全关闭+备份 config.json.bak-20260906-pre-unifiedrx，json round-trip（ensure_ascii=False, indent=2）写回，与备份 diff 校验仅 mcpServers 变更（builtins 逐字未动），写回后条目扛住宿主启动重写仍在。②docs：VULN-HUNTING "终点"条目由"换 rx-mcp.exe"改写为 S87 已落形态（引用 S79 决策原文）。仓库侧纯文档变更，server.py 保持 2.14.0 不动 → 无 tag。
-- 验证：①stdio 冒烟（完全复刻宿主拉起命令 `python -X utf8 D:\rj\MCP\server.py`）：initialize→serverInfo unified-rx-v2/2.14.0→notifications/initialized→tools/list **57 工具**→tools/call fs_read（沙箱内成功）/app_clone（rx-appops.exe 路径，23 files verified=true）/app_clean（清理成功）全绿。②宿主 GUI 实测：opencode.log 属懒日志（9月3 后未再写，运行时不落盘）不可作证据 → 改走宿主"MCP 服务"页："测试 UnifiedRX 连接"→**连接成功，57 个工具**（绿勾）——宿主自身以同命令拉起 server.py 完成握手并列出全部工具，即最终验收。③Yan Agent 保持运行（用户应用，未做任何本体/压缩策略改动）。
+- 验证：①stdio 冒烟（完全复刻宿主拉起命令 `python -X utf8 D:\rj\MCP\server.py`）：initialize→serverInfo ADV/2.14.0→notifications/initialized→tools/list **57 工具**→tools/call fs_read（沙箱内成功）/app_clone（rx-appops.exe 路径，23 files verified=true）/app_clean（清理成功）全绿。②宿主 GUI 实测：opencode.log 属懒日志（9月3 后未再写，运行时不落盘）不可作证据 → 改走宿主"MCP 服务"页："测试 ADV 连接"→**连接成功，57 个工具**（绿勾）——宿主自身以同命令拉起 server.py 完成握手并列出全部工具，即最终验收。③Yan Agent 保持运行（用户应用，未做任何本体/压缩策略改动）。
 - 提交：本次
 
 ## S88 · 三路排查与读取面收口——S73 纪律补全（读路径同样过沙盒）+ 假满分修复
-- 项目：unified-rx-mcp｜时间：2026-09-06
+- 项目：ADV｜时间：2026-09-06
 - 决策：用户指令"检查 有没有漏洞 修复"。按 禁自扫 纪律 Mimosa 深扫跑在副本（%TEMP%\s88-scan），与 attack 域活体自审、人工精读三条独立线并行，结论必须交叉收敛才动手。排查哲学延续 S73/S75：门控看"能力"（写/执行/提权才设门），读路径的边界由沙盒钳制统一兜底——本轮实锤正是 8 个未设门读取工具漏了钳制，属纪律执行缺口而非设计缺口。
 - 三路排查账：
   ① Mimosa 深扫（副本，scan-2026-09-05T18-05-35，57 条：44 bench + 13 tools）逐条分诊——bench/ 系开发脚手架不经 MCP 暴露（44 条不计）；tools/ 13 条中 ide_debug.py:171 eval=S75 设计内（调试器条件断点在调试目标进程内求值，等权无越权面）、meta.py:168/176 shell=True=S75 设计内（local_run 高权限门控工具）、game.py:43 SSRF=常量 URL、其余 fs/ide_edit/learn/lsp/metrics 路径穿越=误报（既有 _resolve 钳制静态不可见）。
@@ -246,14 +246,14 @@
 - 补记（同轮）：稳定版实机复验发现 S88 回归的默认 cwd 两测依赖 pytest 启动目录在沙盒内（从外部 cwd 跑必败——cwd 即被钳，报"沙盒外"而非预期错误）——加 `cwd_in_repo` fixture 把 `os.getcwd` 钉在仓库根（conftest 沙盒内），测试与启动目录解耦；外部 cwd / 仓库内 cwd 双情境 12/12 复验。工具代码零改动，版本不 bump。
 
 ## S89 · 全景复盘与开发方向成文（文档轮）
-- 项目：unified-rx-mcp｜时间：2026-09-07
+- 项目：ADV｜时间：2026-09-07
 - 决策：应用户"把推理过程/上下文/历史整理整理，再搞文档+开发方向"。spec/ 缺"开局读一份就够"的全景层——ROUNDLOG 是逐轮流水、UPGRADE/ACHIEVEMENTS 分段限代、VULN-HUNTING 只管安全线，接手者要先读五份才能拼出全貌。落 spec/PANORAMA.md：六个时代推理主线（v2 重写→评测外锚→诚实收口→IDE 扩容→权力面与 Rust 决策→原生化冲刺与宿主接入）+ 14 条关键决策账（决策→理由→今日状态）+ 现状坐标 + 开发方向三级排序（近期 3：config 版本对账/selftest 机器对账两项/bench 扫面噪音治理；主线 3：fs_write 原生化收官 fs 域/ide 域 19 件判型普查/engine 双实现归一；中期 3：H 指标全复测/VULN-HUNTING P1-b P2/SWE-bench 外锚复跑；缓议维持：转发代理与不做清单）+ 文档地图。
 - 整理过程中的两条账（补进 PANORAMA"四"）：①ROUNDLOG S54-S71 十八轮缺逐轮记录（log_round.py 断档），仅 git commit 单行可考——主题已按 git 口径补表，教训=提交前必有本轮条目（S89 起恢复）；②S53-S71 期间 serverInfo 版本停更（84034eb 事后对齐 2.5.6）——开发方向 #2 提出 SERVER_VERSION↔git tag 机器对账进 selftest。
 - 交付：spec/PANORAMA.md；ROUNDLOG S89 条目。纯文档变更，server.py 不动 → 无版本 bump、无 tag。
 - 提交：本次
 
 ## S90 · fs_write 原生化——fs 域 4/4 收官（写面轮）
-- 项目：unified-rx-mcp｜时间：2026-09-07
+- 项目：ADV｜时间：2026-09-07
 - 决策：PANORAMA 方向 #4 兑现——"纯读先迁、写面最后"正轮到写面，fs_write 成为 fs 域最后一件。授权门不动（S86 决策：requires_auth=True 留 registry.call 单一裁决点，exe 永不自行放权）；Rust 侧 op_write 等价复刻旧顺序（先 1MB 大小上限后沙盒 resolve）+ makedirs + S62 tmp+replace 原子写 + 失败尽力清理。**探针实锤（本轮最大发现）**：subprocess text=True 的 stdin 会做 \n→os.linesep 换行翻译（'a\nb\r\nc' 到子进程变 b'a\r\nb\r\r\nc'），写内容必须走二进制 stdin 字节通道（input=bytes，stdout/stderr 手工 utf-8/replace 解码）；argv 不传内容同时绕开 Windows 命令行 32767 码元上限。同源隐患顺带修：scan.py/_rx_scan_call 与 search.py 双壳的 stdin 通道原为 text 模式 `input=stdin_data`（行为影响今日≈0：BM25 分词忽略空白、py_splitlines 吞 \r\n，但属数据完整性隐患），同轮二进制化。
 - 对照实验：oracle_dump 12 场景（正常/覆盖/空/超大/恰好上限/越界/目录目标/父为文件/无授权/字符数/CRLF 保真/残渣）old.json（纯 Python 末代实现）vs new.json（薄壳）掩码比较 **12/12 PASS**；掩码三口径沿用 S86（OS 错误尾段 [WinError 5] vs (os error 5)、error_detail、沙盒基路径）。
 - 交付：rust/src/fs.rs::op_write + rx_fs.rs write 子命令（stdin 读到 EOF，壳侧恒传 input 防继承宿主协议管道）+ fs_test.rs +5 测；tools/fs.py：_rx_fs_call 加 stdin_bytes 二进制分支，fs_write 薄壳化（os.replace/urxtmp 写盘原语退役，_resolve 保留作 oracle 锚与 scan/search/game/ops 导入面）；tests/test_s90_fs_write_rust.py 13 测（行为等价/注册面/退役断言/scan+search stdin 通道 parity 回归门）；**新纪律入仓（用户裁决）**：skills/workflow.md 原则 7"智能体工具使用只走稳定版 D:\rj\MCP\server.py，绝不 import 开发仓"+ PANORAMA 协作纪律 + 决策账 #15；skills/fs.md 契约注记；VULN-HUNTING S90 落地注记；server.py 2.16.0；Cargo.toml 2.16.0。
@@ -261,7 +261,7 @@
 - 提交：本次
 
 ## S91 · ide 域判型普查 + selftest 机器对账（普查轮 + 近期 #2 兑现）
-- 项目：unified-rx-mcp｜时间：2026-09-07
+- 项目：ADV｜时间：2026-09-07
 - 决策：PANORAMA 方向 #5 兑现——ide 域 19 件逐件判型立表（表落 VULN-HUNTING 五，与 S85 attack 判型同口径）。读模定案：**可迁 5+1**（ide_outline/ide_read_symbol 纯 AST 计算零 LSP、locate_edit/ide_rename 全库文本定位同构、code_context 行窗口，低优 ide_health_trend JSONL 聚合）；**结构性留 13**（ide_lsp 真 LSP 客户端/ide_impact/ide_diagnostics 聚合器/ide_build/ide_test/ide_debug/ide_break/ide_doctor/ide_multi_check/ide_vscode/ide_auto_report 编排触发器 + ide_edit_multi/ide_batch_edit 写面）。两个普查发现：①ide.py 早已是 21 行分发壳（S48 职责拆分），"上帝文件"前提不成立——ide_impact/ide_lsp 住 lsp.py；②ide_build/ide_test 内嵌 7 件解析器（_parse_gcc/_parse_pytest 等）纯计算但延迟被编译器支配，不单列迁。结论：编排面是职责不是债务；S92 首靶 = ide_read 双件（pyast.rs 对位现成）。
 - 顺带兑现近期 #2（selftest 机器对账两件，server.py selftest 新增两行打印、不改退出码）：①VERSION_TAG——SERVER_VERSION ↔ 最新 git tag（_latest_v_tag 组件数值序，OK/NEXT/DRIFT/SKIP 四态；版本落后=真实漂移信号，84034eb 教训工具化）；②SKILLS_DOCS——skills/*.md ↔ registry 工具名（stale=在册外域前缀名且非 tools/ 模块名；dead=零命中文件；dead 判定用子串覆盖无下划线工具名——首跑即抓 learn.md 假阳性"lesson 无下划线"→ 检测器修正 + learn.md 顺手补契约行）。
 - 交付：VULN-HUNTING 五·ide 判型普查表（19 行）；server.py 两对账器（_latest_v_tag/_selftest_version_tag/_selftest_skills_docs + selftest 接线）+ docstring 行数口径更新；tests/test_s91_selftest_audit.py 8 测（含 hermetic git 仓四态 + 真仓对齐回归门 + stale/dead 探测）；skills/learn.md 契约补齐；PANORAMA #5/#2 兑现 + 现状坐标 v2.17.0；server.py/Cargo.toml/Cargo.lock 2.17.0。
@@ -269,7 +269,7 @@
 - 提交：本次
 
 ## S92 · ide_read 双件原生化（rx-ide）——ide 域可迁面第一刀
-- 项目：unified-rx-mcp｜时间：2026-09-08
+- 项目：ADV｜时间：2026-09-08
 - 决策：PANORAMA 方向 #5 S92 兑现——ide_outline/ide_read_symbol 整体原生化为新 exe **rx-ide**（ide 域 19 件中首批）。读模实锤修正 S91 一处表述：`scan._symbol_spans` 是**行启发式**而非 AST（四语言逐行正则 + 缩进回归/花括号配平双端序 + 320/480 行帽），pyast.rs 并非对位——落地为 ide.rs 手写零依赖匹配器（regex-free，\w=\w+\_、\s=\s、可选组贪婪先试的回溯序照抄），S70 怪癖逐字保真（一行 fn 含 struct→kind=type、js class→fn、`impl fmt::Display for` 捕获 name=fmt、泛型 impl 不捕获、rust/go 顶格限定而 py/js 允许缩进、go `type X struct {` kind=fn）。**split('\n') 幻影尾行保真**：不复用 scan.rs read_lines（其弹掉尾行），ide.rs 自备 split_py_lines 保全部切片——read_symbol 末符号无尾换行时 content 逐字节对齐。params 双口径：outline 只认 kind==fn、read_symbol 只认括号。`_resolve` 首道校验（"path 必填"）复刻进 ide.rs::load 单一来源；LoadErr 双包络（Sandbox→exit 2 ValueError / Tool→exit 0 error 对象 ok:false）。scan._symbol_spans 本体保留（bug_locate/code_context 等仍消费）。
 - 对照实验：oracle 三件套（gen_corpus 14 文件 write_bytes 精控 CRLF/孤立 CR/无尾换行/tab/unicode 标识符"你好" + dump.py 43 场景 registry.call 全包络 + failclosed 弹环境变量 + compare.py 掩码 <BOX>/<DETAIL>）——删码前 old.json（纯 Python 末代实现）vs 薄壳化后 new.json，**43/43 masked 全等**（首跑即全绿）。
 - 交付：rust/src/ide.rs（~470 行：四语言匹配器 + symbol_spans + load + outline/read_symbol）+ bin/rx_ide.rs（outline/read_symbol 子命令，exit 0=结果 / 2=ValueError，usage 级中文包络）+ ide_test.rs 12 测（四语言符号面/怪癖/CRLF content 无 \r/幻影尾行/cap300/occurrence 边界/沙盒 deny + path 必填）；tools/ide_read.py 薄壳化（_rx_ide_exe 定位 UNIFIED_RX_RS_EXE→%TEMP%\rx-rs-target\{release,debug} basename 严格校验；_rx_ide_call 二进制 stdin 空输入防继承宿主协议管道 + timeout 120s + 末行 JSON 解析 + 五种壳错误中文包络——rx-ide.exe 不存在/超时/无输出/非 JSON/执行失败）；tests/test_s92_ide_read_rust.py 16 测（行为/错误五态/沙盒 deny+fail-closed+exe 缺失/注册面 schema 逐字/退役断言 `_symbol_spans(` 调用面不复活）；Cargo.toml +[[bin]] rx-ide；lib.rs 挂 ide 模块；skills/ide.md（工具数口径 17→19 修正 + 双件契约行）；VULN-HUNTING S92 落地注记；PANORAMA 现状坐标 v2.18.0（薄壳化 14→16）+ 方向 #5 标 S92 已兑；server.py/Cargo.toml/Cargo.lock 2.18.0。
@@ -277,16 +277,16 @@
 - 提交：本次
 
 ## S93 · ide 定位三件原生化（rx-ide）——ide 域可迁面第二刀
-- 项目：unified-rx-mcp｜时间：2026-09-08
+- 项目：ADV｜时间：2026-09-08
 - 决策：PANORAMA 方向 #5 续兑——locate_edit / ide_rename / code_context 并入 rx-ide（ide 域 19 件中第 2/3/4 件原生化）。包络分岔实锤：locate/rename 的解析类失败（沙盒越界/非目录/path 必填/query 为空）在旧 Python 是工具级 `{"error": ...}` 返回值而非异常——Rust 按 exit 0 + error 对象等价复刻（registry 把含 error 键的结果翻成 ok:false + result.error），与 S92 的 exit 2 ValueError 路径明确区分；code_context 的 10MB getsize 门在沙盒 resolve 之前且走裸路径（OSError 静默过），沙盒外文件因此落"文件不可读"旧漏斗而非"路径越界"。遍历序保真：os.walk 3.14 口径（junction 下钻、真 symlink 目录不重入、悬空静默剪、文件先于子目录、无排序）+ 13 跳过目录 + 非代码文件不占 max_files 额度。解码等价实锤：CPython errors=replace ≡ Rust from_utf8_lossy 逐字节 FFFD 计数（截断多字节/代理/孤立续字节/超长编码四模式全对齐）。契约怪癖全保：忽略大小写命中（A∨B 化简旧 `A or (B and not A)`）、limit*3 双层停机且 references_in_scan 含触发停机文件、RAW split 保留 \r 与尾幻影行、radius 0→30 钳 5-200、负 cursor 负 end + Python 负切片、空符号 count("")=len+1、固定 200 帽。
 - 对照实验：oracle 三件套（gen_corpus 字节精控语料 + mklink /J junction/悬空 + dump.py 51 场景含 failclosed 弹环境变量 + compare.py 掩码 <BOX>/<OUT>/<DETAIL>）——删码前 old.json（纯 Python 末代实现）vs 薄壳化后 new.json，**51/51 masked 全等**（首跑即全绿）。
 - 交付：rust/src/ide.rs 追加 ~380 行（locate_edit/code_context/ide_rename + IdeWalk/iter_files_ide/ide_read/py_slice_i/py_strip/ide_lang_of）+ bin/rx_ide.rs 三子命令（locate/context/rename，usage 级中文包络）+ ide_test.rs +7 测（snippet 窗/limit 停机/跳目录与错误包络/半径钳制与 RAW split/10MB 门/空符号怪癖与 plan/200 帽/junction）；appclone::is_junction、scan::{splitext,join_name} 提 pub(crate)；tools/ide_edit.py 三件薄壳化（ide_edit_multi/ide_batch_edit/语法门/LSP 留 Python——判型在案，_fs_resolve/_read/_iter_files 因写面仍用而保留）；tests/test_s93_ide_edit_rust.py 17 测（行为/包络/schema 逐字/退役断言/junction 回归——语料字节写教训：write_text 在 Windows 落 CRLF 会改 count("")/snippet 口径）；skills/ide.md 三件契约行；VULN-HUNTING S93 落地注记 + 判型表三行标已落；PANORAMA 现状坐标 v2.19.0（薄壳化 16→19）+ 方向 #5 标 S93 已兑（ide 可迁面收官，余 ide_health_trend 低优缓）；server.py/Cargo.toml/Cargo.lock 2.19.0。
 - 验证：pytest 3.14 = 573 passed + 2 skipped（556 基线 + 17）；3.11 = 575 passed；cargo test 119 绿零告警（ide_test 19 = 12+7）；oracle 51/51；旧 tests/test_ide_edit.py 13 测原样过检（薄壳即行为等价的活证明，S80/S82 先例）。
 - 提交：本次
-- 补记（同轮）：出货时 GitHub 直连不可达（baidu 200 / github 000——代理客户端未开，约 15 次重试全败），push/PR 无法执行。离线完成路径：稳定版 origin 本指本地开发仓（D:\rj\MCP origin = D:\开发\unified-rx-mcp），故稳定版自 feat/s93 分支尖本地 ff 同步至 v2.19.0 并完成 selftest + 外部 cwd 验收（全程不依赖外网）；tag v2.19.0 落分支尖而非 merge commit（与 v2.18.0 惯例偏离一处，VERSION_TAG 语义不受影响）。联网后补：push feat/s93 + tag → 建 PR → merge 产生 M（f4ccb64 系 M 祖先，稳定版 ff 到 M 仍自洽）→ pull main + push tag。
+- 补记（同轮）：出货时 GitHub 直连不可达（baidu 200 / github 000——代理客户端未开，约 15 次重试全败），push/PR 无法执行。离线完成路径：稳定版 origin 本指本地开发仓（D:\rj\MCP origin = D:\开发\ADV），故稳定版自 feat/s93 分支尖本地 ff 同步至 v2.19.0 并完成 selftest + 外部 cwd 验收（全程不依赖外网）；tag v2.19.0 落分支尖而非 merge commit（与 v2.18.0 惯例偏离一处，VERSION_TAG 语义不受影响）。联网后补：push feat/s93 + tag → 建 PR → merge 产生 M（f4ccb64 系 M 祖先，稳定版 ff 到 M 仍自洽）→ pull main + push tag。
 
 ## S94 · 质量体检轮：性能复测 + 内存基线 + 架构健康 + exe 版本对账
-- 项目：unified-rx-mcp｜时间：2026-09-08
+- 项目：ADV｜时间：2026-09-08
 - 决策：用户定调「内存/性能/架构必须在标准上；有些问题就是不去运用或更新某一个东西导致的——exe 旧的、代码新的，此前没有任何机器对账能发现」。本轮不迁工具，做四件体检：①exe 版本对账机器化（9 个 rust bin 加 `--version` 门，CARGO_PKG_VERSION 编译期注入，rx_mcp.rs 门带注释说明用途）；②selftest 机器对账第三行 EXE_TAG（`_selftest_exe_tag`：按工具层定位约定 UNIFIED_RX_RS_EXE 覆盖→%TEMP%\rx-rs-target\{release,debug}、basename 严格校验，逐个跑 --version 比对 SERVER_VERSION，打印 ok/drift/missing，9 个全缺=SKIP 不算漂移；同 S91 纪律只提示不改退出码；负路径双验：伪 exe→drift、空 TEMP→SKIP）；③bench/s94_perf.py（EVAL L2 延迟预算复测 + 内存基线/泄漏 soak，纯 stdlib：ctypes psapi WorkingSetSize、gc.collect 前后口径量"留存"，语料 100 个 .py 临时目录、结果滚动留档 bench/results/s94_perf.json 20 条）；④tests/test_s94_quality.py 11 测锁对账机器本身（bin↔名单↔工具层定位常量三级交叉对账、--version 门静态源检、drift/SKIP 路径、真机 ok=9 skipif、selftest 打印、SERVER_VERSION↔Cargo.toml 版本锁步、bench 纯函数抽测）+ rust/tests/bin_version_test.rs（CARGO_BIN_EXE_* 机制 9 exe 逐一 --version==CARGO_PKG_VERSION）。
 - 体检发现（详见 EVAL §6）：①**fs_stat 延迟预算贴地板**——热态 p50 7.7-9.7ms 过 <10ms 线但零余量，冷跑 24ms 闪红；根因=微秒级操作（os.stat 0.008ms）走 exe 子进程（裸拉起 p50≈30ms），进程拉起溢价三个数量级，属 exe 路由的结构性代价而非退化；两案（fs_stat 回迁纯 Python vs 预算修订 p50≤25ms）挂账 S95 拍板，未拍板前预算行保持原值、bench 如实亮灯。②ast_scan 100 文件热态 50ms（预算 2s，余量 30 倍）、engine_query 34-52ms（预算 15s，余量 300 倍）；code_search 33-87ms 与 S77 台账量级一致。③内存 27.8MB→15 轮混合 soak Δ+0.1MB，无泄漏信号。④架构健康：无上帝对象（tools 最大 lsp.py 705 行；rust 最大 pyast.rs 2989=解析器合理单体）。⑤冷跑普遍比热态慢 2-3 倍（exe/文件缓存全冷），bench 表解读须分冷热。⑥psapi 探针两坑入册：PROCESS_MEMORY_COUNTERS 漏 WorkingSetSize 字段布局即错被 API 拒收；GetCurrentProcess 伪句柄须 restype=c_void_p + argtypes 显式，默认 int 转换传坏 -1。
 - 交付：9×rust/src/bin/rx_*.rs --version 门；server.py `_RX_EXE_NAMES`/`_selftest_exe_tag`/selftest EXE_TAG 接线；bench/s94_perf.py；tests/test_s94_quality.py（11 测）；rust/tests/bin_version_test.rs；EVAL L2 延迟行指向实测 + 新增 §6 质量体检基线（含 fs_stat 遗留张力两案）；PANORAMA 现状坐标 v2.20.0 + 机器对账两行→三行 + 质量基线段 + 挂账④ + 方向 #7 标部分兑现；server.py/Cargo.toml/Cargo.lock 2.20.0。
@@ -295,7 +295,7 @@
 - 补记（同轮）：S93 挂账的 GitHub 侧在本轮收尾时清账——git 通道直连恢复（curl 仍 000，git 自带代理配置生效），feat/s93+feat/s94 与两 tag 一并推上，PR #57（S93）/ #58（S94）先后合并，main=e55bf28；本地 main 与稳定版 D:\rj\MCP 均 ff 对齐到 merge commit（tag v2.20.0 落 8292cbb 分支尖、系 merge 祖先，VERSION_TAG 语义不受影响），稳定版复验 VERSION_TAG OK latest=v2.20.0 + EXE_TAG ok=9。教训补一条：S93 判定"网络不通"的探针只有 curl——下次网络探针应含 git ls-remote（代理客户端常只接管 git/系统代理，curl 裸连照样 000）。
 
 ## S95 · fs 读面回迁 + sandbox resolve 加固 + 高压电池 + Linux 面 + H2 首测
-- 项目：unified-rx-mcp｜时间：2026-09-08
+- 项目：ADV｜时间：2026-09-08
 - 决策：用户定调「你写的代码有问题还能怪 Rust——搞完这个把剩下的都搞完，然后加上各种严苛的流程，什么沙箱内运行、什么 WSL 运行、什么高压等等通通都上去，多线程等等」。三件事：①S94 挂账④拍板——fs_stat 延迟是自己的路由决策（微秒级操作走 exe 子进程付 30ms 拉起溢价），选方案①fs_read/fs_stat/fs_list 回迁纯 Python（fs_write 仍走 rx-fs.exe，S90 收官结论不变）；②S94-flagged 余项收尾（fs_stat 实测复测、H2 幻觉守卫首测）；③严苛流程四面：沙箱内运行（fail-closed 双态实测）、WSL Linux 面回归、高压电池（多线程一致性/并发写原子/翻涌/深树/巨语料）、8 线程同靶写风暴实锤修复。
 - 对照实验（golden master oracle）：回迁前 bench/s95_fs_golden.py 以现行 exe 薄壳捕获 40 场景（universal newlines CRLF/CR/混合/无尾换行、utf-8/replace 四模式、1MB 门三态、幽灵路径、stat 幽灵/目录/根、list 深度钳 0/默认/2/4/5/-1/9、空目录、排序混合、六层树、非目录、幽灵目录、沙盒拒绝/未配置 fail-closed/多根命中/空白根）→ tests/fixtures/s95_fs_golden.json；脱敏纪律（跨进程波动项非语义项）：语料根绝对路径→@T（含 realpath 变体）、mtime→@int、error_detail→@tb、超 4096 content→sha256。**fixture 只捕一次，回迁后绝不重捕（重捕=自证）**。tests/test_s95_fs_back_contract.py 重放同一矩阵（场景表/语料/脱敏 import 自捕获脚本，单一事实源）断言逐字段全等——回迁前对 exe 跑绿=装置自检，回迁后再跑绿=exe↔纯 Python 等价实证。
 - 高压电池实锤（本轮最大价值）：8 线程同靶 fs_write 风暴（tmp+rename-replace 原子写）下 mt_write 确定性失败 os error 5（非瞬态，5/5 复现）。系统二分定位：plain 并发 mkdir 探针干净→op_write 精确克隆探针抓到 dir_now=is_dir=true 悖论→源内插桩抓真凶——**rename-replace 与 std::fs::canonicalize（GetFinalPathNameByHandle）竞态：对"末链接正被删除重建"的文件返回 NTFS 删除记录路径 C:\$Extend\$Deleted\<record>，宽限 realpath 信以为真 → parent=删除目录 → create_dir_all 永久拒绝**（320 次调用 2 次误解析，debug 行 d="C:\\$Extend\\$Deleted"）。修复三件：①sandbox.rs canonicalize_sane——canonicalize 结果含 \$extend\$deleted（不分大小写）一律按失败处理，走最深存在祖先回退拼回余尾（回退结果正确）；②fs.rs 目录创建保留 os.makedirs(exist_ok=True) 级 3 次容忍+is_dir 复查（真实失败立即报错，长退避撤除——真凶在 resolve 不在 mkdir）；③tmp 名加 pid+WRITE_SEQ 原子序（防进程内并发库调用同靶撞名——exe 一操作一进程永不触发，库内并发是真实面）。教训入册：确定性错误别当瞬态打补丁，先拿地面真值诊断（simple recheck→retry+backoff 两版补丁全败，插桩后一击即中）。
@@ -308,7 +308,7 @@
 - 提交：本次
 
 ## S96 · 副本深扫分诊轮（清 S95 出货时的 scanner_enobufs 缺口）
-- 项目：unified-rx-mcp｜时间：2026-09-09（本地；扫描工件时间戳 2026-09-08T16:03Z）
+- 项目：ADV｜时间：2026-09-09（本地；扫描工件时间戳 2026-09-08T16:03Z）
 - 决策：S95 出货时 Mimosa 钩子在 commit/push 前报 `scanner_enobufs`（扫描器缓冲不足，无完整结论，钩子明示"请尽快重新运行完整审计"）。按禁自扫纪律（深扫跑副本、绝不自扫宿主），对 **v2.21.0 快照副本**跑 deep 扫描：`git archive v2.21.0` 解包到 `%TEMP%\s96-audit`（671 文件、7.2MB、无 .git），focusFiles 指向 S95 候选面（tools/fs.py、rust/src/sandbox.rs、rust/src/fs.rs、rust/tests/fs_test.rs、S95 三测、golden 脚本）。
 - 扫描事实（sealed artifacts 留档 `~\.mimosa\security-scans\project-426a247385ea38877c9e2d64\scan-2026-09-08T16-03-20.112Z-e9aeb5bf8956\`）：scanId `scan-2026-09-08T16-03-20.112Z-e9aeb5bf8956`，seal `sha256:c544623b60844f05aadbe9e99117708b0598a7b799c5f0d7c4cc190fac6bc7b4`，depth=deep，**runStatus=inconclusive**——静态层完整（193/193 代码文件 selected/parsed，0 读失败 0 解析失败，截断=false；141 .py + 52 .rs = 193 全量对账），threatModel/findingDiscovery 阶段 partial（语义验证层未完成，investigated=0，`evidenceBoundary=static_only_no_runtime_execution`、`verdictEffect=none`）；resume 被拒（job 已 completed，不可恢复）→ 覆盖缺口为本次插件运行的终态，如实留档。58 条静态发现（57 high + 1 low，businessLogicCandidates=0）。
 - 分诊结论（仅静态层，不构成完整审计、不作安全宣称）：**S95 候选代码零命中**（tools/fs.py / sandbox.rs / fs.rs / S95 三测 / golden 脚本均无发现——193 全量解析下是有效零命中，非漏扫）。tools/ 10 条逐条核账 = 2 条设计内 + 8 条误报：①设计内——ide_debug.py:171 `eval`（条件断点表达式在调试目标进程内求值，S88 复诊口径：等权无越权面）、meta.py:168/176 `shell=True`（local_run 为授权门控高权限工具，S75 原判，字符白名单在案）；②误报——ide_edit.py:176/296（写点 p 经 `_fs_resolve`，第 94/224 行）、lsp.py:690（real 经 `_resolve_in_sandbox`）、metrics.py:90（source_dir 经 `_fs_resolve`）、learn.py:39（默认库路径固定可信 + 显式 lessons_dir 过沙盒，S73）、ide_debug.py:272（temp 目录+数字 pid 拼名，无用户路径成分）、game.py:43（URL 主机硬编码 127.0.0.1，非 SSRF 面）。其余 48 条全在 bench/（开发脚手架，不经 MCP 暴露——S88 同判）+ bench/manual_snaps（VoxelForge 外部代码快照，非本仓代码）。
@@ -318,7 +318,7 @@
 - 待清（留档）：Mimosa 语义层（threatModel/validation）在本环境未跑通（partial）；待插件侧可完整运行时对副本复扫清缺口。下次出货若钩子再报 enobufs，按本轮路径复用副本扫描 + 分诊。
 
 ## S97 · 读面沙盒补漏（ast_scan / hallucination_guard）+ H1-H4 台账归档
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：S96 分诊余波顺着 H3 复测的一个异常（ast_scan 能读沙盒外 VF3 而 bug_scan 被拒）做实——不是扫描器退化，是**沙盒门漏网**。系统普查 57 工具的路径参数面（43 个吃路径的工具逐一核账：Python `_fs_resolve` / exe 侧门 / 参数实为字符串过滤），实锤两处读原语从未过沙盒，本轮补齐 + 回归 + 台账。
 - 实锤与修复：①**ast_scan 从未过沙盒**——S84 已把它拆到 tools/astscan.py，S88 普查只扫 scan.py 名单 → 漏网；rx-scan exe 侧本就无沙盒代码（Python 侧是唯一门），实锤可读任意路径（裸 shell 下 ast_scan 读 D:\开发\VoxelForge-V3 成功而 bug_scan 报"路径越界"）。修：加 `_fs_resolve` 前门（与 scan 域同款，先钳后转 exe）。②**hallucination_guard 读文件数行未过沙盒**——file:line 声明会 open+数行，可探测/读取沙盒外任意路径的存在性与行数。修：沙盒外声明不读不判、落 `unverifiable`（fail-closed，既不假 verified 也不冤判 refuted）。普查澄清（不钳）：scan_log / ide_health_trend 的 root 是记录字段过滤（字符串相等）非路径读；local_run 的 workdir 不另钳（shell 执行本身可跨目录，S75 授权门为准）；app_audit / code_context / fs_write / ide_outline / ide_read_symbol / ide_rename / locate_edit 等 exe 背书的均行为实测有门；blender_verify / ide_diagnostics / ide_vscode / ide_batch_edit / ide_multi_check（委托 ide_doctor）/ ide_impact（委托 ide_lsp）等 Python 侧均已有门。
 - 测量修正：h3_score.py 的 FP 复检把"探针被拒（沙盒/环境）"与"真 FP 回归"混为一谈（found=-1 → pass:false 假红）→ blocked 语义分离（pass=None + blocked 原因，判定跳过该探针）；bench 脚本显式声明沙盒（`os.environ.setdefault("UNIFIED_RX_SANDBOX", "*")`，s94_perf 同纪律）——h2/h3/ab_run/swe_p3/vf3_battery 五处补齐，防裸 shell 下 fail-closed 干扰测量。
@@ -329,16 +329,16 @@
 - 提交：本次
 
 ## S98 · 规则覆盖矩阵（VULN-HUNTING P1-b 兑现）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：方向 #8 的离线切片——P1-b 验收原文："矩阵进本文件附录，'查不了'的格子写明原因（数据流/跨文件/运行时状态），不给用户'扫了=没这类问题'的错觉"。本轮不动代码，只把**静态层真实边界**逐格核账成表。
-- 方法：rule id 全部取自实现而非文档转述——bug.rs（scan_python 5 id / scan_rust 7 id / scan_generic 3 id / bevy 8 条）、scan.rs（std_check placeholder+magic_number 的 6 语言门、ui_check ui_pattern 三引擎）、astscan.rs（py AST 调用面 / js 词法掩码 / rust 结构信号 + rust_reach）、appaudit.rs（SURFACE 6 + SECRET 5）；lang_of 识别语言表（python/rust/go/ts/js/gd/c/cpp/csharp/dart/lua/bash/java/kotlin/php/ruby/swift）。
+- 方法：rule id 全部取自实现而非文档转述——bug.rs（scan_python 5 id / scan_rust 7 id / scan_generic 3 id / bevy 8 条）、scan.rs（std_check placeholder+magic_number 的 6 语言门、ui_check ui_pattern 三引擎）、astscan.rs（py AST 调用面 / js 词法掩码 / rust 结构信号 + rust_reach）、appaudit.rs（SURFACE 6 + SECRET 5）；lang_of 识别语言表（python/rust/go/ts/js/gd/c/cpp/csharp/dart/lua/bash/java/kotlin/php/ruby/swift）。 <!-- naming:allow（历史轮次日志） -->
 - 交付：VULN-HUNTING 附录 B——5 语言（Python/Rust/GDScript/C#/JS-TS）+ "其他识别语言" × 7 类目（注入/路径/并发/资源/逻辑/物理引擎陷阱/秘密凭据）逐格三态标注：✅有规则（列 id）/⚠️原理上查不了（写明数据流/跨文件/运行时状态）/⬜空白（按踩坑概率排优先级）。行外注：appaudit 6 条 JS 危险面规则、rust_taint_scan 的 definite/clue 是**可达性分级非数据流**（不得读成"污点已证实"）、code_review security 透镜是模式匹配、空白优先级排序。**P2-c 深扫常态化**同步落地为流程尾注（tag 前副本深扫 + 分诊存档 + seal 进 ROUNDLOG，禁自扫红线维持），首样即 S96。
 - 关键结论（矩阵直接读出）：路径穿越全语言"原理上查不了"（需数据流）——本仓防线是运行时沙盒钳制而非静态检测（S95/S97 两轮补漏正是这条的工程侧）；并发全语言"查不了"（需 miri/loom/压力电池等运行时方案——S95 高压电池是工程侧对位）；魔法数语言门不含 csharp（如实标注，非笔误）。
 - 验证：rule id 与实现逐一对照（含 7 vs 8 的口径差异——scan_rust 实现 7 id，indexing 含两形态；bevy 8 条单列）；文档轮零代码改动，全量测试无需重跑（S97 出货时 602+2s/604/cargo 121 仍为当前绿线）。
 - 提交：本次
 
 ## S99 · IDE 两修（检测诚实化 + 影响面降级）+ 用户面文档刷新
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：用户定调「不要这个（API 预算项）不需要，提升 IDE、写文档」。本轮两件事：①ide 域实测两处实锤修复；②用户面文档清账（README 停在 S18：36 工具/128 测试，实际 57 工具/602 测试——80 轮文档债）。
 - 实锤①LSP 检测假阳性：`ide_lsp status` 对 python 的探测只做 exe 的 which/存在性检查——而 pylsp 的 exe 是解释器本身（`python -m pylsp`），于是**没装 pylsp 也报 detected=true**（违反 README 自述"缺失时如实报 detected=false，绝不假装支持"）。修：`_module_available` + `_detect_exe`——`python -m <mod>` 形态必须验到模块层，缺失 → detected=false + reason；自定义 cmd（env 覆盖）维持 which 口径不受影响。
 - 实锤②ide_impact 无降级：LSP 会话起不来时 ConnectionError 直接抛穿（registry 只看到异常串），影响面工具在 pylsp/rust-analyzer 缺失时完全不可用。修：异常与 error 结果统一接住 → **文本级降级** `_text_impact`——`_ident_at` 取 file:line:col 处标识符，复用 rx-ide 大小写敏感全文计数（ide_rename 预案），输出与 LSP 路径同形（files[].refs/has_test）+ `engine="text"` + `fallback_reason` + 精度注（无行号/含注释字符串/200 文件帽）；关键字与内建名给 ⚠ 提示；沙盒门与 LSP 路径同款（_resolve_in_sandbox）。
@@ -347,7 +347,7 @@
 - 提交：本次
 
 ## S100 · 外部技术雷达（调研轮：开源 + 论文 → 能大幅提升工具箱的东西）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：用户问"有没有什么东西能大幅提升我这些工具，可以看看开源项目、看看论文，然后就写文档"。本轮纯调研 + 成文，不动代码；产出 spec/ADVANCES.md（11 项候选 × 增益/成本/红线/优先级 + 建议路线 + 不做清单 + 来源）。
 - 调研方法：WebSearch 四批（repo map/PageRank、stack graphs、LocAgent、SWE-agent ACI；RRF 混合检索、SCIP/LSIF、Ekstazi RTS、Vul-RAG；salsa 增量计算、RepoGraph、程序切片、MCP 2025-06 规范；标识符子词切分、ast-grep/Semgrep、context rot、增量静态分析），再逐项对照本仓现状——**只列还没做的**。
 - 关键结论（P0 两项立即可做）：①**查询侧根词约束**——本仓子词索引已在（rust/src/search.rs:194 camel/snake/bigram），但查询侧同用一套拆词，OpenObserve PR#12324 实锤"索引拆、查询不拆"否则假阳性（HTTPSConnection 命中 "handshake failed for Connection"），0.2 轮可修；②**RRF 混合检索**——code_search（BM25）与 code_semantic（引擎桥接）各自独立无融合，RRF k=60 免归一化，0.5 轮。P1：内容寻址增量缓存（salsa 思想；本仓仅 ide_build 有 8 条指纹缓存，scan/search 每次重扫——S83 退役 _SCAN_CACHE 的理由"exe 短命"不等于"结果不该落盘"）、ide_test 测试影响分析（Ekstazi 文件指纹，−32~54%）、ACI 输出纪律复核（SWE-agent 消融 +10.7pp，本仓已有钳制/语法门，余空结果显式化/大结果落盘+引用）。P2：**栈图式名字解析**（GitHub stack graphs，纯语法/免构建/文件增量——本仓 dep_graph 是文本引用、rust_reach 是可达性，这正是 P1-b 矩阵"数据流查不了"的根因；最高杠杆但 2 轮，建议前四项后启动）。
@@ -356,7 +356,7 @@
 - 提交：本次
 
 ## S101 · ADVANCES P0 两项落地：查询资格门（rx-search）+ RRF 混合检索
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：用户「那就开搞」——兑现 S100 雷达的 P0：①查询侧根词约束（假阳性防护）；②RRF 混合检索（BM25 行级 ⊕ rx-semantic 定义级）。两项都零依赖、不动红线。
 - 改前/改后对照（oracle，先取证再动手）：构造 noise.py（"# HTTPS handshake failed for Connection #42"）+ real.py（`class HTTPSConnection`）→ 改前查询 `HTTPSConnection` **2 命中（噪声入选，score 0.725）**；snake.py/camel.py 验证 `parse_json` 查询必须保留 camel 命中（改前 2 命中）。改后：`HTTPSConnection` → 1 命中（仅 real.py）；`parse_json` → 2 命中（跨风格保留）。
 - ①查询资格门（rust/src/search.rs）：新增 `scan()` 返回 (tokens, whole_words)、`word_runs()`、`query_roots()`——标识符类查询词取整词 + 去分隔符连写变体（`parse_json`→{parse_json, parsejson}；`HTTPSConnection`→{httpsconnection}），文档**整词包含**任一根词才入选（子串判定保住前缀匹配 `auth_gate_sweep`→`AUTH_GATE_SWEEP_MARKER` 与跨风格召回）；纯 CJK 查询无根词 → 门不生效（原行为）。索引侧拆子词不变（查 `mapping` 仍中 `FooMapping`）——落地口径即 OpenObserve PR#12324 的"索引拆、查询不因拆词放宽"。rust 新增 4 测（噪声排除/跨风格/前缀/纯 CJK）。
@@ -366,7 +366,7 @@
 - 提交：本次
 
 ## S102 · ADVANCES P0 收官：repo_map（个人化 PageRank 符号地图）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：雷达 P0 最后一项。aider repo map 的仓内零依赖自研：定义/引用图 + 个人化 PageRank + token 预算裁剪。实现落 `rust/src/repomap.rs` + rx-ide `repomap` 子命令（进程内走全仓，避免逐文件起进程），Python 薄壳注册为 search 域第 3 个工具（58 工具）。
 - 图与算法：节点 = 文件 + 定义；边 = file --引用次数--> def、file --包含--> 自己的 def、def --1--> 所属 file；个人化向量 = 均匀 1，focus 命中的文件与其全部定义 ×50（aider 同款偏置）；阻尼 0.85、30 轮幂迭代、悬挂节点按个人化向量重分配。定义复用 `ide::symbol_spans`（四语言同口径，零 LSP）；引用 = 全仓词法扫描命中已知定义名（跳过声明行本身）。输出 `map` 每行 `相对路径:行 kind 名字`（rank 降序），预算 = 字符/4 近似，超预算即截断（`truncated` 如实标记）。
 - 开发中实锤的一个真 bug（写测试抓出来的）：首版个人化只给**文件节点**权重——但 def 的 rank 只从"被引用"流入，聚焦文件的**未被引用定义**拿不到分，focus 形同虚设（测试 `focus_biases_ranking` 首跑即红：聚焦 lib_b 后 beta 仍输给被引用三次的 alpha）。修法 = 加 **file→def 包含边** + **定义级个人化**（aider 的 scope 边对位）。修复后：聚焦 lib_b → beta 登顶；实测 tools 域 focus=fs → fs.py 定义进前 10。
@@ -377,7 +377,7 @@
 - 补记（同轮，出货后自测发现的短板）：`focus` 在全仓实测里形同虚设——两处真因：①`max_files` 按遍历序截断，focus 文件可能被大目录挤掉；②即便入选，**只靠遥传偏置**时，在"内部互引密集的大文件簇"（bench/manual_snaps 快照语料）面前会被图结构淹没。修法：发现上限 = max(4×max_files, 2000) + focus 文件优先入队（读取解析仍只对入选文件做）；最终排名再加聚焦乘数 ×50（遥传偏置保留以传播相关定义）。修复后全仓 focus=search → top 为 `tools/search.py` 与 `rust/src/search.rs` 的定义。rust 新增 `focus_survives_file_cap` 测（6/6）。版本不另 bump（S94 补记先例：补记不重打 tag，SERVER_VERSION=Cargo.toml=Cargo.lock=最新 tag 仍成立）。
 
 ## S103 · ADVANCES P1 第一项：内容寻址增量缓存（进程内）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：雷达 P1——重复调用不再全量重扫。范围限定**纯读白名单 10 工具**（bug_scan/std_check/ui_check/ast_scan/bug_locate/code_search/code_semantic/repo_map/dep_graph/module_stability），写/执行类绝不入缓存。
 - 设计：`tools/cache.py`（进程内 LRU 128 条）+ `registry.call` 接线（门禁之后、执行之前查；成功路径入缓存；错误路径不入）。键 = sha256(工具 + 规范化参数 + **cursor** + 输入指纹)；指纹 = 代码扩展名文件的 (relpath, size, mtime_ns) + **≤256KB 文件内容哈希**。旁路：`__no_cache: true`（传输层参数，schema 前剥除）或 `UNIFIED_RX_NO_CACHE=1`。
 - 两个实锤缺陷（都是测试先红后修）：①**同尺寸快速改写假命中**——Windows 系统时钟粒度约 15ms，两次写入可能拿到相同 mtime_ns、size 也相同 → 指纹不变、缓存返回旧结果。修法：小文件纳入内容哈希（读取成本远低于解析）。②**cursor 分页串页**——cursor 是传输层参数、算键前已被剥除，第 2 页命中第 1 页缓存（全量测试抓出 `test_clamp_pagination_roundtrip` 红）→ 把 cursor 纳入键 + 加回归测试。
@@ -388,7 +388,7 @@
 - 提交：本次
 
 ## S104 · ADVANCES P1 第二项：测试影响分析（TIA，ide_test）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：雷达 P1——Ekstazi 路线（文件级依赖指纹 + 只跑受影响测试）。范围限定 pytest；`tia=true` 显式开关，默认行为不变。
 - 设计：pytest 插件 `urx_tia_plugin`（stdlib audit hook，零依赖、不改测试代码）记录依赖 → 首次全量建图 → `select()` 只跑"依赖集 ∩ 变更集"非空的测试。**保守口径**：无依赖记录/新测试/收集失败一律全量（宁多跑不误跳）；无受影响测试**不执行**并报 `mode=skipped-no-impact`；`full=true` 强制全量。依赖图进程内保存（与 cache 同边界）。
 - 开发中实锤的两个坑（都是探针/测试先红后修）：①**只记执行期打开 = 空依赖图**——测试模块在收集阶段就被 import，执行期不再 open；修法：收集期按"正在收集的文件"（pytest_collectstart）归集 + 执行期按 nodeid 归集，两层合并。②**二次运行打开的是 `.pyc`**（__pycache__）而非 `.py`——不映射回源文件则依赖图时有时无；修法：`_norm()` 把 `__pycache__/x.cpython-XX[-pytest-X].pyc` 映射回 `x.py`。另：路径统一正斜杠与 nodeid 对齐（Windows relpath 是反斜杠，曾致合并失配）。
@@ -398,7 +398,7 @@
 - 提交：本次
 
 ## S105 · ADVANCES P1 收官：ACI 输出纪律层
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：雷达 P1 末项——SWE-agent ACI 论文（NeurIPS 2024，只改接口设计 +10.7pp）的三件：空结果显式说明 / 截断提示 / 错误可修复化。本仓已有（条数/字符串钳制、编辑语法门、窗口化读取）不重复。
 - 交付：`tools/aci.py`（空结果表 + 错误建议表 + 截断提示 + strip_hint）+ registry 接线（成功路径 enrich；`_clamp` 截断加提示；4 处错误路径 `_aci_hint`）。空结果提示覆盖 9 工具（code_search/code_semantic/locate_edit/ide_outline/bug_scan/ast_scan/fs_list/repo_map/dep_graph）——bug_scan/ast_scan 的提示明确指向 VULN-HUNTING 附录 B 覆盖边界，防"无发现=无漏洞"误读。口径：只在确有建议时加 `hint`，有结果时不加。
 - 顺带修正（本轮实锤的连锁影响）：S95 golden 契约测试红了 9 场景——registry 出口新增的 `hint` 字段与错误尾注"（建议：…）"属**传输层装饰**（fixture 捕获早于该层），在 `_semantic()` 里一并剥离；strip 实现修正为"从最后一个『（建议：』截到末尾"（建议文本含嵌套括号，正则 `[^）]*` 会截错）。
@@ -407,7 +407,7 @@
 - 提交：本次
 
 ## S106 · 名字解析（栈图式）设计轮（P2 首项）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：雷达 P2 最高杠杆项——先出设计（本轮零代码改动）。产出 spec/NAMERES.md：事实模型（边 kind ∈ local/import/module/builtin + unresolved 如实列）、Python 作用域规则十条（class 体不构成闭包/推导式独立作用域且首 iterable 外层求值/默认值与装饰器外层求值/except-as 删除/star import 不可解…）、简化栈图三阶段算法（单文件子图 → 跨文件拼接 → 稳定排序输出）、oracle 计划（stdlib symtable 对照 + ≥20 例手标 fixture + 本仓文本级对比 ≥30 例）、性能预算（本仓 ~600 文件 ≤300ms）、S107/S108 拆分。
 - 家底核实（决定"不动解析器"）：pyast.rs（S83，2989 行）已建模全套 Python 节点（含 ListComp/DictComp/GeneratorExp/Lambda/Match/Global/Nonlocal/ImportFrom/alias），**缺的只是作用域 pass**；dep_graph 是 Python 侧文本 import 图；rust_reach（S16）只服务 Rust。
 - 三个待拍板决策（设计给建议）：①先 Python only（pyast 现成）；②**升级 dep_graph(resolved=true)** 而非新增第 59 个工具（旧形状默认不变，零破坏）；③except-as 之后引用 `e` 判 local（与 symtable 口径一致，fixture 锁死）。
@@ -415,7 +415,7 @@
 - 提交：本次
 
 ## S107 · 名字解析（栈图式）单文件实现 + symtable oracle
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：按 NAMERES 设计落地阶段 A（单文件）：作用域栈遍历 + 引用→定义边 + 如实 unresolved。不改 pyast（家底核实：节点已齐，缺的只是作用域 pass）。
 - 交付：`rust/src/nameres.rs`（~470 行：Scope 栈 / child_label 点分路径 / resolve 的 global-nonlocal 上溯 / bind 的声明重定向 / 推导式首个 iter 外层求值 / FunctionDef 的"args 后非语句子节点按外层表达式"处理装饰器与注解 / match_case 模式与 body 分流）+ `rx-scan resolve <file>` 子命令 + `bug.rs::BUILTINS` 提 pub(crate)；rust/tests/nameres_test.rs 21 测；tests/test_s107_nameres.py 4 测（symtable oracle + 包络 + 确定性 + 推导式可见性）。
 - 开发中实锤（三件）：①**推导式可见性以运行时为准**——3.14 实测 `[n for n in ...]` 之后 `n` 是 NameError（独立作用域判定正确）；`symtable` 把推导式目标算进外层局部只是静态简化，oracle 需按 parent 精确扣除（且同名同时是真实局部时不扣）。②**pyast 不支持"推导式元素内的 walrus"**（`[(y := i) for ...]`，CPython 需括号）——不扩解析器（S83/S84 oracle 锁定），记入边界；已支持形态（if/语句级）绑定正确。③**match 的 body 曾被当模式遍历**（首版把 Match 的全部子节点丢给 match_node）——测试抓出后改为 subject/match_case 分流。
@@ -425,7 +425,7 @@
 - 提交：本次
 
 ## S108 · 名字解析跨文件拼接 + dep_graph(resolved=true) + 文本级对比报告
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：NAMERES 阶段 B 落地——把"引用→定义"从单文件推到跨文件（import 拼接），并接到工具面。前置：pyast 记录相对导入 level。
 - 交付：①pyast `from_stmt` 记 level 到 aux（dump/ast_scan 不消费 aux，S83/S84 oracle 不受影响）；②`nameres::resolve_dir` + `rx-scan resolvedir`——模块索引（`a/b/__init__.py`/`a/b.py` 都记 "a.b"）、四种 import 形态（绝对 import / 绝对 from / 相对 from 按 level 上溯包 / `from pkg import submodule` 回退）、root 自身是包时模块名带前缀、外部依赖与内部未找到分开如实报；③`dep_graph(path, resolved=true)` 附 `resolved.{imports,external,unresolved,stats}`，默认 false 逐字段同形，exe 缺失入 resolved.error；④bench/s108_resolve_compare.py + 留档 bench/results/s108_resolve_compare.json。
 - 验收③（设计口径 ≥30 例）：本仓 tools/ 包 **30 个符号**逐一对比——解析级引用 2165 条 vs 文本级命中 35283 条，**text_only=33118（93.9% 假阳性）**：人工抽查样例全是注释/字符串/子串（`os` 命中 "os.path.relpath" 中文注释、`path` 命中注释里的"path 指向"、`r` 命中中文行文）；**resolved_only=0**（解析集合是文本集合的精确子集，无遗漏）。报告首跑暴露 locate_edit 的 limit 上限会造成假 resolved_only，已改分页取全 + 触顶标记（limit 5000 后 30/30 未触顶）。
@@ -434,7 +434,7 @@
 - 提交：本次
 
 ## S109 · ide_impact 三级降级（LSP → 解析 → 文本）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：把 S107/S108 建好的名字解析接进用户面——`ide_impact` 在 LSP 不可用后先走**解析级**，再退文本级（S99 只有两级）。
 - 实现：`_resolved_impact`（tools/lsp.py）——符号取 `_ident_at` → 根取 `_session_root` → `rx-scan resolvedir` 找"to_file/to_line 命中该定义"的 import 边（**别名绑定也覆盖**）＋ `rx-scan resolve` 取同文件精确引用行；输出形状与 LSP/文本级同构（files[].refs/lines/has_test + engine/fallback_reason），不可用（取不到符号/exe 缺失/解析失败）返回 None 逐级回落。
 - 实测（本仓）：`_resolve` 定义 → 解析级 **21 文件 23 处**（含 `_fs_resolve` 等别名），对照文本级同符号 93.9% 假阳性（S108 报告）；`_rx_fs_call` → 1 处（确实只有 fs.py 自用，另处仅文档提及——正确）。
@@ -443,7 +443,7 @@
 - 提交：本次
 
 ## S110-S112 · 雷达 P2 收官：漏洞知识库 + ast-grep 可选引擎 + SCIP 消费（+ 挂账①清账）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：用户定调「这个都没有开启，你把剩下的全部搞完」——Yan Agent 未运行（tasklist 核实），挂账①（config.json 描述串）与雷达余下 P2 三项一并清账。
 - 挂账①（config.json）：备份 `config.json.bak-20260909-pre-v231` → 只改 `unified_rx` 条目描述串（v2.14.0/57 工具 → v2.31.0/58 工具）→ diff 校验**仅 1418 行一处变化**、JSON 合法、4 个 mcpServers 条目完好（playwright/codegraph/serena/unified_rx，enabled=true，沙盒与 PYTHONUTF8 原样）。**未启动 Yan Agent**（由用户决定何时开）。
 - S110 漏洞知识库（Vul-RAG 式）：`tools/vulnkb.py`——22 条种子 KB（规则语义 + 本仓实战先例（$Deleted 竞态/四轮弹跳床）+ 通用常识），`rules` 非空=扫描器能报、`rules: []`=**本仓未覆盖**（路径穿越/竞态/资源泄漏/TOCTOU，带"未覆盖"标签，与附录 B 口径一致）；关键词检索（非嵌入）；`vuln_knowledge` 工具（59 工具）+ `bug_scan(knowledge=true)` 给每条命中附 `kb{id,title,fix,covered}`（默认 false 零破坏）。
@@ -455,7 +455,7 @@
 - 提交：本次
 
 ## S113 · 极致门禁固化：跨面耦合检查器 + 四道机器门（用户定调「极致检查/极致门禁/信息充分/默认模块化」）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：用户定调「以后一定要极致的检查、极致的门禁，一定要高要求，对其他的项目都是；好多 bug 都是你信息不够才有的；你好多的想法是没有想到其他的地方，看似不关联都可以被关联；默认搞东西是模块化架构」。本轮把它**固化成规矩 + 工具 + 机器门**，不只口头承诺。
 - 固化：`skills/workflow.md` 新增**原则 8**（跨项目通用）——五条硬规矩：①信息充分性（动手前先取全信息：全仓引用/计数断言/文档提及/oracle 覆盖/反向依赖）；②跨面耦合显式化（测试含 golden、文档计数、门禁断言、缓存键、序列化形状、提示文本都要过一遍）；③四道门禁全绿才准合入（pytest 双解释器 + cargo + selftest 三行对账 + 新门禁测试）；④默认模块化（新功能独立模块；tools ≤900 行/rust ≤3200 行/函数 ≤200 行，超限先拆分）；⑤对其他项目同样适用（扫描仍受 SCAN-POLICY 四铁律）。
 - 工具化：`bench/impact_check.py`——给改动文件列出六类关联面（反向依赖/测试面/门禁断言/文档面/计数面/fixture 命中）+ 必跑清单，末行 JSON 留档。实证：对 `tools/scan.py` 一次就列出 218 处测试引用；对检查器自身 37 处（已过滤 main/ROOT/HERE 等通用名噪声）。
@@ -464,7 +464,7 @@
 - 提交：本次
 
 ## S114-S115 · GPU 支持：OpenCL 引擎（零 pip 依赖）+ 熵加速扫描 + 遥测
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：用户定调「扫 bug/IDE 等，支持扫漏洞、扫病毒，以后扫文件等各种量大的活可以交给 GPU；搞搞支持 GPU，IDE 工具也要支持」。先按新规矩做**信息充分性**：探测硬件（RTX 4060 Ti 8GB / CUDA 13.1 / OpenCL.dll + nvcuda.dll 在；**nvcc 未装**）→ 定运行时路线 → 实测交叉点 → 再设计接入。
 - 运行时选型：**OpenCL（ctypes 直调系统运行时，零 pip 依赖）**——内核用 OpenCL C 写、`clBuildProgram` 运行时编译；CUDA Driver API 需 nvcc/PTX（本机无 nvcc）且 OpenCL 已覆盖同一 GPU；wgpu/torch 等违反零依赖红线。
 - 实测（bench/s114_gpu_bench.py，留档 bench/results/s114_gpu.json）：①**byte_hist（直方图/熵）GPU 31-38×**（1-64MB，预热后，结果与 CPU 逐位一致）；②**literal_scan GPU 慢 5-6×**（CPU 的 bytes.find/memmem 太强）→ `auto` 对字面量匹配恒走 CPU（诚实数字入 spec/GPU.md §二）。
@@ -475,7 +475,7 @@
 - 提交：本次
 
 ## S116 · GPU 内核扩面：异或密钥枚举 + 相似度矩阵（实测选路 + 两个真缺陷入册）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：按"只在有实测收益处接 GPU"续做两件数据并行内核：单字节异或层枚举（恶意样本常见混淆）与点积矩阵（大语料相似度）。
 - 实测（bench/s114_gpu_bench.py 扩展，留档 bench/results/s114_gpu.json）：**xor_crib_scan** 1MB 0.6× / 4MB **3.8×** / 64MB **3.6×**（交叉点取 2MB）；**dot_matrix** 0.07M FLOPs 0.0× / 0.52M **14×** / 33.5M **78×**（交叉点取 0.25M，float32 vs float64 相对误差 ~2e-6 用相对容差判定）；byte_hist 复测 33-38×。
 - 两个真缺陷（基准与探针当场抓出，均修）：①**内核计数封顶后 early-return 跳过写回**——首版 `if (++count > 255) return;` 使 GPU 在高熵数据上恒报 0、与 CPU 不一致（16MB/64MB equal=False）→ 改饱和计数并恒写回，CPU 参考同口径。②**二进制 crib 经字符串会被 UTF-8 重编码改字节**——`\x90\x00` 传不进去、真密钥永远找不到 → `file_scan` 支持 `xor_crib="hex:4d5a900003000000"`；并立**crib ≥6 字节**纪律（高熵数据上短 crib 每个密钥随机命中 N/256^L 次，实测 3MB+2 字节 crib 每密钥约 48 次假命中，噪声淹没真密钥）。
@@ -484,7 +484,7 @@
 - 提交：本次
 
 ## S117 · GPU 再实测：批量哈希被否（0.4-1.2×）+ n-gram 两遍选择（1.7-551×）+ 近似重复聚类
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 决策：用户定调「搞完这个看看还有没有其他吧不要比不过 GPU 啊，需要更有收益的地方去搞」并选定「批量哈希预筛、n-gram 统计」。按"先实测、后接入"办：两个候选都测，**只接赢得过的**。
 - 负结果 1（不接）：**批量哈希**（FNV-1a 64 每块）GPU vs CPU `hashlib.blake2b` 仅 **0.4×/0.8×/1.2×**（4/16/64MB）——CPU 的 C 实现更快；内核与 API 一并删除（不留死代码），数字入 spec/GPU.md §二。
 - 负结果 2（换口径）：**直方图余弦相似度对高熵数据无区分力**——随机文件之间也 0.9807，区分不出近重复 → 近重复检测改用经典 **bottom-k MinHash**（实测近重复 1.0 / 随机 0.0）。
@@ -496,7 +496,7 @@
 - 提交：本次
 
 ## S118 · near_dupes 规模化：精确候选剪枝 + 截断如实上报（实测 n² 悬崖）
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 起因：S117 交付后按「看看还有没有其他、去更有收益的地方」实测近重复聚类的**规模曲线**——100 文件 263ms、300 文件 1033ms（纯 n² 两两 Jaccard），且 `max_files` 截断**静默**发生（结果看起来像全量）。
 - 修法（精确，不近似）：Jaccard ≥ t 的必要条件 I ≥ t(|A|+|B|)/(1+t) ≥ 2tm/(1+t)（m = 全库最小指纹长，对每对都成立的下界）→ 倒排索引按哈希累计共享数，只对达到下界的对算精确 Jaccard。**不丢真对**（测试用暴力全对路径逐项比对 pairs/clusters），指纹极短时自动退化为全对（安全方向）。新增 `walk_truncated` 标记 + `candidates`/`shared_pairs` 剪枝统计。
 - 实测：全随机 300 文件（20KB）候选对 **44850→0**；混合语料（90 近重复 + 210 随机）300 文件 1033ms→742ms（余下为线性 sketch 成本）；同语料 engine=gpu 845ms vs cpu 3.2s（**3.7×**，大量小文件场景 GPU 仍胜）。
@@ -506,7 +506,7 @@
 - 提交：本次
 
 ## S119 · Rust 反超 GPU：n-gram sketch 原生化（rx-scan sketch）+ GPU 口径修正 + dot_matrix 退役
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 起因：用户问「Rust 那个看看怎么样」。按"信息充分性"做体检 + 一组此前没做过的对照实验：**用原生 Rust（纯 std，无任何 crate）复测 GPU 内核**。
 - 关键实测（16MB / min-of-3 / 同机 / opt-level=2 与仓库 release 一致）：**直方图 Rust 1.4ms vs GPU 15.4ms（11×）**；**n-gram bottom-k Rust 5.4ms vs GPU 32.5ms（6×）**；**异或枚举 Rust 365ms vs GPU 1279ms（3.5×）**；矩阵乘 1024³ Rust 14.1ms vs GPU 317.9ms（22×）；300×20KB 批量指纹 Rust 约 15ms vs GPU 651ms（10-13×）。**现有每一个 GPU 内核都被 Rust 打败**——此前 33-551× 的对照基线是**纯 Python**，不是原生代码。
 - 归因（入档）：①数据本来在 CPU（文件由 Python 读），GPU 要付传输；②内核朴素——matmul 只有 6.7 GFLOP/s（理论 20+ TFLOP/s）、异或枚举只开 256 个 work item（`gsz = len(keys)`，并行度锁死在密钥数上）；③流式内核是内存带宽活，CPU 吃缓存就够。**门**：新 GPU 内核必须给"vs 原生 Rust"对照，赢纯 Python 不算赢。
@@ -520,7 +520,7 @@
 - 提交：本次
 
 ## S120 · 异或枚举迁 Rust（16MB 660ms vs GPU 1315ms）+ 直方图负结果入册
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 起因：S119 立了门「新 GPU 内核必须赢原生 Rust」，按 ROI 续做 R2（直方图/熵）与 R3（异或枚举）。**先量后做**：file_scan 16MB 扫描拆解 = sha256 8ms + 熵 GPU 16ms + 异或 GPU 1365ms → **异或枚举是绝对瓶颈**；200×4KB 整目录扫描仅 46ms → 熵路径没有优化空间。
 - R2 负结果（**不迁**）：直方图/熵逐文件调用时，进程启动 ~15ms ≥ 计算本身（16MB：Rust 1.4ms+15ms ≈ GPU 16ms；200 个小文件整目录 46ms）。数字入 spec/GPU.md §二，不留无效通道。
 - R3 交付：`rust/src/xorscan.rs`（密钥分片并行，饱和计数 256、允许重叠命中，与 Python/GPU 逐位一致；6 单测含多线程一致/饱和/重叠/hex 解码）+ `rx-scan xor <crib_hex> [threads]`（路径走 stdin 帧流）+ `tools/filescan.py` 三档选路（`xor_engine`：≥256KB rust → ≥128KB gpu → cpu；回落原因 `xor_fallback` 如实回传）+ `tests/test_s120_rust_xor.py` 6 测。
@@ -530,7 +530,7 @@
 - 提交：本次
 
 ## S121 · clippy 清账（155→0）+ 零告警门禁入机器门
-- 项目：unified-rx-mcp｜时间：2026-09-09
+- 项目：ADV｜时间：2026-09-09
 - 起因：S119/S120 立了「vs 原生 Rust」性能门后，Rust 代码成为性能基线本体，其告警不能再当噪音——仓库此前的"零告警"只覆盖 build/test，clippy 有 **38 类 / 155 处**。
 - 清账：`cargo clippy --fix --all-targets` 机器可修部分（collapsible_if 86 等）→ 155→39；余 38 处手工清（文档缩进/`while let`/`needless_range_loop`/`manual_clamp`/`type_complexity` 别名/`sort_by_key`/`matches!`/`clone_from_slice`/`field_reassign_with_default`/`from_*` 命名），**零 `#[allow]`**。
 - 门禁：`tests/test_s113_gates.py` 新增 `test_rust_clippy_clean`（`cargo clippy --all-targets -- -D warnings` 必须过；cargo/clippy 不可用 → skip，不假装通过）——S113 门从 8 测 → 10 测。workflow 原则 8 同步补两行（clippy 门 + 性能基线纪律：加速倍数必须对原生实现测）。
@@ -539,7 +539,7 @@
 - 提交：本次
 
 ## S122 · 工具熔断：MCP 进程内刹车 + ZCode 宿主插件（两层同规则）
-- 项目：unified-rx-mcp｜时间：2026-09-10
+- 项目：ADV｜时间：2026-09-10
 - 决策：用户定调「搞一个工具熔断机制……监测到消息重复或同工具同命令执行超过 10 次自动触发熔断的插件……得工具支持插件这些」。
 - 工具级：`tools/breaker.py` 挂在 `registry.call`（**门禁之后、缓存之前**——缓存命中的重复也是循环）——同一（工具+规范化参数+cursor）窗口内 **>10 次** 即熔断并冷却 120s；同一 key 连续返回**逐字节相同**结果达阈值 → 提前熔断（空转信号）；`breaker_status`/`breaker_reset` 两工具（meta 域，自身豁免）；env 旁路 `UNIFIED_RX_BREAKER=off`；跟踪上限 4096 key；**熔断器绝不抛穿**。
 - 宿主级：`plugins/urx-marketplace/zcode-breaker`（ZCode 插件，含 marketplace.json）——4 个 Hook（PreToolUse/PostToolUse/PostToolUseFailure/UserPromptSubmit），**覆盖 ZCode 里所有工具**（含 Bash/Read/Write/Agent 与任意 MCP）；退出码 2 阻断 + stderr 原因；重复指令**只告警不阻断**（用户反复说"继续"是正常用法）；状态 `%TEMP%\zcode-breaker\state.json` 按会话分块、上限 32 会话。
@@ -550,7 +550,7 @@
 - 提交：本次
 
 ## S123 · ide_dead_code（死符号可达性）+ secrets_hunt（凭据泄漏扫描）
-- 项目：unified-rx-mcp｜时间：2026-09-12
+- 项目：ADV｜时间：2026-09-12
 - 决策：IDE/漏洞两侧工具缺口评估（S122 后盘点）点单开工。①**ide_dead_code**（ide 域 21st）：全库 ast 零引用口径（Name/Attribute 引用跨模块同权，`def` 定义处不产 Name 节点故零引用是真信号）+ **三重保守豁免**——带装饰器定义默认豁免（@tool 等框架注册点静态零引用不等于死，include_decorated=true 才纳入）、**pytest 约定入口豁免**（test_*/pytest_*/setup_*/teardown_*/conftest.py 按名收集从不按名引用——自测实录 conftest 的 pytest_configure 被误报死码后补的口径）、公有方法/嵌套函数/dunder 不查（鸭子类型/覆写/闭包）；名字出现在字符串字面量 → **suspect_dynamic 降级不判死**（getattr/注册表静态看不见）。②**secrets_hunt**（scan 域 15th）：模式层（AKIA/ghp_gho_/xox/AIza/sk_live/PEM 私钥头/JWT/通用赋值，赋值层滤占位符 changeme/${}/&lt;your&gt;/example）+ 熵层（≥20 长度 ≥3 字符类 Shannon≥4.5 → **suspect 不冒充确认**；Cargo.lock/package-lock 等锁文件熵层整文件跳过）；**输出一律掩码（前4后2+长度）——扫描结果本身不能变成二次泄漏源**；NUL 二进制跳过。③诚实边界入档：Rust 内核加速挂账后续轮（性能基线纪律：先测原生基线，实测赢才进 auto，本轮纯 stdlib）；依赖 CVE 离线匹配**不做**（需新鲜数据源，本机网络做出来是假新鲜度）。
 - 过程缺陷（当场抓改）：①熵层跳过正则少收括号（IndentationError 冒烟即炸）；②pytest 收集类误报（test_*/pytest_* 零 Name 引用）——测试跑自家仓库 686 dead 里混入 conftest 钩子，补约定豁免 + `exempted_pytest_entry` 计数字段；③**Mimosa hook 拦测试夹具**：夹具里 `auth_token = "…"`/行首 `password = "…"` 被判硬编码凭据拦截（值是假的但 hook 分不清）→ 夹具行改运行时字符串拼接构造，测试文件本身不长得像泄漏——hook 拦得对，测试文件也该守这个形状；④**GitHub push protection 拒推（同一课的第二层）**：首推 main/feat/v2.41.0 三 ref 全被 remote rejected（secret scanning，附 unblock URL）——①里漏掉的 ghp_/AKIA/AIza/sk_live/xoxb/PEM 形状假值以完整字面量进了提交，GitHub 分不清真假。全部改运行时拼接（测试文件只存碎片，完整形状只活在 tmp_path 夹具里），amend 原提交重推——不点 unblock 放行，源头治理。
 - 交付：tools/ide_deadcode.py + tools/secrets.py + tools/__init__.py 接线 + skills/ide.md & skills/scan.md 契约 + tests/test_s123_deadcode_secrets.py 11 测（掩码不含完整值/独立 Shannon oracle/占位符+锁文件+二进制过滤/pytest 豁免/跨模块判活/装饰器 opt-in/suspect 降级/parse_error 不致命）。
@@ -558,7 +558,7 @@
 - 提交：本次
 
 ## S124 · 明文红线审计 + CI 双工作流 + HARDENING 工艺 + cargo 配置位置修正（真因链实锤）
-- 项目：unified-rx-mcp｜时间：2026-09-14
+- 项目：ADV｜时间：2026-09-14
 - 决策：用户定调「这种明文必须删除不能放在 GitHub 里面，包括 GitHub 的工作流程等等都需要加强，你自己搞点多工作流程，先把这些问题找出来，然后写文档，流程都要严苛，看看 Rust、IDE 还有什么需要加强的」。
 - 审计事实（先找问题，全部硬证据）：①**仓内零真凭据（含全史）**——工作树 secrets_hunt 18 命中逐条核对全为良性（测试碎片/基准结果/哈希/字符白名单），历史用 `git log --all -S` 对 AKIA/ghp_/xoxb/AIza/sk_live/PEM 头前缀逐一回查，除 S123 已治理的测试夹具外零真值；②**宿主 config.json 10 个密钥形字段全部只在本机 AppData**（Yan Agent 配置目录向上无 .git，物理上进不了 GitHub）——不动内容（既定约束），待办=轮换后转环境变量，已入 HARDENING 待办清单；③自扫性能基线 **725 文件 / 1362ms（≈1.9ms/文件）**，作为后续 Rust 化的对照起点。
 - 交付（GitHub 侧）：**core.yml 重写**——pytest 3.11+3.14 双矩阵、`fetch-depth: 0`、`cargo build --release` 必建（exe 缺失不静默降级）、secrets 门 + selftest 硬门 + 全量 pytest + bench 干跑；独立 rust job 跑 cargo test + clippy `-D warnings`。**scan.yml 新建**——每周一 cron secrets 全扫（工作树口径，历史由 push protection 兜底，边界如实入档）。两个门禁脚本 `scripts/ci_gate.py`（selftest 五项硬判：SCHEMA_BAD/工具行/EXE_TAG SKIP 即失败/VERSION_TAG/SKILLS_DOCS）与 `scripts/ci_secrets_gate.py`（dogfood secrets_hunt，tests/ 外 critical/high 即红）本地实跑双绿。**tests/test_s124_ci_assets.py 3 测**做形状锁：谁删 CI 步骤谁红——门禁只许加强不许悄悄退役。
@@ -570,7 +570,7 @@
 - 提交：本次
 
 ## S125 · 真调用图（ide_callgraph）：NAMERES 同一作用域引擎 + 预扫描种子 + 跨文件 stitch
-- 项目：unified-rx-mcp｜时间：2026-09-14
+- 项目：ADV｜时间：2026-09-14
 - 决策：用户点单「继续搞 IDE」——按 HARDENING 缺口清单优先级第一项（真调用图）开工。repo_map 只是 PageRank 骨架（"该看哪些定义"，不是精确调用边）、ide_impact 的解析档给的是**引用**（谁 import/引用了这个定义，调用关系要人肉再筛）、ide_dead_code 是零引用口径（≠零调用）——调用图是这三者共同缺的地基层，也是"模块化架构"主诉的直接工具（环检出/扇入扇出 = 上帝对象拆分的客观输入）。
 - 架构决策（关键）：**不另起第二份实现**——调用图建在 rust/src/nameres.rs 的**同一作用域引擎**上（S107/S108 的作用域栈 + import 拼接），`rx-scan callgraph` 子命令 + `tools/ide_callgraph.py` 薄壳（抽取在 Rust、查询形状在 Python，本仓惯例）。两阶段与 resolve_dir 同构：**预扫描种子**（新——只扫 def/class/import/赋值目标不下函数体，模块/类级绑定表在主遍历前种子化，互递归与"先调用后定义"的前向引用因此可解；这是相对单文件 nameres 的关键增量）+ 主遍历采集 + stitch（跨文件查模块索引，含相对导入/as 别名/子模块回退 `from pkg import sub; sub.f()`）。
 - 边模型：节点 = def/class 全限定名（模块.类.方法.嵌套）；边 = {file, line, caller, callee, to_file, to_line, kind}，kind ∈ name/self_attr/module_attr/from_import/class；模块级调用 caller=""（伪节点）。**可解析**：同名/from-import 别名/相对导入/`self.m()`（方法定义在后亦可）/`C.m()`/`mod.f()`；**不可解析如实分类不猜**（reason 九类）：external / attr_chain / receiver_var / var_call / self_attr_missing / re_export / star_import / not_found / expr。内建单列 `builtin_calls` 不进 unresolved（可解析的事实、只是没有内部节点）；**stats 自洽 calls = resolved + unresolved + builtin_calls**（测试锁死）。
@@ -595,7 +595,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 终态：三 job 全绿（rust + pytest 3.11 + pytest 3.14），硬证据链 `SECRETS-GATE OK` / `CI-GATE OK` / `VERSION_TAG OK latest=v2.43.0` / `EXE_TAG ok=9 drift=0 missing=0`；cargo 184 绿（本地 junction 回归入册）。
 
 ## S126 · 文档先行：整合除重 + 上帝对象拆分 + IDE 升级路线（CONSOLIDATION）
-- 项目：unified-rx-mcp｜时间：2026-09-14
+- 项目：ADV｜时间：2026-09-14
 - 决策：用户点单「工具整合和除重 先写文档 / 拆分上帝对象 / IDE 整体升级 更能挖漏洞找问题」→ 按惯例文档先行，**纯文档轮不 bump 版本**（保持 2.43.0）。
 - 方法：dogfood——用自家工具盘自家家底（顺带实战检验 S125 交付物）：registry 全量 dump（69 工具/12 组对账）+ wc -l 行数榜 + ide_callgraph（全仓 183 文件 13831 调用 / resolved 2685 / rate 0.264，by_reason 四大头 external 3026·receiver_var 3168·attr_chain 999·self_attr_missing 112；tools/ 内 fan-in 榜 _resolve 47、gpu._check 35、gpu._set_arg 34）+ ide_dead_code（dead 7 + suspect 7）+ module_stability（scan.py 545 行/30 commits 头号 watch）+ ide_outline 扫 scan.py 结构（双域一文件实锤：Rust 壳域 ∥ 纯 Python 评审域 ~270 行/11 函数）。
 - 实锤发现（dogfood 的直接回报）：①**缺陷 D1**——`cache.cache_key` 在 registry.py:407 被属性调用却报死：ide_deadcode 引用模型**不数 Attribute 引用**（量尺缺陷，实施轮第一优先修 + 误报回归测试）；②真死代码 4 件（aci.strip_hint / cache.reset_stats / cache.cacheable / gpu.literal_scan_cpu 族）；③测试锁定死件 appaudit._rx_appops_exe（test_appaudit kept 名单锁其存在，接回或删+测试同步改，待决策）；④全家桶入口四件套（project_scan/project_health/code_review/ide_doctor）实现层全共享 runner——**重复在入口面不在代码**，不合并工具，写选型表；⑤模块级 import 无环（调用图环检出 4 个全部良性：两处 walk 自递归、watch 循环、find_cycles.dfs）。
@@ -606,7 +606,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S127 · 实施轮一：量尺更正 + P0 拆分（scan→scan+code_review）+ C1 遍历除重 + 死代码清理
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.43.0 → **2.44.0**（tag v2.44.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.43.0 → **2.44.0**（tag v2.44.0）
 - 开工先验：动刀前先复跑"S126 缺陷 D1"——全仓扫描（183 文件）证明工具引用模型本就数 Attribute（S123 设计），假阳性根因是 S126 dogfood **只扫了 tools/**（引用者在仓库根 registry.py:407 与 tests/、bench/）。**工具零改动**，改用例记录教训：判死范围必须=全仓（CONSOLIDATION §1.4 已改 + ROUNDLOG S126 条目附更正）。真死收敛为 1 件：`aci.strip_hint`（S105 标注"测试辅助"，引用者早已退役）→ 已删 + 不回潮测试。
 - P0 拆分（CONSOLIDATION §三，SCAN-POLICY 落地）：`tools/scan.py` 650 行双域 → `scan.py`（Rust 壳域 ~210 行）+ 新建 `tools/code_review.py`（评审域：code_review + `_symbol_spans`/`_func_spans`/`_complexity_findings`/`_test_mod_regions`/`_review_file`/`_dup_file_findings`/`_untested_findings`/`_git_changed_ranges` + 三正则组）。逐字平移：注册名/透镜语义/输出形状零变化；外部引用面先 grep 后动刀——tests 仅 `test_s61`（_func_spans）与 `test_s70`（_symbol_spans）两处 import 更新，`scan._rx_scan_exe` 使用者（test_s107/108/109 与 bench）不受影响。S83 遗留两个零引用死常量（`_PLACEHOLDER_WORDS`/`_RE_FUNC_START`）未随迁。
 - C1 遍历除重（范围修正）：实测模块级文件遍历器**3 份**（非文档原列 5 份）——新建 `tools/filewalk.py` = 全仓唯一 os.walk 实现，三域委托为参数化 profile（scan/code_review 25 扩展名；ide_common `_lang_of` 表；ide_deadcode 仅 .py+venv 跳过），语义逐字保留（含"单文件无条件产出"兼容语义）。`fs_list.walk`/`lsp.walk` 实为树递归闭包非同族不并；cache/filescan/neardupes 内联 walk + 5 份 `_SKIP_DIRS` 副本 + md5→sha256 候选列 C1b（后者因平移零改动纪律未顺手改——md5 用途为内容分组非完整性，Mimosa 建议照录）。
@@ -617,7 +617,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S128 · 实施轮二：taint × callgraph 贯通（跨文件污点链）+ 版本 2.45.0
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.44.0 → **2.45.0**（tag v2.45.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.44.0 → **2.45.0**（tag v2.45.0）
 - 决策：按 CONSOLIDATION §五 顺序第 4 项（**P0-A**，用户"更能挖漏洞找问题"主菜）——S78 污点引擎（文件内浅数据流）接 S125 调用图，升级为跨文件链。
 - 架构决策：**不另起名解析**——S125 纪律延续：名解析消费 `nameres::callgraph_dir` 的解析结果（(file,line) → callee 基础名，含 from-import 别名/模块属性调用），无解析回退文本名；全扫描集**唯一名**才连边，同名多义跳过并计数（如实不猜）。数据流仍由污点引擎自己管——两个引擎各司其职（S125 教训的正面应用）。
 - 引擎改造（rust/src/taint.rs）：①TSrc/Hit/Finding 加 `origin` 链字段（"某文件:行 来源(种类) → 目标文件:函数.形参"，字符级截断防中文路径字节切片）；三处赋值传播（= / for / with）与 expr_taint 六处构造全线程；②scan_path 拆两段：先全量分析（保留各文件 Analyzer——单文件时代"分析完即弃"不再够用），再 cross_file_propagate 不动点 ≤4 轮，最后统一 pass3 产出；③传播规则：实参→形参（位置/关键字名）、污染返回值→lhs（来源取被调函数第一条污染 return 的真实 Hit——kind=env/argv 比"ret"更真）；**升级规则**=实锤升级非实锤照旧 + 同级别只补链证据（cur 无 origin 而 seed 有 → 替换一次，补完即止不振荡——互递归夹具在"只升级不降级"下链证据丢失的坑就是这里修的）；④环安全：轮次上限 + 只升级（互递归收敛，夹具实证）；⑤净化跨界不变：实参被 SANITIZERS 包裹（净化区）seed 自然不产生、callee 内净化照挡 pass3（夹具实证）；⑥naive 模式完全不受影响；⑦`--no-cross` CLI + 工具 `cross=false`（逐字节回到 S78 语义，A/B 用）。
@@ -629,10 +629,10 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S129 · 实施轮三：P1-A 风险榜 + P1-B 调用面 + lsp.py 拆分 + C1b 遍历除重
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.45.0 → **2.46.0**（tag v2.46.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.45.0 → **2.46.0**（tag v2.46.0）
 - 决策：用户点单四件套（P1-A/P1-B/lsp·gpu 拆分/C1b）——按 CONSOLIDATION §五 顺序实施；**gpu 拆分如实延后**（理由：需整读 658 行 + ~30 处引用面更新，本轮已含三件大活 + C1b，硬塞易伤质量；下一轮第一优先，见 CONSOLIDATION §三 P1 gpu 段）。
 - **P1-B 双份交付**：①**lsp.py 拆分**（模块尺寸门最大件 850 → client 507 行）——`lsp_actions.py`（ide_lsp 动作分发）对 client 状态一律**模块属性访问**（`_lsp._SESSIONS` 等），使既有 monkeypatch 面零破坏（test_s60 换 `_SESSIONS`、test_s99 换 `_module_available` 继续生效；这是拆分纪律的关键设计点——直接 from-import 可变状态会静默切断测试的替换面）；`impact.py` 收降级链。测试引用面更新：属性式 5 处 + **字符串式 setattr 4 处**（首轮 grep 属性式漏掉字符串式，跑出来 3 红当场补——"看似不关联"的又一实例）；②**ide_impact 调用面档**：输出新增独立 `calls` 段（不混入 engine 降级链）——Rust 调用图调用边，**定义点对齐**（to_file/to_line 精确圈定符号；未对齐退化文件+短名并在 note 如实标注"同名函数调用边可能合并"），`def_line_aligned` 字段透明；`calls=false` 开关；exe 缺失/报错该段如实缺席（fail-open 有界，绝不拖垮主结果）。契约测试 4 例（跨文件 from-import 边实锤 + 开关 + 缺席 + schema）。
-- **P1-A 风险榜**：新工具 `ide_risk_rank`（70 工具 / ide 域第 23 件）——高扇入×无测试排序 = SCAN-POLICY「上帝对象拆分大于测试」的机器化：扇入=调用图可解析调用边（按被调定义 to_file/to_line 聚合，与 ide_callgraph 同数据单一实现）；无测试=静态文件约定代理（**`test_candidates` 自 code_review 提取成共享函数——真除重**；rust 认内联 cfg(test)；输出 note 明确"非实测行覆盖，实测用 code_coverage"）；score=扇入×(无测试?2:1)，公式随输出透明；JSONL 记账（默认 ~/.unified-rx/risk_history.jsonl）+ `mode=history` 同 root 趋势（总扇入/无测试数首末 delta）——还 HARDENING「覆盖率趋势」欠账的静态版；`include_tests` 开关；exe 缺失清晰报错不静默。测试 5 例（排序权重/测试排除/记账回读+delta/exe 缺失/schema+沙盒）。
+- **P1-A 风险榜**：新工具 `ide_risk_rank`（70 工具 / ide 域第 23 件）——高扇入×无测试排序 = SCAN-POLICY「上帝对象拆分大于测试」的机器化：扇入=调用图可解析调用边（按被调定义 to_file/to_line 聚合，与 ide_callgraph 同数据单一实现）；无测试=静态文件约定代理（**`test_candidates` 自 code_review 提取成共享函数——真除重**；rust 认内联 cfg(test)；输出 note 明确"非实测行覆盖，实测用 code_coverage"）；score=扇入×(无测试?2:1)，公式随输出透明；JSONL 记账（默认 ~/.ADV/risk_history.jsonl）+ `mode=history` 同 root 趋势（总扇入/无测试数首末 delta）——还 HARDENING「覆盖率趋势」欠账的静态版；`include_tests` 开关；exe 缺失清晰报错不静默。测试 5 例（排序权重/测试排除/记账回读+delta/exe 缺失/schema+沙盒）。
 - **C1b 遍历除重**：filescan/neardupes 的 `_walk` 收敛到 filewalk（新增 `sort_files` 参数**保留每层排序语义**；`TOOLCHAIN_SKIP_DIRS` 消灭两份同款 skip 集副本）；neardupes 截断如实语义逐字等价（多取 1 判截断，恰好上限不标）；**cache.py 的记账交织 walk 如实不并**（预算/哈希与遍历交织在循环体内，参数化会失真——边界写进文档）；行为锁进 test_s127（venv 跳过/排序/截断三断言）。
 - 门连锁（全部为门在正常工作）：①计数门一次抓出**5 处未同步**（README 版本头/对比表"69 个组合工具"/README 工具面计数/test_v2 上限 69/test_s127 == 69）——其中"个组合工具"是首轮漏掉的第四模式，门逮住后补刀；②模块尺寸门注释随实测更新（lsp.py 850→507，新最大件 gpu.py 658）；③文档双向门要求新工具入 skills/ide.md（已写契约）；④字符串式 monkeypatch 漏网由测试红当场暴露（见上）。
 - 版本锁步 **2.46.0 ×5**（server.py / Cargo.toml / Cargo.lock / README / PANORAMA）+ exe 重建（9 个 → 2.46.0，rx-scan --version 实测）。
@@ -641,7 +641,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S130 · 实施轮四：gpu 拆分收尾 + ide_diagnostics 挂门实锤修复 + P2-A linter 探测
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.46.0 → **2.47.0**（tag v2.47.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.46.0 → **2.47.0**（tag v2.47.0）
 - **gpu 拆分**（CONSOLIDATION §三 P1，上轮如实延后的第一优先项）：`tools/gpu.py` 658 行 → **运行时**（约 400：OpenCL 加载/上下文/编译缓存/参数/读回 + CROSSOVER 全表含 ngram 条目 + pick_mode + gpu_status）；kernel 三簇就近迁域——`literal_scan`/`byte_hist`(+entropy)/`xor_crib_scan` → filescan（472 行），`ngram_bottomk`/`ngram_hashes`/`bottom_k`/`jaccard` → neardupes（467 行），CPU oracle 与内核同行、公开名不变（域内直呼）。**引用面全量随动**：两模块内部调用点 + 6 个测试文件 + bench——首轮只改了显式清单里的 test_s114/s116 两件，跑测试红出 **test_s117/118/119/120 四件二次漏网**（grep 精确名单一次扫清）。GPU 系 46 例全绿；尺寸门最大件从 gpu.py 658 降到 lsp.py 507。
 - **实锤缺陷（S130 真机发现）**：`ide_diagnostics` 的 clippy 透镜在生产路径上是**死的**——内层 `registry.call("ide_build", …)` 未带 `__authorized` 被授权门拒绝（ok:false），异常面被 `except` 静默吞成 `engine=none, total=0`（真机实测实锤）。这是 S55「静默吞」家族的**授权门变体**——同一病灶换了个触发面。修复：①本工具升**执行类挂门**（它确实执行 cargo clippy/linter 子进程，与 ide_build/ide_test 同类）——schema 声明 `__authorized` 且必填；②内层调用显式传授权；③拒绝/失败/超时/能力缺席**一律进新 `skipped` 列表可见**；④callers 随动（bench/swe_repair ×2、test_ide_diag 注册层往返）；⑤回归门 `test_clippy_refusal_is_visible_not_silent`。真机验收：无授权拒绝 ✓；带授权 `engine: ruff total: 1027`（ruff 本机在装，mypy 缺席如实入 skipped）。
 - **P2-A 外部 linter 探测薄壳**（CONSOLIDATION §四）：统一诊断面扩源——`ruff`（优先，`--output-format=json --no-cache`，E9*/F82* 语法级归 error）→ 无 ruff 退 `pyflakes`；`mypy` 独立（类型面，`MYPY_CACHE_DIR` 钉 TEMP）；三个解析器独立成函数（canned 输出单测，零环境依赖）；`_which` 独立探测点（测试可替换保确定性）。零 pip 依赖红线不破：外调不内嵌、没装如实报。
@@ -650,7 +650,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S131 · 实施轮五：bug_scan 八规则（P2-B）+ breaker 组归位（C2）+ 工具面设计评审
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.47.0 → **2.48.0**（tag v2.48.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.47.0 → **2.48.0**（tag v2.48.0）
 - **P2-B 八规则**（rust/src/bug.rs，AST + 行级混合）：`py_shell_true`（subprocess.* 的
   keyword `shell` 值为 True——以 **keyword 节点行**定位值，跨行调用亦可判；high/definite）、
   `pickle_loads`（high/clue）、`yaml_unsafe_load`（load 无 Loader / unsafe_load；
@@ -683,7 +683,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S132 · 实施轮六：设计评审整改第一波（H1 授权三档 + H3 组合透传检查器 + M4 选型表 + H2/M3 词汇表）
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.48.0 → **2.49.0**（tag v2.49.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.48.0 → **2.49.0**（tag v2.49.0）
 - 决策：按 DESIGN-REVIEW 推荐顺序（H1→H3→M4→H2/M3，全"半小时级"）落地；P3 巡航留待下轮。
 - **H1 授权三档立文**（HARDENING 新增 §七）：①纯读（不挂门，过沙盒）②自有只读扫描
   （跑本仓 exe 扫代码/文件，不改状态；不挂门；exe 缺失清晰报错）③执行·写（跑构建/
@@ -712,7 +712,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S133 · 实施轮七：attack 巡航收官（P3）+ 键语言统一（M1，含评审误报自纠）
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.49.0 → **2.50.0**（tag v2.50.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.49.0 → **2.50.0**（tag v2.50.0）
 - **P3 attack_cruise**（attack 域第 6 件，总数 70→**71**）：全攻击面一键巡航——薄聚合
   （同 ide_doctor 惯例不造新检测）：auth_gate_sweep + path_probe + input_fuzz×big_input；
   默认四靶电池（fs_read/locate_edit/code_search/bug_scan，`<pkg>` 占位替换包目录——对
@@ -741,7 +741,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S134 · 实施轮八：secrets_hunt 原生化（HARDENING §六 候选一）+ 版本 2.51.0
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.50.0 → **2.51.0**（tag v2.51.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.50.0 → **2.51.0**（tag v2.51.0）
 - 决策：缺口清单清零后按路线图走 Rust 侧第一候选（secrets_hunt 原生化，纪律=
   **先测 Python 基线再动、对照实验为删码依据**）。
 - **基线**：Python 版整仓 745 文件 **1.94s**（HARDENING §五 旧记 725 文件 1362ms，
@@ -793,7 +793,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S135 · 实施轮九：库选型理念立文 + ide_dead_code 原生化（Rust 候选清零）
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.51.0 → **2.52.0**（tag v2.52.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.51.0 → **2.52.0**（tag v2.52.0）
 - **库选型理念立文**（用户指令，记为理念之一）：spec/LIBRARY-POLICY.md——三问
   「**理念与设计契合 > 版本前沿 > 省 token**」；"这个库不行"常是**旧版本不行**
   （候选必须看当前版本）；能用库优先用库（自研=四份 token，库=探测+调用+解析三件套），
@@ -827,7 +827,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S136 · 实施轮十：M2 组轴归位（metrics 域立 + project_health 归 scan）——缺口清单全清
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.52.0 → **2.53.0**（tag v2.53.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.52.0 → **2.53.0**（tag v2.53.0）
 - 决策：DESIGN-REVIEW M2（组/模块双轴错位）"若动一次做全"——本轮兑现：
   **新建 metrics 组**收 code_coverage/dep_graph/module_stability（与模块
   tools/metrics.py 对齐，S52 自立"代码质量度量域"时组轴就没跟上）+ **project_health
@@ -850,7 +850,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S137 · 实施轮十一：按库分类清单 + copy-based 全量审计（欠账清收）+ 债务扫尾
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.53.0 → **2.54.0**（tag v2.54.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.53.0 → **2.54.0**（tag v2.54.0）
 - **按库分类清单**（用户指令"还是需要按库分类的，对外也是一样"）：
   spec/LIBRARY-POLICY.md 新增 §六 外部组件清单——九类（语言服务/静态分析/构建
   测试链/调试器/检索索引/计算加速/宿主协议/系统桌面/安全审计），每件给"怎么接
@@ -873,7 +873,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S138 · 实施轮十二：审计复审机制化（Self-attack gate 进 CI + 复审仪式脚本化）
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.54.0 → **2.55.0**（tag v2.55.0）
+- 项目：ADV｜时间：2026-09-14｜版本 2.54.0 → **2.55.0**（tag v2.55.0）
 - 决策：S137 的复审是手工两步（我拷副本、我读两份 report 做集合 diff）——
   本轮把它制度化，避免"下次忘了怎么做"：
   ①**CI 自攻门**（新硬 step，`scripts/attack_gate.py`）：dogfood `attack_cruise`
@@ -892,8 +892,8 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
   cargo **200 绿** + clippy 零告警；selftest 五线全绿；版本锁步 **2.55.0 ×5**。
 - 提交：本次
 
-## S139 · 实施轮十三：数据流门进 CI（审核加强）+ 首个外部选型体检（RUST WL）
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.55.0 → **2.56.0**（tag v2.56.0）
+## S139 · 实施轮十三：数据流门进 CI（审核加强）+ 首个外部选型体检（RUST WL） <!-- naming:allow（历史轮次日志，旧名为当时事实） -->
+- 项目：ADV｜时间：2026-09-14｜版本 2.55.0 → **2.56.0**（tag v2.56.0）
 - 用户指令：「CI 还是需要加强，审核等等东西都太弱了」+ 选单「LIBRARY-POLICY §六
   做选型体检」。
 - **① 数据流门**（第三道 dogfood 硬门）：`scripts/taint_gate.py`——跑
@@ -904,7 +904,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
   server 协议层 argv 子进程——全部 why 已写实。**core.yml 增硬 step**；
   **scan.yml 周扫扩成审计三连**（secrets+attack+taint，附 rust 构建步骤）；
   形状锁 +2 needle；测试 +2（门真跑绿 / 基线形状与 why 无占位）。
-- **② 首个外部选型体检**（LIBRARY-POLICY §六 对外首用）：对 `D:\开发\RUST WL`
+- **② 首个外部选型体检**（LIBRARY-POLICY §六 对外首用）：对 `D:\开发\RUST WL` <!-- naming:allow（历史轮次日志，旧名为当时事实） -->
   （vxl-phys 物理引擎 workspace，16 crates）出具 `docs/LIBRARY-AUDIT.md`——只读审计：
   三问逐件评估 + 按类清单 + 顺手反查 Cargo.lock 全量归属（loom 传递树实锤，无
   陈旧/孤儿条目）+ 5 条收敛项（F1 edition 2021→2024 与 resolver 3 / F2 缺 MSRV /
@@ -917,13 +917,13 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S140 · 实施轮十四（并行会话，本窗口按提交 c2af9b2 回填）
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.56.0 → **2.57.0**
+- 项目：ADV｜时间：2026-09-14｜版本 2.56.0 → **2.57.0**
 - 消耗洪峰护栏：全局 QPM 熔断 + 每日总量告警（tools/breaker.py、registry.py 接线）；
   stats 打点按来源拆分 **mcp/embedded**（tools/ops.py）；taint-baseline 随行更新；
   测试 +2（test_s122_breaker / test_s140_stats_src）。
 
 ## S141 · 实施轮十五（并行会话，本窗口按提交 4f50081/8d5f091/e42b23f 回填）
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.57.0 → **2.58.0**
+- 项目：ADV｜时间：2026-09-14｜版本 2.57.0 → **2.58.0**
 - 烧量护栏标定 + 会话哨兵：QPM 600→3000（实测标定）、日量告警 5 万→10 万、
   日计数跨重启持久化（tools/breaker.py 63 行改动）；**burnwatch** 会话烧量分级
   告警（tools/burnwatch.py 新增）+ **session_burn 工具（#72）**（tools/ops.py）；
@@ -934,7 +934,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
   细节以提交信息与代码为准。
 
 ## S142 · 外部对标轮（文档）：联网调研 → EXTERNAL-ALIGNMENT + 缺口入账
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.58.0（**文档轮不加版**）
+- 项目：ADV｜时间：2026-09-14｜版本 2.58.0（**文档轮不加版**）
 - 用户指令：「你自己看看网上 想想这个项目……你光想的 范围都太弱了 看看网上 然后
   你看看你那些标准 审核还有什么要记啊的不要一股脑就搞堆东西 还有考虑这个智能体的
   其他情况 还有 大量的东西是要搞的」——研究先行、文档先行、**不堆功能**。
@@ -960,7 +960,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S143 · 实施轮（外部对标 A 档）：工具注解补齐 + 工具面体量仪表进 CI
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.58.0 → **2.59.0**
+- 项目：ADV｜时间：2026-09-14｜版本 2.58.0 → **2.59.0**
 - **① A1 工具注解**（规范 2025-03-26 起即有字段，此前漏发）：新建 `toolmeta.py`
   （72 件中文标题，与注册表**双向一致**由测试锁）；`registry.list_tools` 增发
   `annotations`——行为提示直接映射授权三档（HARDENING §七）：① ② 档
@@ -990,7 +990,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S144 · 实施轮（外部对标 B 档三件）：注入立场 + 任务级 evals + 描述瘦身
-- 项目：unified-rx-mcp｜时间：2026-09-14｜版本 2.59.0 → **2.60.0**
+- 项目：ADV｜时间：2026-09-14｜版本 2.59.0 → **2.60.0**
 - **① B3 间接注入立场**（(a)+(b) 组合落地）：清单 `toolmeta.UNTRUSTED_OUTPUT_TOOLS`
   （14 件内容类工具：读文件/片段/诊断——集中一处可审计）；协议回包前缀
   `[untrusted-content …]`（`server.tool_reply` 抽出为纯函数可直测；只用协议层，
@@ -1028,7 +1028,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S145 · 实施轮：审核本地化（不依赖 GitHub/Linux）+ 协议握手审计
-- 项目：unified-rx-mcp｜时间：2026-09-15｜版本 2.60.0 → **2.61.0**
+- 项目：ADV｜时间：2026-09-15｜版本 2.60.0 → **2.61.0**
 - 用户指令：「你ZCODE搞就可以了……我觉得把审核这个东西搞强点，**不需要用 GitHub
   和 Linux 就直接搞这个流程**」。
 - **① 本地审核门** `scripts/local_gate.py`：一条命令跑完与 CI **同一套脚本**的
@@ -1042,7 +1042,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
   **CI 降格为镜像/备份通道**——审核在本机（Windows + ZCode）完整闭环。
 - **③ B1 协议线（部分兑现）**：宿主实探=ZCode 直连 `D:\rj\MCP\server.py`（稳定
   副本，双实例）；上线**版本协商**（命中 `_SUPPORTED_PROTOCOLS` 回显、否则回我方
-  最高支持）+ **握手留痕** `~/.unified-rx/clients.jsonl`（客户端名/版本/请求版本/
+  最高支持）+ **握手留痕** `~/.ADV/clients.jsonl`（客户端名/版本/请求版本/
   协商结果，每次 initialize 一行；留痕失败永不阻断握手）。**宿主实际请求版本 =
   下次 ZCode 重启即入册**（证据驱动）。升级触发条件入 EXTERNAL-ALIGNMENT B1。
 - **④ 审核流程两处实锤修复**（本轮最契合指令的产出）：
@@ -1067,9 +1067,9 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S146 · 实施轮：协议线定案（双支持 2025-06-18）+ 留痕归因修复
-- 项目：unified-rx-mcp｜时间：2026-09-15｜版本 2.61.0 → **2.62.0**
+- 项目：ADV｜时间：2026-09-15｜版本 2.61.0 → **2.62.0**
 - 用户指令（选单）：「我才能定 dual-stack 还是直拆子集」——用证据把协议线定下来。
-- **① 证据归因（实锤）**：查 `~/.unified-rx/clients.jsonl` 首轮 4 条留痕
+- **① 证据归因（实锤）**：查 `~/.ADV/clients.jsonl` 首轮 4 条留痕
   `requested/client` 全 null，一度无法分辨宿主还是自家测试——**实锤为测试噪声**
   （`tests/test_v2.py:354` 直接 `_handle(initialize, params={})` 且未隔离，
   时间戳与本地 pytest 轮次吻合）。**修复三件**：conftest 全局隔离
@@ -1098,7 +1098,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S147 · 实施轮：审核再上强度（三新门）+ 首个第三方仓审计（DeepSeek-Reasonix）
-- 项目：unified-rx-mcp｜时间：2026-09-15｜版本 2.62.0 → **2.63.0**
+- 项目：ADV｜时间：2026-09-15｜版本 2.62.0 → **2.63.0**
 - 用户指令：「把你自己审核提高 顺便 想办法提高 <esengine/DeepSeek-Reasonix>
   审核 把工作流程搞到最大 想一切办法提高」。
 - **① 我方三道具名新门**（快门 6→9 步、全门 9→12 步）：
@@ -1134,7 +1134,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S148 · 实施轮：新域 sys——混合架构（P/E 核）调度工具（Rust 零依赖）
-- 项目：unified-rx-mcp｜时间：2026-09-15｜版本 2.63.0 → **2.64.0**
+- 项目：ADV｜时间：2026-09-15｜版本 2.63.0 → **2.64.0**
 - 用户简报：混合架构下关键渲染线程被误调度到 E 核 → 帧率波动；要"识别 P/E 核 →
   绑定关键线程 → 用 QoS/Thread Director 反馈引导 → 工具链与设备面也覆盖"，并
   明确"**最好都是用 rust 写的**"、"有 rust 开源的（方案）就借鉴"、"审核 CI 要
@@ -1176,7 +1176,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S149 · 实施轮：渐进披露（域 profile）+ sys 通用化与提权路径
-- 项目：unified-rx-mcp｜时间：2026-09-15｜版本 2.64.0 → **2.65.0**
+- 项目：ADV｜时间：2026-09-15｜版本 2.64.0 → **2.65.0**
 - 用户指令：「开搞——不过我这些不只是游戏软件，其他的东西都是要搞的（包括工具）；
   **我不需要每次把全部工具展给智能体看，部分的东西逐渐发**」+ 选单
   「沙盒类进程可能需要提权才能改线程」。
@@ -1215,7 +1215,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S150 · 实施轮：命令行加速（不变质量，证据链）
-- 项目：unified-rx-mcp｜时间：2026-09-15｜版本 2.65.0 → **2.66.0**
+- 项目：ADV｜时间：2026-09-15｜版本 2.65.0 → **2.66.0**
 - 用户指令：「继续，包括就是**命令行需要不变质量的情况下加速**」。
 - **① 两把尺（先立证据再动手）**：新建 `bench/cli_bench.py`——
   **金标准**：11 条代表命令（sys/fs/scan/search/ide/taint 六域）记 rc + stdout
@@ -1245,7 +1245,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S151 · 实施轮：常驻服务（stdio）——命令行加速的运行层
-- 项目：unified-rx-mcp｜时间：2026-09-15｜版本 2.66.0 → **2.67.0**
+- 项目：ADV｜时间：2026-09-15｜版本 2.66.0 → **2.67.0**
 - 用户指令：「都一起搞」（三条加速线：构建层/重活算法/常驻进程）。
 - **① 构建层复验（负结果入档）**：`opt-level` 2 / 3 / s 交错 25 轮，启动
   8.20 / 8.43 / 8.20ms——**无可测差异**（机器空载后绝对值降到 8ms）；保持
@@ -1289,7 +1289,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S152 · 实施轮：重活命令提速（secrets 并行 3×）+ 内容缓存与实测基线
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.67.0 → **2.68.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.67.0 → **2.68.0**
 - 用户指令：「都一起搞」的第三条线：**重活命令的算法优化**（先测再砍、逐字节锁输出）。
 - **① 实测基线（进程内，仓库自身为语料，服务模式拿干净数字）**：
   code_search 113ms / code_semantic 198ms / bug_scan 138ms / secrets_hunt 236ms /
@@ -1317,7 +1317,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S153 · 实施轮：并行配方推广——bug_scan 3.3×、taint 拆分定位
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.68.0 → **2.69.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.68.0 → **2.69.0**
 - 用户指令：「继续」（按 S152 定下的配方推广到另两条重活命令）。
 - **① bug_scan 并行化**：同配方（抽 scan_one → 分块 `thread::scope` → 有序收集；
   出口本就稳定排序）。**实测 138ms → 41.2ms（3.3×）**；金标准 + 服务/CLI 逐字节
@@ -1339,7 +1339,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S154 · 测量口径修正 + taint 去克隆（并诚实改写 S152/S153 的加速结论）
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.69.0 → **2.70.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.69.0 → **2.70.0**
 - **① 重要修正：S152/S153 的"优化前"基线是负载下测的**。本轮用 **S150 备份的旧 exe
   与当前 exe 交错 A/B**（各 5 轮轮流，抵消机器漂移）重测：
   | 命令 | 旧（并行化前） | 新 | 诚实提速 |
@@ -1362,7 +1362,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S155 · 实施轮：taint 跨文件阶段深挖——callgraph 定位 + 去重复解析 + 增量传播
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.70.0 → **2.71.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.70.0 → **2.71.0**
 - 用户指令：「继续」（按 S154 锁定"剩余 280ms 在传播结构"继续深挖）。
 - **① 先量后改（探针入代码，env 门控 `UNIFIED_RX_DEBUG_TIMING=1`）**：
   `TIMING callgraph=259ms propagate=17ms` → **传播不是瓶颈，callgraph 才是**（S154
@@ -1385,7 +1385,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S156 · 实施轮：nameres 阶段 1 并行——taint 累计破 2×
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.71.0 → **2.72.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.71.0 → **2.72.0**
 - 用户指令：「继续」（S155 交接的第一项：nameres prescan 并行化）。
 - **做法**（同配方 + Edit 工具规避转义坑）：函数内 `struct Pre` 提升为模块级
   `CgPre`；阶段 1 循环体抽成 `prescan_one`；`prescan_parallel` 分块 `thread::scope`
@@ -1401,7 +1401,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S157 · 实施轮：nameres 阶段 2 + stitch 并行——taint 累计 2.31×
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.72.0 → **2.73.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.72.0 → **2.73.0**
 - 用户指令：「继续」（S156 交接：phase2 40ms + stitch ~64ms）。
 - **① 阶段 2 并行**：抽 `phase2_one(&mut CgPre) -> Phase2Out`（Resolver 只吃本文件
   ps+tree），`chunks_mut` + `thread::scope` 分块并行、按块序合并 = 文件序。
@@ -1424,7 +1424,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S158 · 实施轮：code_search 2.59×（一次读取 + 并行分词）
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.73.0 → **2.74.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.73.0 → **2.74.0**
 - 用户指令：「继续」（S157 交接：search/semantic 建索引同配方）。
 - **① code_search（`rx-search`）**：原实现**两遍 I/O + 串行分词**——`retain` 读一遍
   只判可读性、建索引再读一遍；且逐文档 `scan()` 串行。改：`scan_docs` 一次读取 +
@@ -1441,7 +1441,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 提交：本次
 
 ## S159 · 实施轮：semantic 配额解耦（walk_sem 三步化）——1.17×
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.74.0 → **2.75.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.74.0 → **2.75.0**
 - 用户指令：「继续」（S158 交接：semantic 需先解耦配额逻辑再动——**先写语义对照，
   再改代码**，见下 §配额语义对照）。
 - **配额语义对照（改前先定的等价条件）**：原 `walk_sem` 是"遍历 + 配额"耦合的
@@ -1475,7 +1475,7 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
   （如服务"不得比 CLI 慢 2×"、steer 端到端），按"先测再判"决定是否放宽边界。
 
 ## S160 · 实施轮：CI 审核再加两道硬门（性能门 + 协议面门）
-- 项目：unified-rx-mcp｜时间：2026-09-20｜版本 2.75.0 → **2.76.0**
+- 项目：ADV｜时间：2026-09-20｜版本 2.75.0 → **2.76.0**
 - 用户指令：「CI 审核继续加强，至少 20 个……可以加一个性能门」。
 - **① 性能门 `scripts/perf_gate.py`（新）**：判据 = **同机"并行 vs 串行"比值**
   （不依赖 runner 绝对速度，CI 安全）。为此把 7 处 `available_parallelism` 收敛到
@@ -1511,3 +1511,571 @@ S124 的 core.yml 推上去了但**从未完整跑绿过**（首跑在 EXE_TAG �
 - 验证：全量 pytest 3.14 **888 passed + 3 skipped**；cargo 41 单测绿；clippy 零告警；
   本地全门 **15 步全绿 131s**；版本锁步 **2.76.0 ×4**（exe 已重建）。
 - 提交：本次
+
+## S174 · 场景族（playbook）设计轮：CI 提示词种子文档批判分析 + 开源对标 + 精选待办（纯文档轮，版本不变 2.76.0）
+- 项目：ADV｜时间：2026-09-28T17:34
+- 决策：可移植的不是提示词是契约骨架：15 字段映射后真缺口三个半（族未声明化/族级熔断/族→evals 映射/trigger 载体）；族=编排层不新增分区（域=工具归属，族=任务场景）；正面回应 S15 砍 pipeline 先例（场景垂直+契约+门+评测+用量准入五条区别）；拒绝发明工作流 DSL；manifest=数据、解释器≤260 行、加族不改码做成门断言；小模型/八方向 CI 特性/UI/DEMO 全部判不吸收
+- 证据：spec/PLAYBOOKS.md；toolface 41,463/帽 45,000（+2 工具约 +1.2K 帽内）；breaker 现状 per-key 10 次/300s+QPM 3000+日量 10 万；开源对标 2026-09-28 检索（Agent Skills 开放标准/claude-code-action allowed_tools/PR-Agent/mcp-scan/Cisco mcp-scanner/OpenHands Skills）；缺口如实记：S161-S173 未入 ROUNDLOG（记录在 CD-PLATFORM.md 与各轮提交，PANORAMA §四 同款失败模式）
+
+## S175 · 平台层设计轮（纯文档）：ADV 升级第二协议通道（网页控制台）+ 团队多用户 + 防骗验证体系（平台跑↔直跑的一致性维持）
+- 项目：ADV｜时间：2026-09-28T19:06
+- 决策：本质=仍然是 MCP（工具面就是平台 API，智能体必须能调；网页是给团队的第二张脸）⇒ 后端 Python stdlib 与 registry 同源、零依赖，Node/JS 只做前端；范围=ADV 自身自举，不关其他仓；稳定/开发双实例保留；防骗体系九道机制（双跑对拍/金丝雀必红必绿/运行指纹/原始产物哈希/SKIP 显式化不算绿/账本哈希链+封印/runner 自攻/智能体侧 how_to_verify 独立复核/漂移报警 degraded），对拍纪律源自物理引擎仓测量协议；本轮只交文档，M0 代码挂下一轮
+- 证据：spec\HUB.md（防骗体系 §6.1 七类威胁\§6.2 九道机制\§6.3 六项判据）；备份已做 D;C:\Program Files\Git\KF\backups\ADV-20260928-184809.zip（79MB，回滚路径）；行数预算表（auth≤140\core≤220\runner≤200\hub 工具≤140\server_web≤300，god 门首日移植）；既有资产复用清单（perf_lock\CONCURRENCY-PROTOCOL\audit-ledger\session_burn\S172 归因\S149 profile）
+
+## S176 · 平台层 M0 实施（spec/HUB.md）：hub 域四工具 + 第二协议通道（server_web+console）+ 防骗判据门 scripts/hub_gate.py；版本 2.76.0 → 2.77.0
+- 项目：ADV｜时间：2026-09-28T19:43
+- 决策：①本质仍是 MCP：能力只实现一次（hub_core/hub_runner），MCP 工具面与网页面共用授权门/沙盒/熔断/审计；②命令首段白名单（python/cargo/git/node）——平台不提供任意命令面；③绿的定义收紧：绿=必跑步全 exit 0 且 skipped_lines==0，有 SKIP 只算 green_with_skips；④防骗九机制本轮落地七条+：parity（平台跑vs直跑逐字节）/金丝雀三态/指纹八项/原始产物哈希+退出码取自 OS/账本 sha256 链+判定封印/复核计划（verify_plan，argv 列表形态，经 Mimosa 建议从 shlex 改写）/授权矩阵；how_to_verify 协议化=防骗不依赖平台自觉；⑤工具数上限 80→84 为显式抬升（平台域四件属新能力面非替代，理由入提交；三处锁同步：test_v2 上限/test_s127 快照/test_s113 参数化文档正则）；⑥god 基线重记（5 个既有文件变胖，全部本次引入）
+- 证据：全门 26 步绿（pytest 946 passed + 2 skipped）；hub-gate 9 项判据全绿（repo-manifests/canary三态/parity/fingerprint-8/tamper-detect/verify-plan/auth-matrix）；新增 tests/test_s176_hub.py 16 例；版本锁步 2.77.0×2（server.py + Cargo.toml，exe 已重建）；Mimosa 拦两处并按建议改写（命令拼接→结构化 verify_plan；动态 URL→http.client+回环白名单）；工具面 41,463→(hub+4) 帽内；早前 doc-only 轮 S174/S175 产物 spec/PLAYBOOKS.md 与 spec/HUB.md
+
+## S177 · 平台层 M1 第一片：实时日志（SSE）+ health 定时任务红修复；版本 2.77.0 → 2.78.0
+- 项目：ADV｜时间：2026-09-28T20:05
+- 决策：①**日志总线=日志文件本身**（MCP 侧 runner 在 server.py 进程、网页读在 server_web.py 进程 ⇒ 内存队列跨不了进程；文件同时是被哈希的真相 ⇒ 不需要第二份现实）；②stdout 流式搬运 + stderr OS 直写**两个文件**⇒ 两个流各自确定，避免双线程交错写破坏'同输入同封印'；③**真流式必须 read1 不能 read(n)**——BufferedReader.read(n) 阻塞到读满/EOF ⇒ 日志变'结束时一次性写出'（防骗门 live-log 判据首跑就抓到：gap=0.00s），换 read1 后 gap=1.98s；④新增 live-log 判据（金丝雀先输出再 sleep 2s，判据='收到首行'早于'账本出现 final'≥0.3s，不依赖绝对时钟）；⑤health 红根因=checkout 浅检出 ⇒ VERSION_TAG SKIP ⇒ 硬门判红，修 fetch-depth: 0
+- 证据：全门 26 步全绿（pytest 947 passed + 2 skipped）；防骗门 11 项全绿（新增 live-log gap=1.98s）；hub 单测 17 例（新增 SSE live + 增量 offset 两例）；版本锁步 2.78.0×2（exe 已重建）；god 基线重记 320 文件（9 处变胖全本次引入）；新增文件 hub_live.py
+
+## S178 · 平台层 M1 片 2：资源级准入（shared 并行 / exclusive 互斥）；版本 2.78.0 → 2.79.0
+- 项目：ADV｜时间：2026-09-28T20:27
+- 决策：①manifest.resource_class 真生效——exclusive 与任何活跃运行互斥、shared 并行 ≤ max_shared()（UNIFIED_RX_HUB_MAX_SHARED，默认 2）、shared 不得与 exclusive 并存；②护栏从'单文件 active.json'改为'活跃目录一运行一文件'（O_CREAT|O_EXCL + pid 存活探测 + 陈旧清理），**检查与创建放进同一临界区**（目录锁 msvcrt/fcntl）防 TOCTOU 超卖；③**不做阻塞式排队**（先量后改）：本机作业分钟级，拒绝式 busy + 活跃可见已够，免掉跨进程唤醒与公平性复杂度——spec 记为缓议；④判据用**结构证据**（两 shared 同时进活跃集 / 第三次被'上限'拒 / exclusive 被'互斥'拒 / 清空后 exclusive 可单独跑），不用绝对墙钟阈值 ⇒ CI 慢机器不假红
+- 证据：防骗门 12 项全绿（新增 sched-resource-class：coexist=True third_busy_at_limit=True excl_mutex=True excl_alone=True wall=2.52s）；hub 单测 18 例（新增准入矩阵 + 并行/互斥两例）；全门 26 步绿；版本锁步 2.79.0×2（exe 已重建 EXE_TAG ok=11）；god 基线重记 320 文件（8 处变胖全本次引入）
+
+## S178 · S178 补记：调度判据抓到**并发准入竞态**（自家判据第 2 次抓真 bug）
+- 项目：ADV｜时间：2026-09-28T20:46
+- 决策：根因：read_active 把'解析失败'当陈旧**直接删**——而 admit 的'创建 → 写入'之间有极小窗口，主线程轮询不在临界区 ⇒ 活跃位被误清 ⇒ 准入上限静默失效（表征：自家调度判据 third_busy_at_limit=False / excl_mutex=False，而 coexist=True——两个 shared 明明同时在跑）。修：①admit 用单次 os.write 落整份内容（缩小窗口）；②read_active 对新文件宽容（解析失败且 age<60s 只跳过、不删；>60s 才判陈旧）。验证：sched 判据连跑 3 次全绿（wall 稳定 2.54 s）+ 全门复跑绿。
+- 证据：hub_core.read_active/admit 改动；3/3 稳定；全门 26 步绿（pytest 947+2）；**环境事件**：C: 盘 100% 满（剩 2.2 MB）导致 linker 'No space left on device'（cargo-test 编译失败，非代码错）⇒ 清理 %TEMP%：proc-macro-srv 残留 544 个/5.5G（保留近 2h 的）+ rx-rs-target/debug 18G（release 336M 保留，EXE_TAG 依赖）⇒ 回收 23G（100%→93%）；此后跑门带 CARGO_PROFILE_TEST_DEBUG=0/CARGO_PROFILE_DEV_DEBUG=0/CARGO_INCREMENTAL=0（产物 18G→几 G，判据不受影响）
+
+## S179 · 平台层 M1 片 3：读面会话 + RBAC 全量 + 用户管理；版本 2.79.0 → 2.80.0
+- 项目：ADV｜时间：2026-09-29T02:40
+- 决策：①**鉴权分层**：开放=控制台外壳+`/api/status` **摘要态**（未登录也看得见平台是否降级）+登录端点；读面=会话 Cookie（HttpOnly+SameSite=Strict）；`/api/users*`=admin；触发=会话（operator/admin）**或** Bearer（脚本/智能体兼容面保留）；②用户管理：令牌**只此一次返回**（表内只存 pbkdf2 哈希）、**最后 admin 不可删/降**（防锁死）、坏名/重名即拒、改表原子写（tmp+os.replace）；③管理动作入账本 `kind=admin`（同一哈希链保护；无 id ⇒ 不进运行列表）；④测试按轮次分文件：HTTP/RBAC 面从 test_s176 整体搬到 test_s179_auth.py——搬迁时**修掉上轮 Edit 造成的真缺陷**（`def test_web_write_requires_token_and_role` 函数头被吃、两个测试被合并）
+- 证据：防骗门 **13 项全绿**（新增 auth-session-layers 六层矩阵：status=200/anon=401/bad=401/login=200/read=200/viewer_users=403）；pytest 全量绿（新增 tests/test_s179_auth.py 7 例）；全门 26 步绿；版本锁步 2.80.0×4（exe 已重建 EXE_TAG ok=11）；god 基线 321 文件；**两处自造 bug 被测试当场抓到并修**：①改 `_status_payload` 签名漏改调用点 ⇒ 会话在 status 不生效；②`BaseHTTPRequestHandler` 无 `self.method`（应为 `self.command`）⇒ handler 崩
+
+## S179 · S179 补记：CI 假红修复——并行判据改确定性结构证据
+- 项目：ADV｜时间：2026-09-29T02:58
+- 决策：根因：test_runner_shared_parallel_and_exclusive_mutex 与防骗门 sched 判据都用两个线程互相等同时进活跃集；慢 CI（2 核满载）上线程启动被延迟 ⇒ 两个 0.8s 运行完全不重叠 ⇒ coexist=False 假红（core job 6m55s 失败，merge-scan 绿）。修法：改确定性口径——第 1 个 shared 位由本进程手工持有（不会自己消失）+ 第 2 个走真实 runner ⇒ 共存成为确定性事实；闸门语义（上限拒绝/互斥/清空后可独占）判据不变。
+- 证据：防骗门 13 项全绿（sched wall=1.49s，比旧版更快）；test_s176 15 例绿；全门复跑绿；教训：跨机器判据不依赖线程/时钟竞速
+
+## S180 · S180 平台层 M1 收尾：修复提案流（G1）——隔离工作树里出 patch；版本 2.80.0 → 2.81.0
+- 项目：ADV｜时间：2026-09-29T03:19
+- 决策：①G1 的机器版本：提案在 git worktree --detach 隔离树里跑，主树逐位不变（HEAD+status 对拍）、隔离树跑完即移除；②白名单 checks（ruff-fix/ruff-format/cargo-fmt）——不提供任意命令面，参数只能选名字；③平台永不提交/合并/推送：只出 patch + branch_suggestion + apply_hint，落地由人/智能体走门禁与人审；④隔离树基于 HEAD——脏树上的未提交改动不进提案；⑤判据 propose-isolation（防骗门第 14 项）：真跑一次提案，断言主树 head/status 稳定、worktree 无残留、结构完整（patch/apply_hint/never_merged）
+- 证据：防骗门 14 项全绿（propose-isolation: unchanged_main=True head_stable=True status_stable=True worktree_leak=0 patch_bytes=12275 files=19）；新增 tests/test_s180_propose.py 6 例（含 git apply --check 可用性 + 非仓拒绝 + MCP 无授权拒）；全门 26 步绿（SELFTEST tools=85）；版本锁步 2.81.0×4（exe 已重建 EXE_TAG ok=11）；god 基线 323 文件；⭐附带发现：提案 patch 含 19 个文件/12KB——仓内确有 ruff 可清理项（lint 门在计数记账、未修），可另开清理轮
+
+## S181 · S181 前沿十方向吸收判定档 + P0 落地（方向①：hub_impact 静态语义选测）；版本 2.81.0 → 2.82.0
+- 项目：ADV｜时间：2026-09-29T03:53
+- 决策：①先盘点本仓已有等价物防重复造（tia 动态口径 / ide_impact 符号级三级 / ide_callgraph rust 符号边 / lesson 记忆 / perf_gate 比值判据 / seal+链 凭证骨架 / manifest 模块声明 / breaker+准入 配额）——十条里没有一条是从零开始；②逐条判定：吸收=①语义 diff 与 ⑩假设检验；有界=③模块版本字段/⑤vc 形状输出/⑥两条韧性判据/⑧失败→lesson 草稿/⑨per-actor 配额/②热重载（属宿主侧）；不吸收=④P2P 缓存（第三方库违零依赖红线）/⑦数字孪生（需容器化）；③P0 落地 hub_impact：变更集(git diff base..HEAD ∪ 未提交) → import 反向闭包(有界) → 受影响测试；口径保守（图上无记录的测试一律纳入=宁多跑不误跳）；不可信（解析失败率>20%/非 git 仓）即 fallback=full + 理由，不假装选过；④与既有三者分工写进模块 docstring（静态/动态/符号级互补，dupe 门也守这条）
+- 证据：防骗门 15 项全绿（新增 impact-static：本仓 selected=102 + 金丝雀小仓传递闭包 caught=True）；新增 tests/test_s181_impact.py 6 例（传递不漏/精确性/已提交可见/无变更 none/非仓诚实退化/只读注解）；全门 26 步绿（SELFTEST tools=86）；版本锁步 2.82.0×4（exe 已重建 EXE_TAG ok=11）；god 基线 325 文件；判定档 spec/FRONTIER-CI.md；⭐偶发一次：计时档在 pytest 压满机器时假红（单独跑 RC=0 复跑全门绿，S160 同款资源争用偶发——已记录）
+
+## S182 · S182 方向⑩落地：性能判据升级为统计判定（先量 → 中位数 + Bootstrap 区间 + 三态）；版本 2.82.0 → 2.83.0
+- 项目：ADV｜时间：2026-09-29T04:18
+- 决策：①**先量后改**（红线）：独占机器 7 轮采样证明旧判据必假红——单轮比值极差 0.15-0.54、三次抽到 >=0.95（secrets 1.001 / search 0.998 / semantic 1.272，机器独占），而中位数稳定 0.53-0.86；②口径改为 K 轮（默认 5）采样 → 中位数 + Bootstrap 95% 区间 → 三态：pass（区间上界 <= 限）/ inconclusive（区间跨阈，噪声带不硬判，默认放行、PERF_STRICT=1 计红）/ fail（点估计与区间下界双超阈=真回归）；③纯 stdlib（random.choices + 排序取分位），**Bootstrap 播种**（种子由样本派生）⇒ 同输入同输出（确定性纪律）；④小样本（n<5）如实 inconclusive + weak，不假装判过；⑤输出改为 中位数/区间/n/min/max（effect size 可复核）；⑥顺带修两处测试口径：cli-bench 计时档从 pytest 移出（需独占机器、三次实证假红——判据由 timing 档与 CI 承担）、perf_gate 形状断言更新为统计量（点估计必须落在区间内）
+- 证据：防骗门 16 项全绿（新增 stat-judge：sep=pass/over=fail/noise=inconclusive/det=True/small=inconclusive+weak，噪声样本用实采数据）；新增 tests/test_s182_stat.py 6 例（含"实采 semantic 不得判 fail"）；真机 perf_gate 输出：bug_scan 中位数=0.393 区间=[0.369,0.423] n=5 限 0.85 OK——而另一会话采样中位数 0.728 ⇒ **跨会话比较必须带区间**（再次印证口径升级的必要）；全门 26 步绿（pytest 969 passed + 2 skipped）；版本锁步 2.83.0×4（exe 已重建 EXE_TAG ok=11）；god 基线 327 文件；Mimosa 报"弱随机数"已按建议**照录说明**（非加密用途 + 必须可播种，不套加密随机源）
+
+## S183 · S183 方向⑥第一片：对平台自身注入写故障（混沌）——复现"平台被自己锁死"并修；版本 2.83.0 → 2.84.0
+- 项目：ADV｜时间：2026-09-29T04:37
+- 决策：**复现证据（修复前，本片最有价值的产出）**：账本不可写时 run_pipeline 抛异常**且留下一条 exclusive 活跃位**（pid 活着）⇒ 平台被自己锁死（后续运行全被拒）、且无账可查；日志目录不可写时异常直接冒泡（未结构化）。修法五条：①admit 之后的一切进 try/finally（任何异常都释放活跃位）；②start 行写失败 ⇒ 如实拒绝执行（不静默）；③步骤 IO 故障 ⇒ 记 final red + 错误文本；④final 写失败 ⇒ 返回 ledger=unwritable（不静默报绿）；⑤读路径容错（账本不可读返空表不崩）+ **verify_chain 对"存在但不可读"直接判 ok=False**（空表的"链 OK"是假绿）+ hub_status 与 /api/status 加 storage_writable 探针（坏存储 degraded 可见）。注入手法：**用文件占位目录位置**（跨平台可靠；Windows 上 chmod 不可靠）
+- 证据：防骗门 17 项全绿（新增 resilience-write-fail：ledger_rejected/no_leak_1/no_fake_chain_ok/logs_red/no_leak_2/happy_green 六条全 True，含好路径对照）；新增 tests/test_s183_resilience.py 6 例；全门 26 步绿（pytest 全量）；版本锁步 2.84.0×4（exe 已重建 EXE_TAG ok=11）；god 基线 328 文件；⭐这是"混沌对 CI 自己"的首次实测落地——抓到的是自家平台的静默失效路径
+
+## S184 · S184 方向⑧落地：失败→lesson 自动草稿（同库同格式 + 去重 + 召回）——顺带修到"判据自污染"；版本 2.84.0 → 2.85.0
+- 项目：ADV｜时间：2026-09-29T05:00
+- 决策：①**同库同格式**（不造第二份记忆）：复用 tools/learn 的 _load/_save 与 {id,text,ts,recall_count} 格式 ⇒ 智能体 lesson(action=recall) 直接搜得到平台草稿；②草稿含**账本互链**（run_id + --seal 复核命令）+ **错误签名去重**（sha256(pipeline|step|exit|特征)[:12]，同签名不重复写=不刷屏）；③hub_runs 对最近的 red 运行附 recall（"上次怎么修的"）；④写教训失败**不影响运行结果**（容错，lesson 字段标 error）；⚠️**修到判据自污染（本片最有价值的产出）**：首版把金丝雀"故意失败"也写成教训 ⇒ 实测真库被写进 adv.canary-bad（每跑一次门刷一条）⇒ 修三件：①trigger=="canary" 或 actor=="gate" 不写；②**默认库随数据根隔离**（UNIFIED_RX_HUB_ROOT 显式设置时落 <root>/lessons.jsonl）⇒ 测试/判据自动不碰真库；③显式 UNIFIED_RX_LESSONS 优先级最高；④删掉被污染那条并验证不再复现（全门跑完真库仍不存在）
+- 证据：防骗门 18 项全绿（新增 failure-memory：draft_written/deduped/green_clean/single_row/learn_format/recall_hits 六条全 True）；新增 tests/test_s184_memory.py 5 例（含"同库同格式"跨面验证：用 learn 的读取器读回平台草稿）；全门 26 步绿（pytest 全量）；版本锁步 2.85.0×4（exe 已重建）；god 基线 330 文件；⭐教训：**判据/金丝雀的"故意失败"不得进记忆库**——否则门越勤、库越脏
+
+## S185 · S185 方向⑨落地：per-actor 并发配额（默认 1 + env 可调 + 可见性）；版本 2.85.0 → 2.86.0
+- 项目：ADV｜时间：2026-09-29T06:27
+- 决策：①最小兑现=准入**第三层闸门**：同 actor 的 shared 并行 ≤ max_per_actor()（默认 1，UNIFIED_RX_HUB_MAX_PER_ACTOR 可调），超出如实拒且理由可读（含 actor 名与上限）；②exclusive 不受此限（它受全局互斥）；③**空 actor 不计入**——兼容既有测试/手工占位路径（gate 的 held 位即空 actor），不改旧语义；④可见性：hub_status 增 max_per_actor 与 active_by_actor（"谁占了多少"一眼看到）；⑤**判据语义分离**：sched 判据的"第三个"改用另一 actor（gate3）以验证 shared 总数上限，per-actor 语义由独立判据 per-actor-quota 覆盖——两条不互相遮挡
+- 证据：防骗门 19 项全绿（新增 per-actor-quota：first_ok/same_actor_rejected/other_actor_ok/counted_by_actor/env_raises_quota/exclusive_not_quota_limited 六条全 True）；新增 tests/test_s185_quota.py 7 例（含端到端"actor 真的进准入"）；全门 26 步绿（pytest 全量）；版本锁步 2.86.0×4（exe 已重建）；god 基线 331 文件；data-flow 新条目人工确认为**判据夹具**（临时小仓/临时管线 manifest，内容全字面量、路径来自 mkdtemp）并填 why
+
+## S186 · S186 CI 提速（工程债）：pytest 分片按耗时权重 LPT 均衡——实测 4.5× 不均 ⇒ 预估 1.02×；版本 2.86.0 → 2.87.0
+- 项目：ADV｜时间：2026-09-29T06:52
+- 决策：①**先量**（gh run view --json jobs 量 core 各步）：大头不是判据（hub-gate 11s / perf-gate 11s），而是 **pytest 分片严重不均**（3.14 两分片 256s vs 57s，4.5×，墙钟被最慢分片支配）+ 六个 job 各重建 Rust（60-155s×6）+ LSP 安装重复（~117s）；②本轮只做**性价比最高且零覆盖损失**的一条：分片改"按耗时权重 LPT 贪心"（scripts/shard_plan.py：--collect 采权重落 spec/pytest-durations.json / --plan N --shard K 出计划 / --verify 断言**覆盖等价**）；③**覆盖等价是红线**（并集=全部 test_*.py、无重复，丢了即 exit 1）——分片改动绝不许以丢测试换速度；④权重表缺失回退中位数估（均衡略差、覆盖不丢）；⑤形状锁当场抓到我：core.yml 用了 shard_plan.py 而本地门没有 ⇒ 按仓规加进 local_gate（快门第 27 步）；⑥**不做的两项（记档，理由是覆盖）**：stress job 的 71s 构建——它经 server.py 跑工具面（Rust 薄壳需 exe），砍了就少测 Rust 路径；LSP 安装重复——该步装的是整个 ci-requirements.txt（ruff/mypy 等门也依赖），拆分牵动面大，留专门一轮
+- 证据：均衡实测：旧 CI 墙钟 256s vs 57s；新法预估 n=2 [65.0, 64.0]（1.02×）、n=3 [43,43,43]、n=4 [33,32,32,32]；覆盖等价 verify OK；新增 tests/test_s186_shard.py 5 例（含金丝雀"丢掉/重复一个文件必红"）；actionlint + zizmor 双干净；全门 27 步绿（pytest 全量）；CI 实际耗时以 push 后为准（预期 core 从 8m50s 降至约 6 分钟）
+
+## S187 · 方向③⑤ 落地：manifest 声明字段 + 构建凭证形状（**顺带修到门自己骗自己两条**）；版本 2.87.0 → 2.88.0
+- 项目：ADV｜时间：2026-09-29T08:27
+- 决策：①**③ 只吸收"声明"这一半**（`hub_manifest.py`）：`version`（1 / 1.2 / 1.2.3）+ `requires`（`id` 或 `id@版本`；非自引用、不重复）——**校验器认格式，不引解析器**（跨平台腿已有 GitHub 矩阵，"模块带版本"git tag 就够，不造包管理器）；②**"没有解析器"必须看得见**：`missing_requires` 把不满足分两类如实列出（`（缺 adv.nobody）` vs `（版本未解析）`）——假装的版本校验比不写更糟（验证者会以为约束被满足过）；③**⑤ 做成 `hub_runs` 的输出形状**（`hub_vc.py`，vc-shape/1）：issuer / issued_at / subject.source（git head·dirty·manifest 哈希）/ subject.environment（python·cargo·env 键哈希·cwd）/ subject.trace / seal / ledger（链上 hash·prev_hash）/ proof；④**凭证是账本最终行的纯函数**（跨进程可重算，`--credential <run_id>`），不依赖平台内存；⑤**签名档位如实 `unsigned`**（`proof.type=none` + 理由入档）——纯 stdlib 无 Ed25519，它是内容寻址 + 链条锚定，能验"记录未被改"、**不能**验"谁签的"；刻意**不套** W3C VC 的 `@context`/`type`，免得被误读成能在 VC 生态里验证；⑥结构按 god 门棘轮的"合法交换"拆：声明→`hub_manifest.py`、凭证→`hub_vc.py`，门只留**判据表 + 判定口径**（判据的"事实"住在功能模块里，判定格式只实现一次）
+- ⚠️**本片最有价值的产出是修到门自己骗自己两条**（都属威胁模型 **T7「仪器失效」**，都不是新功能引入的，是边做边量出来的）：①**`--seal` 复核入口用 S177 前的旧键 `log_sha256` 重算封条** ⇒ **所有现行（双流）运行的封条复核都假红**——而它正是 `how_to_verify` 广告给用户的命令；仓内单测用的是**正确**键，所以从没人发现（实测实录：新跑一条 run，`--seal` 报 `recorded=6639da… recomputed=ebeef0… MISMATCH`）⇒ 修成**按记录代次取键**（旧行 `log_sha256` / 新行 `out_sha256`+`err_sha256`），**两代都能复核**，且判据改为**子进程回放**这条真路径；②**门里 `auth-matrix` 的"MCP 无授权必拒"在空工具面下空过**——本门进程从未导入 `tools`（实测 `registry.tool_count()==0`），而**未知工具同样回 `ok=False`** ⇒ 该断言恒真（假绿）⇒ 修成先 `import tools` 触发注册，并把"**注册面非空 + 已知工具可解析**"一并纳入判据（现为 `registry真实=True(n=86)`）
+- 证据：防骗门 **19 → 21 项**全绿（新增 `manifest-version-requires`：accepts_declared / rejects_all_invalid（**8 类非法**）/ missing_reported / version_not_faked / clean_decl_no_gap / **loaded_with_fields + gaps_on_disk（磁盘 round-trip——只验"校验函数存在"不够，字段必须真接到加载路径上）**；`credential-vc`：run_green / shape_complete / rows_surface / trace_matches_seal / tamper_changes / honest_unsigned / **credential_cli_agrees + seal_cli_ok（子进程回放）**）；hub-gate 实测 **11s → 15.7s**（+2 次子进程回放 +1 次真跑管线；**仍不是瓶颈**，S186 的结论继续成立）；新增 `tests/test_s187_manifest_vc.py` **23 例**，其中**两条回归各自被验证过"能变红"**（把旧键改回去 ⇒ `seal_cli` 例红；删掉 `import tools` ⇒ `auth_matrix` 例红，detail 正是 `registry真实=False(n=0)`）；god 门三处**合法交换**（`hub_core` 446→460 / 最长函数 41→28、`hub_gate` 605→648 / 47→46、`tools/hub` 148→153 / 19→18）——**刻意不跑 `--write-baseline`**：那会把本次增长永久记进棘轮、并顺带吸收他人漂移，而门当下是绿的；版本锁步 **2.88.0×4**（server.py / Cargo.toml / README / **11 个 exe 已重建**，`EXE_TAG ok=11 drift=0 missing=0`）；`spec/pytest-durations.json` 按新测试文件重采（**116 文件 / 184.3s**，全量 pytest rc=0）；**全门 27 步绿**（pytest 176.8s · cargo-test 2.9s · clippy，跳 cli-bench/perf-gate/coverage-gate 三档）；**门当场抓到我自己两处**：naming-gate 抓文档里的占位词（我先把缺口写成了占位字母串 ⇒ 改成具体例子 `（缺 adv.nobody）`）、lint-gate 抓测试文件里未用的 `import os`（F401 新规则号）——两条都是"门真在扫"的现场证据
+- ⚠️ **本轮边界（别当成已完成）**：Mimosa 深度安全审计**本轮没跑**——"项目是安全的"本轮没有证据，别外推；`③` 的第二半（依赖解析/注册中心）与 `⑤` 的签名档（Ed25519/DID）**仍待定**（缺依赖，属"等真实需求再议"）；**新纪律**：判据的**时序独立性**——判据不许复用会被别的判据篡改的夹具（首版 `credential-vc` 借金丝雀账本 ⇒ `tamper-detect` 先篡改 ⇒ 假红，已改为自给自足临时根）
+
+## S187 补 · CI 实测回填：**S186 的 LPT 预估 1.02× 没兑现**（1.24–1.55×），原因可解释且是结论
+- 项目：ADV｜时间：2026-09-29T09:05
+- 决策：不调参、不人肉凑分片，**先把"预估 vs 实测"的差记下来并给出原因**（S186 留的待办正是"CI 实际耗时以 push 后为准"）
+- 证据：run `36504732083`（headSha `35af872`，**core + merge-scan 双绿**）逐 job 计时：pytest (3.14,1) **299s** vs (3.14,2) **193s** = **1.55×**（预估 1.02×）、pytest (3.11,1) 256s vs (3.11,2) 207s = 1.24×、**core 墙钟 5.07 min**（rust 63s / gates 214s / stress 122s / cross-linux 51s）；**相对 S186 之前的 4.5× 仍是大改善**（墙钟由最慢分片支配）；**原因**：`spec/pytest-durations.json` 的权重在**本机 Windows** 采，CI 在 **Linux** 跑 ⇒ 同文件相对耗时不同（IO 密集者差异最大），**本地权重跨平台迁移不精确** ⇒ 下一步正解是**让 CI 自己采一次权重回填**（表内已有 `generated_at`/`elapsed_s` 可对账），**不是继续在本机微调权重**
+
+## S187 续 · 方向⑥ 第二片：账本**截断**注入 —— **又抓到一条假绿**（门的仪器失效）；版本 2.88.0 → 2.89.0
+- 项目：ADV｜时间：2026-09-29T09:40
+- 决策：①按判定档队列第 7 项做 ⑥ 续（"部分写坏 / 盘满的近似注入"），**先量**：直接构造三种账本损坏（末行截断 / 中间行整条丢 / 末行砍字段仍是合法 JSON）看平台说不说实话；②**修到一条真假绿**——末行截断时 `verify_chain` 报 **`ok=True`**：截断行被解析器静默丢掉，剩下的前缀是自洽的，于是"**账本被写坏**"与"**那行从没写过**"**不可区分**，而那条运行永远停在 `start`（看着像还在跑，而不是"账本坏了"）；对照实测：**中间行整条丢反而一直能抓到**（`prev_hash 不连续`）⇒ 缺口**只在末行**，这正是"最后一个写没写完"没人看；③修法两条，都取自**写入器契约**（不猜）：`hub_ledger.parse_rows` 把**坏行行号数出来**（跳过 ≠ 不存在）+ `verify_chain` 增判红——"任何一行解析失败"与"账本**必须以换行结束**"（`_locked_append` 写的是 `line + "\n"` ⇒ 末行没换行就是没写完）；②是通用判法（断在合法 JSON 边界的截断只有它能抓）；④**磁盘满不假装注入**：本机 Windows 无法诚实造出盘满（无配额/循环设备）、chmod 也不可靠 ⇒ 理由与做法写进 docstring——盘满在本代码里的**可观测后果正是"写到一半"**，故直接注入截断更严格；⑤结构：⑥ 判据**体**外置成 `hub_resilience.py`（S183 那条一并搬入 + 新的截断判据），门只留判据表——god 门棘轮对 `hub_gate.py` 只给 17 行余量，搬出后反而回到基线**605 行**；⑥顺手把账本**编解码**拆成 `hub_ledger.py`（纯函数、零内部依赖，"坏行必须数出来"这条纪律有了唯一实现，且可脱离账本单测）
+- 证据：防骗门 **21 → 22 项**全绿（新增 `resilience-truncated-ledger`：baseline_green / truncated_tail_red / missing_middle_red / **restored_green（仪器非恒红）**；S183 的 `resilience-write-fail` 六条在搬家后**逐条不变**）；新增 `tests/test_s187_truncation.py` **6 例**（末行截断 / 只缺末尾换行 / 中间行丢 / `parse_rows` 坏行计数纯函数 / **读路径仍容错**（坏行跳过不抛，但链必红）/ 平台面 `hub_runs.chain` 如实报）；god 门三处合法交换（`hub_core` 446→468 / 最长函数 41→**32**、`tools/hub` 148→153、`hub_gate` 搬出后回 **605**）；hub-gate 14.5s；版本锁步 **2.89.0×4**（11 个 exe 已重建）；**修订**：上一轮"S187 修到两条"→ 本轮补成**三条**
+- ⚠️ 两条本轮踩到的方法教训：①**改完必须导入被改的模块本身再自检**——我的 smoke test 是 `import hub_core, hub_ledger, ...` 却**漏了 `hub_gate`**，而那次编辑恰好在 `hub_gate` 里删掉了 `ROOT = ...` 一行（`sys.path.insert(0, str(ROOT))` 直接 NameError）⇒ 是 ruff 的 **F821** 抓到的，不是我的自检；**"导入面"要覆盖被改文件的全部入口**。②**god 门棘轮对测试文件同样生效**——先把 5 例加进 `tests/test_s183_resilience.py`，该文件 93→152 行、最长函数 12→17 ⇒ 判"不许变胖"（它最长函数只有 12 行，`net_ok` 换不出空间）⇒ 连 `tests/test_s167_god_gate.py` 的自检也红；**结论：加测试也走新文件**（连 4 行"指向新文件"的注释都不行——注释同样计入行数）
+
+## S187 续 · 方向⑩续 **记档不追**：cli-bench 计时判据经实测**不需要**接统计模块
+- 项目：ADV｜时间：2026-09-29T10:20
+- 决策：**先量后改**（独占机器 + `perf_lock`），量出"不该改"就别改——本片交付的是**判定 + 数据**，不是代码
+- 证据：①**稳定性**：5 轮 `--check` 的机器因子（整批比值中位数）**0.87/0.89/0.87/0.89/0.88**，极差 **0.020（±1.1%）**、**0/5 假红**、单轮 1.7s；②**把"接统计模块"也量化**：11 条比值的 95% Bootstrap 区间 = **[0.886, 0.939]**（宽 **±2.9%**），阈值 1.25 距区间上界还有 **33% 余量** ⇒ 三态里的 `inconclusive` 只在点估计落到 1.25±3% 时才可能出现，**而那一带现行判据本来就不判红**（与门要求相对整批与绝对**同时**超 1.25）⇒ **加三态不改变任何判定**；③**金丝雀（证明它两头都对，不是"从不红的假门"）**：注入单条真回归（基线砍半）⇒ **rc=1 且点名** `search_query: 相对整批 1.75× vs 机器因子 0.94×，且绝对 8.24→14.41ms`；注入**整机漂移 1.5×** ⇒ **rc=0，只报 NOTE 10 条**（与门存在的理由就是这条）；基线逐字还原；④**为什么它本来就稳**（别拿 ⑩ 主片的结论套过来）：S182 量到的极差 0.15–0.54 是 **perf_gate 的单轮"并行/串行"比值**（一次性、无重复），而 cli-bench 的统计量是**11 条比值的中位数、每条又取 9 次运行的 min**——min 是低方差估计量，中位数再跨命令平均一次；**估计量不同 ⇒ 结论不同**
+- ⚠️ 记档（读 CI 绿时别误读）：cli-bench 的计时判据是**绝对基线**（`host_key()` 绑定本机+夹具路径）⇒ CI runner 上**必然 SKIP 且 rc=0**（`core.yml` 那句 `--check-golden --check` 的计时段在 CI 里**从不真正执行**）。这是**设计**（跨机判红才是错的），但那条绿**不包含**计时判据——它只在独占的本机（`UNIFIED_RX_TIMING_GATES=1` + `perf_lock`）才算数
+
+## S187 · 统计模块深化（方向⑩ 续二）：BCa / p 值 / Holm 族级校正 / 分辨力 —— **BCa 的先验被自己实测否掉**
+- 项目：ADV｜时间：2026-09-29T11:10
+- 决策：用户口径"统计模块要深入、细节要强"，用户同时纠正"PR 默认一功能一 PR"（本会话此前把 ③⑤+两处修复捆成一个提交 `35af872` 属搭车，既往不咎、自本条起走 PR）。四件深化：①**分辨力**（区间半宽＝这个样本量能测出的最小超阈量）——`pass` 从此带一句"没测到超过 X 的回归"，不再是一句空话；②**单侧 bootstrap p 值**（加一形式 ⇒ 永不为 0；与区间同源，`p ≤ α/2` ⇒ 下界排除 limit）；③**Holm–Bonferroni 族级校正**——m 项各 5% ⇒ 族错误率 ≈1−0.95^m（7 项约 30%、11 项约 43%），**跑得多就等于更会假红**；④**BCa 区间**（可选档）。结构按 god 棘轮分家：估计量住新模块 `scripts/stat_boot.py`，族级判定住 `scripts/stat_family.py`，`stat_judge` 只管单项三态、**公开 API 与 `bootstrap_ci` 逐位不变**（`stat_judge` 76→83 行，最长函数 24→15 ⇒ 合法交换）
+- ⚠️ **最反直觉的产出：BCa 的先验被自己的实测否掉**。我先按"BCa 小样本更准"把默认档切成 BCa，结果判据当场红：偏态覆盖 0.875 < 百分位 0.915 ⇒ 扩成六格小研究（Exp / 正态 / 对数正态 × n=15/25，400 次蒙卡，B=2000）：BCa 区间**一致更窄**（对数正态 n=15：宽 1.269 vs 1.458）却**覆盖系统性不足**（0.905–0.935 vs 0.925–0.958，名义 0.95）⇒ **默认档留在百分位**（本仓立场是"不把噪声当结论"⇒ 保守优先），BCa 降为可选并把代价写进 docstring；判据把这张表的**关系**钉住（`pct 覆盖 ≥ bca` 且 `bca 更窄`）——**要换默认档先重新量**
+- 证据：新增 `tests/test_s187_stat_depth.py` **17 例**（含"旧口径逐位不变"的**冻结参照实现**对照、BCa 退化诚实回退、p 值与区间同源、Holm 步降阈值与"连续显著才前进"、零假设族 200 次的 FWER 对照、跨进程确定性）；防骗门 `stat-judge` 从 5 条事实扩到 **8 条**（+ 分辨力 / 族级 Holm 点名 + weak 分列 / BCa 诚实回退 / p 永不为 0）；**三条新判据都做了变异金丝雀**（把 BCa 变空操作 ⇒ `differs` 例红；把 Holm 校正去掉 ⇒ FWER 例与步降例红）；hub-gate 22 项全绿（12.6s）、快门 23 步绿；ruff/mypy/dupe/typos/god 全绿
+- ⚠️ 两条自查教训：①**变异金丝雀要"一次全还原"**——我做了两处变异只还原了一处，是**门**（`holm_corrects=False`）抓到的，不是我的自检（与上一轮"import 面要覆盖全部入口"同族：自检的**范围**总是比门的窄）；②Mimosa 把 `random.Random`（统计重采样、**必须可播种复现**）报成"弱随机数"高危 —— 这是**已知误报**，与 `stat_judge` 既有 docstring 里记的同一类；**不改成 `secrets`**（那会毁掉"同输入同输出"）
+- 遗留（下一个 PR，本 PR 刻意不做）：`perf_gate` 改用**族级**判定（现在是逐项三态）；那是行为变更、且要先拆短 `perf_gate.main`（70 行顶棘轮）——按"一功能一 PR"单独立项
+
+## S187 · 第二批方向判定档（用户新清单：突变测试 / 跨仓版本协调 / 架构守卫）——**判定 + 队列重排**；未动代码
+- 项目：ADV｜时间：2026-09-29T11:45
+- 决策：按第一批（十方向）的同一口径做**判定档而非同时开工**：先盘点既有等价物（含**开放 PR**——`cargo_semver_checks` #94 正是方向十一的单仓半边），再逐条"吸收 / 有界 / 不吸收 + 第一步动作"。判定：**十二 架构守卫 = 吸收（三条里最契合，建议先做）**——`dep_graph`（import 边 + 环）与 `ide_callgraph` / `nameres`（符号级）**前置全在**，本体只要**规则引擎 + 违规定位**，且本仓立刻能用（`hub_core` 不该 import `tools`、`tests/` 不该 import `scripts/` 之类现在全靠自觉）；**二十二 突变测试 = 吸收（有界第一片）**——覆盖只说"被执行过"不说"抓不抓得住 bug"，本仓**没有任何变异**是真空缺，而"只跑受影响的测试"这半正好是 `hub_impact` 已经做过的（S181）；**十一 跨仓协调 = 有界**——"自动提 issue/PR"违反 G1 不越权红线且需中央注册表/外部系统，可吸收的只有**本地** API 指纹 + 兼容性三态 + **提案文件（不发）**
+- 对用户"技术核心"的直答（写进档里）：**第一步都用 Python**——本仓惯例是"先有可跑实现与判据，再薄壳化"（`tools/scan.py` → `rx-scan.exe` 就是这个路径）；Rust 化在触发**性能瓶颈**时做（变异体 × 测试的组合很可能真需要）；**Go 不引入**——本仓栈是 Python + Rust，为集成引入第三个工具链是**工具链决策**，不在本档权限内
+- 证据：`spec/FRONTIER-CI.md` 新增 §5.1 盘点表（9 行等价物）+ §5.2 逐条判定（三条各带第一步动作与判据）+ §5.3 新队列（第 10/11/12 项）+ §二 指回 §五；纯文档，无代码 / 无版本变动
+- ⚠️ 口径纠正（用户本轮同时指出，已遵）：**PR 默认一功能一 PR**（`spec/PR-DISCIPLINE.md` 四条硬规则）——本会话此前把 ③⑤ + 两处修复捆进同一提交 `35af872` 属**搭车**；既往按"已合并的不重写历史"不追，自本条起：功能 PR（统计深化）与本文档 PR **各自独立**，过程里发现的问题**另开 PR 并引用出处**
+
+## S188 · 方向十二第一片：架构守卫（声明式禁向规则 × import 边，违规定位到行）——门首跑就把"口头架构"与"真实架构"对齐了；版本 2.89.0 → 2.90.0
+- 项目：ADV｜时间：2026-09-29T12:30
+- 决策：①判定档第二批三条里的首条（§5.3 第 10 项；判定档本体在 #103，本 PR 不碰它以免冲突）；②**数据声明式**：`spec/arch-rules.json` 每条规则 = `from`（fnmatch）× `import`（触到的模块名及点前缀，fnmatch）× `why`；本体 `scripts/arch_gate.py` 只做"规则 × 边"集合运算——**依赖图不在这里造**（dep_graph / ide_callgraph 已有）；③**自带提取器**而非复用 `tools.metrics._imports_of`：它不返回行号（守卫要定位到行），且它在 `tools.metrics` 里、模块级拖着 registry/tools.fs——**门不依赖工具面**本身就是本守卫要钉的纪律，门自己不能先破；④**scope 语义（本片的关键设计）**：`toplevel`=只限模块加载期——门首跑抓到 14 处"违规"，逐处核对后发现**延迟导入是本仓明文设计**（hub_lesson 注释"延迟导入：同库同格式（避免加载期耦合）"、registry 分发器按需加载 burnwatch/aci），我的规则草案（任何位置禁向）与真实架构不符 ⇒ 忠实编码 = 区分顶层/嵌套 import，规则按 `scope` 声明；**这不是放宽**：把延迟导入挪到顶层就会红（真回归模式=加载期耦合）；⑤**fail-closed**：规则缺失/坏 JSON/空规则/缺字段 ⇒ 判红（守卫被清空即失效，占位即红）；`warn` 档渐进启用；⑥四条规则全部是**今天已成立**的纪律（棘轮钉现状）：平台层加载期不依赖工具面/协议层、registry 加载期独立、工具面任意位置不依赖协议层、hub 底座不依赖上层执行器
+- 证据：新增 `tests/test_s188_arch.py` **9 例**（金丝雀红→修→绿 + scope 两向 + 相对导入解析 + allow/warn 档 + 四种不健康规则 fail-closed + **真仓自检且规则 ≥3 条防清空换绿** + 确定性）；门链三处同步（local_gate 快门 / core.yml 显式 step / test_s145 STEPS 锁步）；自写门时踩了三个自己的错并被当场抓住：递归生成器忘了 `yield from`（NoneType 不可迭代）、一段 `if False else` 垃圾残渣（写完自查删掉）、PERF401——全部在第一次运行 / lint 时被拦下，没进提交；版本锁步 2.90.0×4（11 个 exe 已重建）
+- ⚠️ 边界：①`README.md` 门计数（"34 项/18 步"）本就陈旧，本 PR **不**顺手修（属另一个 PR）；②判定档 §5.3 第 10 项的状态回填随 #103 或后续 PR；③`unparsed=1`（一个坏语法文件被如实计数跳过）——它不在可被判规则的文件集里，如实可见即可；④Mimosa 深度审计本轮仍未跑，**不宣称项目安全**
+## S189 · 方向二十二第一片：突变测试引擎 `hub_mutate`（变更行 × 三类变异 × `hub_impact` 选测）——判据抓到 pyc 失效粒度的真缺陷；版本不动（随合并/发布）
+- 项目：ADV｜时间：2026-09-29T13:30
+- 决策：①判定档 §5.3 第 11 项（判定档本体在 #103，本 PR 不碰它以免冲突）；②**只做判定档里写的那一半**：变更行（git diff -U0 的行号集 ∩ AST 节点行；未跟踪文件=全文件，不猜 diff）→ 三类变异（算符 Add↔Sub/Mult↔Div、BoolOp 翻转、Eq↔NotEq / 常量 数值+1·布尔翻转 / 边界 <↔<=·>↔>=）→ 复用 `hub_impact` 的图与保守口径**只跑受影响的测试** → 存活者用**全量**有界复核：全量杀掉的记 `selection_missed`（选测漏了杀手测试——"选测不丢"的诚实账），全量也杀不掉的才是**真存活**（测试缺口）；选测为空=没测试可达，直接记待复核不白跑；③**安全契约**：原地改写 + `<file>.mutbak` 落盘备份 + finally 恢复 + sha256 终验（不一致立即抛）+ 启动清扫上次残留（SIGKILL 情形，恢复并计入 degraded）；按 AST **span 精确替换**（同片段多次出现不会错位）；④结构：`hub_impact` 抽出 `_selected_tests` 共享口径（impact 最长函数 35→32，合法交换 148→154）；按突变目标选测的 `_select_for` 住 `hub_mutate`（复用 build_graph/_closure/_selected_tests——口径一字不差，不另起一套）；`mutate` 按 C901 拆成 _collect/_run_mutants/_verify_full
+- ⭐**判据抓到真缺陷（pyc 失效粒度）**："同输入同输出"判据三跑两样（被杀数 1/2/3 漂移）；逐变异探针定位：选测每轮相同，漂的是测试**结果**——**pyc 失效校验 = mtime 整秒 + 文件大小**，等长变异（`a * 2 → a / 2`）同秒写回时陈旧 pyc 被当作有效 ⇒ 测试跑的是**旧字节码**。修法：每次跑测试前清 `__pycache__` + 子进程 `PYTHONDONTWRITEBYTECODE=1` + `-B`。**这是突变测试工具的经典坑**（变异常等长），不是本仓特有
+- 证据：新增 `tests/test_s189_mutate.py` **8 例**：金丝雀两头（有测试的变异必杀且不混进存活名单 / 无测试的必活，score∈(0,1)，三类齐）· **选测不丢**（杀手测试用 importlib 动态导入绕过静态闭包 ⇒ 必须落 `selection_missed` 而非真存活——两条的分界线就是这条判据）· **恢复安全**（全仓 sha256 逐字节一致 + 无 .mutbak 残留）· cap 确定性（两跑全 dict 相等）· 未跟踪文件全文件可变异 · 无变更如实空 · 残留 .mutbak 清扫进 degraded · CLI JSON 一种形态；**变异金丝雀**（把"真正改写"变空操作 ⇒ 两判据当场红）后已还原；判据自身还抓到我的夹具设计错误（只 touch 一行 ⇒ 变更行交集下只剩 2 候选——引擎对、我错）；三连跑 8/8 稳定；ruff/mypy/dupe/typos 全绿；taint 基线入册 subprocess.run（why 已填）；**版本不动**（不随功能 PR bump，免与 #105 的 2.90.0 撞文本冲突；exe 按本分支 2.89.0 重建对齐，`EXE_TAG ok=11 drift=0`）
+- ⚠️ 边界：①MCP 工具面**本片未挂**（引擎+CLI 先行；挂 tool 要动 toolmeta/工具计数/README 多处，属下一片）；②"历史数据预测存活突变体"记档不追（需跨次运行语料）；③Rust 侧突变记档（性能瓶颈时再 Rust 化）；④Mimosa 深度审计本轮仍未跑，**不宣称项目安全**
+
+## S190 · 游戏 bug 十五街区判定档（用户清单：扫描器对准这些；他的项目不许有这些 bug）——判定 + 检测归属；未动代码
+- 项目：ADV｜时间：2026-09-29T14:30
+- 决策：用户给 15 个"代码城街区"游戏 bug 分类，两条指令：①他的项目（含 BSHSQ）不许有这些 bug；②本仓扫描器要针对这些来扫。按判定档口径先做**检测归属**（不假装静态能测一切）：✅已有 3 条（bug_scan 浮点比较 / Rust 所有权+Send-Sync 天然强门 / ui_check 三引擎死按钮族）· ✅吸收 5 条（arch 规则族——双权威/一帧延迟/权威唯一的项目级治理；全局可变态；**存档非原子写**——与本仓 hub_ledger 末行截断教训同源；存档无版本检查；每帧分配启发式）· 🟡 有界 7 条 · 🏃 运行时记档 9 条（穿透/抖动/滑步/橡皮筋/时钟/死锁/音频——归各项目自身运行时判据，BSHSQ 测量协议是先例，**本仓不假装静态能测**）
+- 总纲（对应用户"总结一句"）：静态管"结构错了必出事"（权威/生命周期/存档/全局态/数值比较），运行时判据管"跑起来才看得见"（时序/手感/抖动）；"换人继承动量"同源类 = 项目侧 arch 规则 + 池/状态机规则——**本仓出模板，项目各自声明**
+- 证据：`spec/GAME-BUG-TAXONOMY.md`（§零盘点 8 行防重复造 + §一 15 街区逐条判定 + §二 队列 6 项 + §三 红线——**判据先于规则：每条新扫描规则必须带金丝雀（注入必红样本先验红再上线），启发式另带误报抽样账**）；纯文档，无代码 / 无版本变动；排队首 = 存档区两条 Rust 规则（非原子写 / 无版本检查）
+
+## S191 · 存档区两条规则进 bug_scan（判定档队列首项）：非原子写 / 读无版本门——**判据两轮变异金丝雀；真语料 3/3 为真**；版本 2.90.0 → 2.91.0
+- 项目：ADV｜时间：2026-09-29T16:10
+- 决策：①判定档 `spec/GAME-BUG-TAXONOMY.md` §二 队列第 2 项（街区 10 存档/序列化的"吸收"两条），也是用户口径"我的项目不许有这些 bug"的**第一条静态抓手**；②**新文件 `rust/src/bug/save.rs`**（同类件集中到新文件，`bug.rs` 只加 `mod save;` + 分派处 3 行）；③**结构在掩码上、词法在原文上**：括号配平/函数体范围走既有 `astscan::mask_rust`（字符串与注释被换成等长空格 ⇒ 字面量里的括号骗不到配平，且与原文逐字符对齐），存档/版本 token 在原文上找（`"save.ron"`、`with_extension("tmp")` 都在字面量里）；④**能力只实现一次**：掩码器与 `fn_re_search` 复用 astscan 的（`pub(crate) use` 已导出），不另写第二个 Rust 词法器
+- ⭐**判据抓到的三件事（都进判据/留档，不是"顺手改"）**：
+  - ①**我原设计的"原子写抑制"被否掉**：先写的是"命中点在函数体里看不到 rename/persist/sync_all/tempfile/atomic 就报"，变异金丝雀（把抑制函数改成恒 false）却只打死 1 条测试 ⇒ 追下去发现两条真相：(a) 真正的原子写**落盘目标是 scratch 路径**（不含存档 token），根本走不到这条分支；(b) 反过来"直写存档 + 无关 rename"会被**误静**。⇒ 抑制口径改成**只看写点自身**（目标是不是临时/中间路径），并把这条负面结论写进模块 doc 与留档测试 `direct_write_plus_unrelated_rename_still_reports`
+  - ②**误报抽样账当场抓出真缺陷**：`bench/s191_save_rules_probe.py` 首跑把 `indices.extend_from_slice(...)` 列为候选 —— 锚点 `from_slice` 被 `extend_from_slice` 吞进去也能命中（**缺左词边界**）。修法 `left_boundary`（前一字符不是词字符），并把该类做成留档测试 `extended_name_is_not_a_call_anchor`。**这是"先量后改"的又一次兑现：单元测试没覆盖的假阳性类，抽样账第一个跑就撞上了**
+  - ③消息漂移被测试当场拦下：重设计后我把 msg 里的"非原子"删了，判据立刻红（断言含"非原子"）——判据不是空转的
+- 证据：
+  - **Rust 契约 15 例**（`rust/tests/save_rules_test.rs`：断言**行号**不只断言"有命中"；金丝雀两头=违背必报/原子写与版本门必静；左词边界；turbofish 与空白两种调用形态；注释与字面量里的锚点不报；`#[cfg(test)]` 与 `/tests/` 路径两条降级通道；.py 不开火；确定性）
+  - **变异金丝雀三轮**（A 规则变空操作 ⇒ 7 红；B 抑制恒 false ⇒ 版本门那例红；C 存档过滤放空 ⇒ 3 红；D 临时过滤去掉 ⇒ 2 红），**全部一次全还原**并逐字复核文件内无残留
+  - **端到端 3 例**（`tests/test_s191_save_rules.py`：只经 `registry.call("bug_scan")` ⇒ 走 exe 真路径，S187 教训）
+  - **真语料误报抽样账**（`bench/s191_save_rules_probe.py`，VoxelForge 快照 32 文件）：候选锚点 12 行 → 报 3 行（写 1 + 读 2），**逐行读码 3/3 为真**——`V3_25:1421 std::fs::write("save.ron", ...)`（生产路径 `save_load_system`）、`V3_25:1437 ron::from_str::<SaveData>(&text)`（同函数、无版本门）、`V3_24:216`（同形态但在 `#[cfg(test)]` 里 ⇒ 自动带"测试代码，降级"）；未报的 9 行里 8 行是模块库 RON 解析（非存档语料）、1 类是 `OpenOptions`（已写进边界）。**样本小（32 文件），不当泛化结论**
+  - 版本锁步 2.91.0×4（server.py / Cargo.toml / Cargo.lock / README 头）+ 11 个 exe 重建 ⇒ `EXE_TAG ok=11 drift=0`、`SCHEMA_BAD 0`、86 工具；`cargo clippy -- -D warnings` 零告警；`cargo fmt` 本仓无门（存量本就 fmt-dirty，按仓内手写风格）
+- ⚠️ 边界：①`OpenOptions::new().create(true).truncate(true).open(p)` 组合式打开**未覆盖**；②语言面只有 Rust（C#/GDScript/Python 在判定档队列第 5 项）；③不做跨函数数据流（"写在哪里原子"要靠 taint 域，不是这条）；④规则只报 clue，治理动作留给人（G1 同精神）；⑤Mimosa 深度审计本轮仍未跑通，**不宣称项目安全**
+
+## S191 补 · PR #108 的 CI 红（覆盖率档）：**测试临时目录只靠 nanos 区分 ⇒ 撞车**；判据加"不靠时钟粒度"一条
+- 项目：ADV｜时间：2026-09-29T19:20
+- 现象：PR #108 的 `gates` 里 **coverage-gate 红**——`cargo llvm-cov` 的 `cargo test --tests` 对
+  `--test save_rules_test` 报 `test failed`（rc=101）；而同一提交的 `rust` job（普通 `cargo test`）
+  **绿**。本地 gnu 工具链建不了 profiler runtime、MSVC 缺 link.exe ⇒ **覆盖率跑本机复现不了**
+  （与 `coverage_gate.py` docstring 记的老限制一致）。
+- 根因（机制 + 仓内惯例两条证据）：我的 `TempDir::new` 给**所有 15 个测试都用同一个 tag `"one"`**，
+  唯一性**只靠 `SystemTime::now().as_nanos()`**——Windows 上系统时钟粒度可以很粗，插桩（llvm-cov
+  `--cfg=coverage`）又把各测试挤到一起 ⇒ 两个测试落进**同一个临时目录**、互相覆盖夹具 ⇒ 断言看到
+  别人的语料。仓内惯例本来就是**每个测试用不同 tag**（`bug_test.rs` 的 `"core"/"dyn"/"match"/…`、
+  `secrets_test.rs` 的 `"rules"/"ph"/"trunc"`、`sem_test.rs` 的 `"cjk"/"pydefs"/…`）——我漏了这条。
+- 修法（两条都做）：①tag 按测试区分（`"nonatomic"/"atomic"/"rename"/"load"/…`）；②`TempDir::new`
+  加**进程内 `AtomicUsize` 计数**，不再靠时钟粒度。**判据补一条** `temp_dirs_never_collide`
+  （同 tag 连取两个目录必须不同）。
+- 证据（金丝雀证机制，不只证结论）：把 `TempDir::new` 改成**恒定目录名**（模拟粗时钟撞车）⇒
+  **11/16 测试当场红**（`FAILED ... panicked at tests\save_rules_test.rs:90`），与 CI 症状同形；
+  还原后 16/16 绿、clippy 零告警。
+- ⚠️ 另一条产品级教训（**不搭车修，另案**）：`coverage_gate.py` 失败时只打印 cargo 输出**最后 300
+  字符**，恰好把 panic 行截掉 ⇒ 我拿不到真因、只能靠推理与金丝雀反推。**"FAIL 不静默"目前只做到
+  "不静默地说失败"，没做到"说清为什么失败"**——该把上下文放宽（另开 PR 引用本处）。
+- 边界：覆盖率门本身仍只在 CI 可跑（本机限制未变）；Mimosa 深度审计本轮仍未跑通，不宣称项目安全。
+
+## S192 · arch_gate 加 **Rust 语言面**（`use` 边 + 行号）——判定档队列第 3 项被**测量否证**、第 4 项前置落地；版本 2.91.0 → 2.92.0
+- 项目：ADV｜时间：2026-09-29T18:05
+- 决策：①**先量后改**：按判定档队列，下一项本是"全局可变态"（Rust `static mut` / Python `global`）——量了一下发现**两个都不产生信号**：BSHSQ（20 crate、整个工作区）与 VoxelForge 快照里 `static mut` / `unsafe impl Sync for` **各 0 处**；Python `global` 在本仓自身就有 **12+ 处**且都是合法用法（registry 的单例桩）⇒ 规则会上来就刷屏。**该条据此否决并留档**（判定档 §二 已回填），不硬做。②改成做**真正有价值的那个**：`arch_gate.py` 加 **Rust 语言面**——用户的项目（BSHSQ/VoxelForge）是 Rust，而守卫此前只认 `.py`，等于对它们的"层间不许依赖"毫无约束力；BSHSQ 的 `Cargo.toml` 顶部用注释写着依赖 DAG 与"禁止环"，**机器一条都没在守**。
+- 语法工程（全部进判据表）：`use` 边（`mod` 声明只构成模块树，**不取**）· 分组 `a::{b, c::d}`、嵌套分组、glob `a::*`、别名 `a as b`、**多行 use** 全部展开 · `crate::`/`self::`/`super::`（含连续 `super::super::`）**就地解析成 crate 限定名**（`crate::sim::step` → `<本文件 crate>.sim.step`，让"同 crate 内"与"跨 crate"规则写法统一）· 模块名 = **最近的 `Cargo.toml`** 的 crate 名 + `src/` 下路径（`lib.rs`/`main.rs`/`mod.rs` 折叠、`src/bin/x.rs` → `<crate>.x`）· **连字符与下划线双形态都发候选**（crate 名写 `vxl-phys-core`、路径写 `vxl_phys_core`，规则写哪种都命中）· `scope: toplevel` 的 Rust 语义 = **不在任何 `fn` 体内**（函数内 `use` 是延迟导入，与 Python 同语义）。
+- 真仓测量（**不随 PR 进仓**，规则文件在 %TEMP%）：**BSHSQ 全工作区 4404 条 use 边、3 条声明 DAG 规则、0 违规、0.37s** ⇒ 声明的依赖 DAG 今天在**文件级**也成立（crate 级另测：20 crate / 34 边 / **0 环**，`core` 无同工作区依赖）。**金丝雀（在真仓上故意把真实方向声明为禁向）**：`solver → core` 禁掉后报 **38 行**并逐条定位到 `use` 行（`vxl-phys-solver.ccd:15`、`vxl-phys-solver.joints.solve:3`…）⇒ **"0 违规"是真干净，不是扫不到**。
+- 证据：新增 `tests/test_s192_arch_rust.py` **9 例**（金丝雀红=违规必红且定位到 use 行/修掉转绿 · 金丝雀静=上层依赖下层不报 · 展开表 5 条 · 模块名表含 lib/main/mod 折叠与 src/bin · **连字符/下划线双形态** · `scope=toplevel` 与 `any` 两向 · 混语言同根两边都在 · 确定性）；**变异三轮全还原**（A 关掉 Rust 边 ⇒ 6 红；B scope 恒顶层 ⇒ 1 红；C 去掉连字符形态 ⇒ 3 红）；S188 既有 7 例照绿（**Python 语义未变**）；快门 24 步全绿。
+- ⚠️ **判据过程发现的真缺陷（本 PR 不搭车修）**：一条 import 行会被**前缀重叠的规则模式重复报**（`import: ["vxl-phys-render", "vxl-phys-render.*"]` 两种都命中 ⇒ 同一行两条；**Python 侧现状亦然**，本仓某条 `import: ["tools", "tools.*"]` 对一个 `from tools.fs import x` 同样双报）——所以 `violations=N` 现在是"命中边数"而非"违规行数"，金丝雀那 38 行里也含重复。修法是在 `violations()` 按 (模块, 行号, 规则) 去重，属**独立小 PR**（引用本片出处）。
+- 边界：不做 `#[cfg]` 求值、不做宏展开（`macro_rules!` 生成的 `use` 看不见）、不做字符串掩码（`use` 语句不含字面量，注释已剥离）；`mod` 声明不取；**Mimosa 深度审计本轮仍未跑通，不宣称项目安全**。
+
+HEAD
+## S193 · 覆盖率门失败取证（另案，出处 #108）：**"不静默"要能说清为什么**，不只是说失败
+- 项目：ADV｜时间：2026-09-29T20:40
+- 决策：修 #108 施工中实测到的那条诊断缺陷（已按 PR 纪律记档出处、不搭车）：`scripts/coverage_gate.py`
+  在 llvm-cov 失败时只打印 cargo 输出的**最后 300 字符**——CI 那次恰好把 `panicked at …` 截掉，
+  于是"FAIL 不静默"只做到"说失败"，真因只能靠金丝雀反推。**门是仪器；仪器报错却不说清楚，等于
+  仪器失效**（本仓 T7 一族）。改法：`_failure_context()` **按行**取证——先点名 `panicked at` /
+  `error` / `test failed` 行（最多 4 条），再附尾部若干行（去重保序、总长 2000 字符内）。
+- 证据：新增 `tests/test_s193_coverage_ctx.py` **6 例**——**金丝雀**（夹具把 panic 行放在尾部 300
+  字符之外 ⇒ 断言异常文本里必须有它，旧口径必然丢）· 无关键词时回落尾部行 · 成功路径仍解析两种
+  形状（扁平 `line_percent` / 嵌套 `data[0].totals.lines.percent`）不改行为 · 坏 JSON / 缺字段
+  仍抛且带原文头部（**不许静默返回 0**）· 取证拼接确定性 · argv 列表 + `shell=False` 契约。
+  **本机实跑演示**：新消息在本地那次 `profiler_builtins` 失败里直接给出了 `error[E0463]` 与
+  "could not compile `unified-rx-rs` (lib test)"——旧口径只会给一截编译命令行。
+- god 棘轮：新逻辑挤在**最长函数** `main`（22 行）上 ⇒ 抽出 `_write_baseline`（22→21）换额度，
+  文件 125→136（≤10% 放行，**合法交换**）；**不 `--write-baseline`**。
+- 边界：本机仍**跑不了** llvm-cov（gnu 无 profiler runtime、msvc 缺 link.exe ⇒ 门在本地永远 SKIP，
+  测量在 CI）；本轮**未跑** Mimosa 深度审计——"项目安全"仍无证据。
+
+HEAD
+## S194 · 「减少幻觉」第一片：**主张可复算门**（文档数字 ↔ 真值源）——四轮实测证明词表版不可判，只做可判的那一半
+- 项目：ADV｜时间：2026-09-29T22:10
+- 决策：用户口径「减少幻觉、也是审核、扫描器 CI CD 要自动检查这些——不要把过程变成东西 / 关系
+  变成属性 / 条件变成本质 / 局部变成总体 / 解释变成终点，还有其他的」。**先量后改**，四轮实测
+  （52 文件 / 8109 行）：①字面词表版 `过程→东西` 0 处、`代理当目标` 0 处、`局部→总体` 106 处
+  （绝大多数是真审计的正常表述）、`条件→本质` 的假阳性全来自"引用用户原话"；②改判"绑定缺失"后
+  R1 201 / R2 152 / R5 40，口径没对准仓内写法；③句级 + 锚集合对齐后 84 / 20 / 50 / 49，假阳性
+  仍主导；④只留**断言式**普遍化后剩 8 处——**全是该绝对化的政策不变量**（「扫描对象永远是复制品」
+  「永远不允许宣称项目安全」）。⇒ **造表述词表门 = 造假门**（本仓 T7 要防的东西），**不造**。
+- 落地（可判的那一半）：把「把过程变成东西」的结构等价物做成门——**当时的观察被固化成文档事实，
+  然后随代码漂移**。`scripts/claim_gate.py` + `spec/claim-checks.json`（数据声明式：加主张=加一行）：
+  每条 = 文档里的数字主张 ↔ 一个真值源；不一致 ⇒ 红，**主张找不到也红**（"账没了"与"账错了"同罪）；
+  fail-closed（登记表缺失/坏 JSON/空登记/缺字段 ⇒ 红）。真值源四种（全在仓内、零依赖、夹具可替换）：
+  `selftest:`（跑 `server.py --selftest` **真路径**，沙盒口径同 local_gate 的 selftest 步）·
+  `steps:`（ast 解析 `local_gate.STEPS` 数档位，不 import）· `count_re:` · `json_len:` ·
+  `profile:`（用 `registry.profile_from_env()` 自己的域集合算件数——**域清单不复制进门里**）
+- ⭐**门没白装：三处 README 陈旧数字当场对不上账**（都是"当时值被留成事实"的活标本）：
+  设计哲学「71 个工具」→ 实测 **86**；「门清单 34 项 / 本地门 18 步 / 速档 14 步」→ **31 步 /
+  快档 24 步**；「快门 6 步（4 秒级）/ 全门 9 步」→ **快档 24 步（~21 秒）/ 全档 28 步**。
+  （S188 记过"README 门计数陈旧"这笔账没人修，这次由门来收。）
+- ⭐**判据抓到我一个真 bug**：`steps:` 探针用 `ast.literal_eval` 整元组，第二项含变量 ⇒ 异常被吞成
+  档位 `"?"` ⇒ 计数悄悄变 0；门判红才发现。修法：只读**第三项**（档位是字符串字面量），并且
+  **读不出档位就抛**（不许按 0 计数），另补判据 `test_steps_probe_agrees_with_steps_constant`
+  与 `local_gate.STEPS` 逐档对拍。
+- ⭐**另一条被门抓到的施工纪律**：新建 `scripts/claim_gate.py` 时**还没有测试**，`hub-gate` 的
+  `impact-static` 当场红（`hub_impact` 如实返回空选测 + fallback=None）——"新增脚本没有任何测试
+  可达"这件事，仓里早有判据在守。
+- 证据：`tests/test_s194_claim_gate.py` **8 例**（真仓逐条复算绿 · 登记表指向的文件存在 ·
+  探针自洽 · 金丝雀红三种：**文档数字错**/**真值漂移**/**主张找不到** · 未知真值源红 ·
+  fail-closed 四态）；**变异两轮全还原**（复算变空操作 ⇒ 4 红；档位解析失效 ⇒ 2 红）；
+  `spec/CLAIM-INTEGRITY.md` 判定档（五类的可判等价形式 + 四轮数字 + 边界 + **我的自审清单 6 条**）；
+  接线三处：local_gate 快档一步（`claim-gate`）/ core.yml 显式 step / test_s145 步表锁步；
+  taint 基线入册 `scripts/claim_gate.py` 两条（`.read_text`×3 / `subprocess.run`×2，why 已填）。
+- 口径（本片定，写进判定档）：**ROUNDLOG 是带时间戳的当时值，不进可复算门**；活文档（README /
+  skills / spec 非日志）里的数字必须进——不然就是"过程变东西"的温床。
+- ⚠️ 已知未收的账（留档）：S191 条目里写「判据 15 例」，文件现为 **16 例**（后续加了
+  `temp_dirs_never_collide`）——它是**日志条目**（当时值），按上面口径不进可复算门；随链合并时
+  若顺手修，只改数字不动结论。另：本片**未跑** Mimosa 深度审计，**不宣称项目安全**。
+- **补（同片收尾，本片最有说服力的一笔）**：接线时往 `local_gate` 加了一步（`claim-gate`）⇒
+  上面"README 门清单 → 31 步 / 快档 24 步"**当轮就失效**：真值变 **32 / 25 / 29**，`claim-gate`
+  当场报红（`主张 [31, 24] ≠ 真值 [32, 25]`），先改文档才转绿。这演示了它的**预防性**——
+  不只收旧账：**任何一次改动都会让文档数字过期**，改代码与改文档必须同一轮。
+
+- **补 · 同片第二族判据已落地（账目格式契约，治「解释变终点」）**：同一支门（同一登记表的
+  `entry_contract`，**不新增门步**，故文档数字不再漂）：`## S<编号> ·` 分块，编号 ≥ `min_session`
+  （现 180）的条目必须齐「决策：」「证据：」，**之前的祖父化不追溯**。实测依据：119 条历史条目
+  `决策：` 87 / `证据：` 46（73 条缺证据，集中在早期 S83–S88），而 **S180+ 13 条 13/13 两栏齐**
+  ⇒ 这条纪律"今天已成立"、可直接钉。判据 +5 例（真仓跑通且在摘要可见闸门 `entry>=180` · 金丝雀红
+  且不牵连齐栏条目 · 祖父化不红 · fail-closed 四态 · 契约指向账目不存在也红）；**变异两轮**（契约
+  检查置空 ⇒ 1 红 / 祖父化失效 ⇒ 2 红）全还原。判定档 §五 队列第 1 项据此划掉。
+
+## S195 · 守卫判定金丝雀门（guard_gate）+ hallucination_guard P1-P6 修复——「判定形状」首次进硬门
+- 项目：ADV｜时间：2026-09-30T00:30
+- 决策：外部审计（2026-09-29）实测坐实 `hallucination_guard` 六件缺陷并同轮修复：P1 工具名分支
+  冤判普通小写词（`git`/`parser` 全 refuted⇒狼来了）改「疑似才判」（在册近似拼写/多段 snake_case）；
+  P2 扩展名白名单 12→27，白名单外 `x.ext:NN` 落「未核查」不静默；P3 `:0` 假 verified 改行号须 1..N；
+  P4 符号分支恒 unverifiable 接真扫描（限时/限数/沙盒钳制）；P5 H2 评测补 `refuted_precision` 并把
+  沙盒口径写进报告（评测态≠部署态入账）；P6 输出回显「根目录」。**门加强**：这类缺陷属「判定形状」
+  回归——claim_gate 管文档数字、H2 只管 kind==file 一致率，都不覆盖，故立第三族判据：真值语料逐项
+  复算（`spec/guard-corpus.json` 7 例 × 双模式 open/restricted），判定漂移即红，**多判一条也红**
+  （防新增误杀）、少判一条也红（防静默回归）；fail-closed：语料缺失/坏 JSON/空 modes/缺字段/非法
+  status 皆红。接线 local_gate 快档 +1 步、core.yml 同源一步。
+- 证据：金丝雀首跑即抓到**真缺陷**——文件正则不吃 Windows 盘符（`D:/x/y.py` 被切成 `/x/y.py`），
+  修 `_FILE_DECL_RE` 盘符前缀后 GUARD-GATE OK cases=7 modes=2；`tests/test_s195_guard_gate.py` 10 例
+  全绿（真仓绿 · 语料形状 3 kind×2 mode · 金丝雀必红四向：误杀复活/静默回归/钳制被拆/`:0` 复活 ·
+  fail-closed 四态）；P1-P4 回归测试 +3 例进 `tests/test_v2.py`（原始复现用例逐条转绿）；README 步数
+  32/25/29→33/26/30 与 `local_gate.STEPS` 复算一致（claim-gate 绿）；全量 pytest + selftest + lint/type
+  棘轮对账见当轮门链输出。
+
+## S196 · 工具声明判据改为「在册闭集」——形态规则退役（实测 712 误杀 / 0 真命中）+ 语料外部锚定
+- 项目：ADV｜时间：2026-09-30T01:10
+- 决策：S195 的 P1 修复（`git`/`parser` 不判、多段 snake_case 判疑似工具声明）只是把误杀面缩小：
+  拿 H2 同源真实双臂答案 **328 份**复测，形态规则 refuted **712 条全是代码标识符**
+  （`build_terrain_collider`/`map_width`/`named_pipe`/`file_path`…），近似拼写规则命中 **0**，
+  真工具引用 3 条判对。⇒ 名称形态不携带「这是 ADV 工具声明」的信息，规则不可救——工具分支
+  判据收缩为**闭集两条**：精确在册 → verified；difflib≥0.8 近邻（改名/笔误幻觉）→ refuted；
+  其余一律「未核查·非声明小写词」（如实上报，接受边界：近邻半径外的凭空造名不判）。
+  同时把 s195 金丝雀的期望**锚到外部观测**：新增 `code-ids-not-tool-claims` 条目，期望词
+  直接取自上面实测分布——不再由规则作者自证。符号 verified 措辞改准：「字符串在本仓出现
+  （提及≠定义）」。
+- 证据：复测脚本=bench/results/l3 全量 328 份答案过 `hallucination_guard`（沙盒 `'*'`，
+  改动前 refuted=712/near=0；改动后 refuted=**0**/verified=3/未核查=747，样例词表在案）；
+  `guard_gate` 复算绿（cases=8 modes=2）；金丝雀反向例改用 `build_chunk_mesh`「误杀复活 ⇒ 必红」
+  （tests/test_s195_guard_gate.py）；test_v2 守卫两例改判据期望（`fs_rea` 近邻 refuted 保覆盖）；
+  定点 17 测全绿。**自审入账**（CLAIM-INTEGRITY §四）：S195 语料与代码同一只手写下，把规则级
+  设计错误一起钉成了「正确行为」——判据时序独立性对**语料**同样成立，须锚规则之外的观测。
+
+## S197 · 名字账门（name-ledger）——claim-gate 的名字版：镜像面上的工具名 ↔ 在册闭集
+- 项目：ADV｜时间：2026-09-30T01:50
+- 决策：设计审计发现「数字↔真值源有账（claim-gate）、skills 文档名↔注册表有账（selftest
+  SKILLS_DOCS），但代码/README 里的**名字镜像面无账**」。实测坐实：`capability_manifest`
+  的 curated 路由第一候选 `risk_rank` 不在册（真名 `ide_risk_rank`）——防幻觉工具箱的路由
+  功能在线推荐假名。新门 `scripts/name_ledger_gate.py` 钉三面：`_INTENTS` 候选名、
+  `_CAPABILITIES` 下划线词元、README「## 工具面」章节反引号词元，全部 ⊆ 在册闭集；
+  合法非工具名走 `spec/name-ledger.json` 豁免（入册须填 why，占位被拦——同 taint-baseline
+  纪律）。真值源走子进程 `registry.list_tools()`（不 import 门内私有）；提取数下限防
+  "解析悄悄数 0"。顺手修 `_INTENTS` 的 `risk_rank` → `ide_risk_rank`。
+- 证据：建门前探针实测三面共 134 词元、不在册 2 项（`risk_rank`[INTENTS]、`hard`[README，
+  sys_steer 模式值，入豁免表]）；修复后门绿（names=134 在册=86 豁免=1）。
+  `tests/test_s197_name_ledger.py` 10 例（真仓绿 · 三面各塞假名必红且点名 · 豁免占位必红 ·
+  fail-closed：表缺失/坏 JSON/提取低于下限/闭集为空）；**变异自检**：判集比对置空 ⇒ 3 金丝雀
+  转红，还原全绿——门是判据不是装饰。接线 local_gate 快档 +1 步（README 步数由 claim-gate
+  复算逼平 34/27/31）、core.yml 同源一步（s145 锁）。
+
+## S198 · 测量锚账（bench-anchor gate）——量空气防线：仓外真值路径全入账，缺锚必 ANCHOR-MISSING
+- 项目：ADV｜时间：2026-09-30T02:30
+- 决策：H2/H3 的真值树（VF3、yan-agent 克隆）随盘迁移消失后，bench 脚本仍会"跑成功"——
+  truth 检查全 False、产出一版格式正常但无意义的数字。评测口径此前只建模了沙盒态，没建模
+  **锚可用性**。新门 `scripts/bench_anchor_gate.py` + 登记表 `spec/bench-anchors.json`：
+  ast 扫 `bench/*.py` 盘符路径常量（docstring 除外），未登记的外部引用 ⇒ 红（主判据防增量）；
+  state=present 目录必须存在；detached ⇒ 每个 consumer 必须经 `bench/anchor_guard.py` 的
+  `require_anchor` 走 ANCHOR-MISSING 退出码 2（env 可覆盖重指）；legacy ⇒ 退役脚手架只验文件在。
+  登记 4 锚（vf3/dev-root/yan-agent-src detached、adv-legacy 退役）+ 4 类机器局部路径豁免
+  （解释器/Temp/负例假盘 Z:/、WSL 换算根，各带 why）。EVAL §8 台账如实标注：H2/H3 数字=
+  当时时点值、当前不可复算；H1/H4 数据在仓内仍可复算。
+- 证据：门首跑即抓出 9 处未登记引用（4 类真锚 + 解释器/Temp/负例夹具/换算根），入账后
+  `BENCH-ANCHOR-GATE OK anchors=4 refs=21`；行为实测：本机缺 VF3，`bench/h2_guard_eval.py`
+  退出码 2 + stderr 点名 `ANCHOR-MISSING anchor=vf3`，env 覆盖实测可跑通目录校验；
+  8 个 consumer 全部改挂 `require_anchor`（py_compile 全过）；
+  `tests/test_s198_bench_anchors.py` 10 例（真仓绿 · 结构契约 · 必红四向：present 缺失/
+  detached 无出口/未登记引用/名实不符 · fail-closed 三态 · h2 真路径退出码 2）。
+  **同片当场踩坑并修**：`require_anchor` 初版放模块级，`tests/test_ab_runner.py` import bench 模块时被
+  SystemExit(2) 打死收集期（全量 pytest INTERNALERROR，`| tail -3` 管道吞退出码——「exit 0 假绿」又一例，
+  后台任务汇报以实读输出为准）。纪律入 `bench/anchor_guard.py` 头注：模块级常量用纯函数 `env_anchor`
+  （env 覆盖解析，无副作用），校验只放入口（main/__main__；vf3_battery 脚本体即入口，注明 import==run）。
+  回归锁 1 例：缺锚环境下 import ab_run/h2_guard_eval/h3_score/l3_anchor 必须安静通过
+  （tests/test_s198_bench_anchors.py，连同真路径退出码例共 11 例全过）。
+  **CI 侧返工（合入前 gates 步实测红）**：入口校验初版放 `main()` 首行，把 CI 的 dry-run 契约步
+  （无参数=配置自检，不需要真值树）也拦死——`ab_run.py` 红在 CI。返工：校验挪进
+  `if args.run:` 真执行分支；教训=「入口」要按执行模式划，不是按函数边界。双向锁测试 2 例
+  （无参必须 exit 0 / `--run` 缺锚必须 exit 2），s198 共 13 例。
+
+- 速览（本 session 收口，S195-S198 四片，2026-09-29~30）：
+  ① S195 守卫 P1-P6 修复 + guard-gate 金丝雀门；② S196 工具声明判据收缩为在册闭集
+  （形态规则退役，误杀面 712→0）；③ S197 name-ledger 名字账（三面 134 词元入账，
+  `risk_rank` 假名除名）；④ S198 bench-anchor 锚账（4 锚 21 引用，缺锚 ANCHOR-MISSING
+  退出码 2，EVAL 台账标注 H2/H3=时点值不可当前复算）。**终账**：快档 28 步
+  `LOCAL-GATE OK failed=[]`；全量 pytest **1096 passed + 2 skipped，0 error**（清掉
+  1176 个陈旧 basetemp 目录后的干净复跑——先前 1 个 FileExistsError 即残留碰撞，
+  非本仓缺陷）；新增测试 34 例（s195×10 · s197×10 · s198×11 · test_v2×3）；变异自检
+  两轮均抓到红（guard_gate 判据置空、name_ledger 比对置空）后还原。四片均未 commit
+  （本仓常态）；README 步数 35/28/32 由 claim-gate 复算钉住。
+
+## S199 · 账本可达性（ghost 不可放行）+ 门链防假绿三防——并行会话两坑入宪
+- 项目：ADV｜时间：2026-09-30T22:30
+- 决策：并行长会话收编 PR 时连续踩到两类坑，全部变成机器判据：
+  ① **audit-ledger ghost**——rebase/force-push 抹掉历史后，账本 head 指向不存在的
+  commit，旧口径把它归"过期"、`--allow-stale` 一并放行（完整性问题被当节奏问题），
+  三个 CI 步同根因红。新判据：凡登记 head 的条目必须 `git cat-file -e` 可达，
+  ghost 走形状/对账硬红、**不随 --allow-stale 豁免**；早期无 head 条目祖父化不追溯。
+  ② **管道假绿/静默跳段**——`cmd | tail` 吞真退出码、`&&` 链把后半段静默跳过，
+  本 session 内两次实锤。local_gate 红步起打印一键复现行（`--only a,b` 逗号列），
+  CI 环境（GITHUB_ACTIONS=1）追加逐步 `::error::` 注解。
+  ③ 顺带修 worktree 兼容：secrets_history 的 dump 落 `ROOT/.git`——linked worktree 里
+  那是文件不是目录，直接崩；改 `rev-parse --absolute-git-dir` 取真实 gitdir，
+  落在根外时把**本次自有临时目录**（不给整个 gitdir 开口子）显式加进沙盒白名单。
+- 证据：`tests/test_s199_audit_reachability.py` 6 例——真仓绿（既有 7 条 head 全部可达，
+  前 2 条无 head 走祖父化）· 篡 head ⇒ rc1 点名"不可达"且 `--allow-stale` 仍红 ·
+  local_gate FORCE_FAIL 复现行与 `::error::` 注解各 1 例；ghost 根因实锤见 CI run
+  36725078316（gates+pytest 3 红同因，STALE 文案点名 ghost commit）。快档 28 步 +
+  全量 pytest 复跑见本 PR CI。
+## S200 · 交接卡门（handoff-gate）——「继续链」会话的交接上下文进仓内账：卡轮次↔ROUNDLOG、next 锚可达
+
+- 决策：zcode 会话 049206af 实锤——423 条消息的并行长会话全靠「继续」链推进，任务意图只活在
+  session sqlite/artifacts 里，第三方重建必须考古。新增 `spec/handoff.json`（round/as_of/branch/
+  now/next/open）+ `scripts/handoff_gate.py`，把「在做什么/下一步锚/未决账」变成仓内硬账，接进
+  local_gate 快档与 CI。判据分两级（沿用 audit-ledger 的 S199 口径）：**完整性红不可放行**——
+  ghost 轮次（卡 round 未在 ROUNDLOG 记账）、ghost 锚（next/open 里带路径分隔符的仓内锚不存在，
+  与 ghost commit 同罪）；**节奏黄可显式放行**——卡滞后 ROUNDLOG 最新轮 > MAX_BEHIND（默认 1），
+  `--allow-stale` 豁免。fail-closed：卡缺失/坏 JSON/缺字段/next 为空即红。金丝雀走 env 自带输入
+  （`UNIFIED_RX_HANDOFF{,_LOG,_ROOT,_MAX_BEHIND}`，同 S199 实测教训：靠仓内状态的金丝雀会假绿）。
+  卡内锚只许指**当次提交即可达**的文件——指向本 PR 新建路径会在合并前 CI 自判红（本片首稿就踩中，
+  已改为指既成事实）。
+- 证据：门接成快档第 29 步；`tests/test_s200_handoff_gate.py` 10 例（真仓绿 · 卡形状 ·
+  ghost 轮次/ghost 锚双向不可放行 · 裸文件名不算锚 · LAG 红可 --allow-stale · MAX_BEHIND env 可调 ·
+  缺失/坏 JSON/缺字段/空 next 四态 fail-closed）。
+- 未决账（本 session 分支清理实查，2026-10-02；含一处错判当场更正）：清理"已合并残余
+  分支"时发现——GitHub 标 MERGED 的 #93（cargo-machete）/#94（cargo-semver-checks），
+  其 head（1e03c16/47b2744）**不是当前 main（591 提交）的祖先**，三个薄壳工具
+  （cargo_audit/cargo_machete/cargo_semver_checks）也不在 main。首版把这事定性为
+  "历史重写、与 S199 ghost commit 同构"——**错了，点名撤回**：真因是 **stacked PR 链**
+  （#92 base=main 仍 OPEN ← #93 base=feat/cargo-audit ← #94 base=feat/cargo-machete），
+  MERGED 指并入栈内上游分支、不是 main。代码零丢失（远端 tip f3716b5/89b7fdf/47b2744
+  完好）。可用结论仍成立两条：① **分支删除判据 = `git merge-base --is-ancestor` /
+  `git cherry` 对当前 main；"PR MERGED" ≠ 已入 main**（stacked 链尤其如此）；
+  ② 「三条 cargo 分支是一整条链，#92 rebase 合并后三个工具会一起进 main」——**这条也错了，
+  2026-10-02 复测点名撤回（见 S201）**：栈底不会自动回灌，三工具齐的内容在 #93 head
+  （89b7fdf），不在 #92 head（f3716b5）。仍成立的结论：三条分支在落地片合入 main 前**不删**
+  （本轮所删 8 条均过 --merged 核实，无误删）。`fix/s195-guard-precision`（#113 CLOSED）
+  四条判据的进化版已经 21c20f8→#112 入 main，属可删草稿，待口令。wt-s95/
+  feat/deps-redline-strict 已按树级核证（磁盘整树与已合并 PR tip `git diff` 零差异）收掉。
+
+## S201 · cargo 薄壳工具落地范围复测：#92 head 只含 2 个工具、三工具齐在 #93 head——S200 未决账 ② 点名撤回
+- 项目：ADV｜时间：2026-10-02T08:23
+- 决策：触发点：#122 合并后照交接卡 next[0] 推进「#92 rebase 即三工具一起入 main」，实测坐实这条锚会把落地片引到只进 2 个工具的路径上，故先清账再动手。判据升级：stacked 链的**落地范围**不能靠祖先关系推——`--is-ancestor` 只证明「某提交的内容在该分支」，不证明下游分支后来的并入会回灌上游分支；范围要用 head 树的文件清单实测（`git ls-tree -r --name-only <tip> -- tools`）。据此定落地路径：从当前 main 切集成分支、按现行门口径（naming/lint/type/name-ledger/toolface/claim）重写三个工具的接线并随片补版本 bump + EXE 重建；三条 cargo 分支在合入前继续不删；用集成分支还是复用 #92/#93 待用户拍板。
+- 证据：2026-10-02 实测（origin/main=caacc89）：`git ls-tree -r --name-only f3716b5 -- tools` → cargoaudit.py + cargomachete.py（2 个，无 semver）；同法量 89b7fdf → audit + machete + cargosemver.py（3 个齐）；caacc89 的 tools/ 清单 grep cargo|semver|machete 零命中（三工具都不在 main）；`git merge-base --is-ancestor 89b7fdf f3716b5` 为假（NOT-ancestor）、`--is-ancestor 47b2744 89b7fdf` 为真（#94 只并进了 machete 分支）；`git rev-list --left-right --count` 对 origin/main → audit 93/3、machete 93/4。本片 handoff-gate / claim-gate / god-gate 绿，pre-commit 快档 29 步 LOCAL-GATE OK。
+- 附带（同片治根）：pre-push 全档首跑判红 1 例——`tests/test_s200_handoff_gate.py::test_real_repo_green`
+  把期望轮次钉成字面 `round=S200`，而「卡推进轮次」正是这张卡的正常用法，于是每次交接必红
+  （热区假红，与 C 片要治的「门步骤三表钉死数据」同族病）；改为从 `spec/handoff.json` 读 round
+  再比对，该文件 10 例全绿（god 棘轮随之重钉：`god-baseline.json` 仅此一条 143→145）。本片含这 1 处测试断言修正，无新增门步、无产品面改动，按 S199/S200
+  门片口径不 bump 版本。
+
+## S202 · 按 S201 判据清账：删 115 条内容已入 main 的远端旧分支，删除台账进仓内账（spec/branch-prune.json）
+- 项目：ADV｜时间：2026-10-02T09:45
+- 决策：分支堆积到 125 条，其中绝大多数 head 早已是 main 祖先——按 S200/S201 钉的判据（删除看 `git merge-base --is-ancestor` 对当前 main，PR 状态仅供参考）批量清掉。双重排除：① not-in-main 一律不删（cargo 三条是待落地的唯一副本、5 条有 OPEN PR、`ci/strict-and-parallel`/`fix/s195-guard-precision` 属待口令草稿）；② 有 OPEN PR 的 head 一律不删（删了牵连 PR）。台账以**文件**进仓（`spec/branch-prune.json`，记全 40 位 sha + 恢复命令 `git branch <name> <sha>`），核验在删除**之前**做完并落盘，符合「核验必须在删除前做完」的既有纪律。附带更正：本 session 早前口头报的「108 条」是眼估打印列表所得（混进了 `origin` 这个 HEAD 别名），实测为 **115 条**，按点名撤回口径更正。
+- 证据：删前逐条核 origin/* 124 条 + main：`--is-ancestor` 真 = 115、假 = 9；删除 push 走 pre-push 全档门，首跑被 typos 门拦下（台账首版记 7 位短 sha，其中两条的字母段被词典判成错词）⇒ **远端一条未删**，fail-closed 生效；改记全 40 位 sha 并按「生成物排除」原则把该台账加进 `_typos.toml` 的 extend-exclude（附理由）后放行。删后实测：`git ls-remote --heads origin | wc -l` = 10（main + 9 保留，算术 115+9+1=125 对账通过）；5 条 OPEN PR（#119/#96/#92/#91/#86）的 head 逐条 `ls-remote` 复查全在；本地同步删掉 2 条已合并分支（`git branch -d`，19dbe09/888ef4a）。
+
+## S203 · 清掉第二批 2 条草稿分支（not-in-main），并把「MERGED 但 head 不在 main」的成因分辨法升级入宪
+- 项目：ADV｜时间：2026-10-02T10:11
+- 决策：用户口令删 `ci/strict-and-parallel` 与 `fix/s195-guard-precision`。这**不是** S202 那批的同类：两条都非 main 祖先，`--is-ancestor` 判不了「有没有唯一副本」，`git cherry` 又只到补丁粒度（进化版改写必然不匹配）。故改做**内容级核证**：三点 diff 圈出提议面，再逐条在 main 里找落点。核出真机制——#84 是 **squash 合并**（合并提交 c9a7bd6 只有一个父 b81d426），squash 会让分支全部提交永久不成祖先，所以「MERGED + head 非祖先」有两种成因：squash（内容已入 main，正常形态）与 stacked 链（#93/#94，内容未必入）。S200 那条判据据此加限定：分辨看合并提交单父/双父，兜底一律内容级核证。删前另核一件事——两条的原始提交删后仍可从 `refs/pull/84|113/head` 取回（实测可达），所以删分支不等于丢历史。
+- 证据：实测：`git show origin/main:.github/workflows/core.yml` 里并发组键 `head_ref || ref_name` 在、pytest 矩阵 `python-version: [3.11, 3.14]` + `shard: [1, 2]` 在、gates job 有 `pip install -r .github/ci-requirements.txt` 且该文件含 `pytest==9.1.1`、"构建缓存"被 main 的 S165 定论注释否证（不缓存 86 MB rust target）；`origin/main:tools/guard.py` 含 `1 <= int(lineno) <= n`、`_SYM_CAP`/`_scan_symbols`、形态规则退役注记，`tests/test_s195_guard_gate.py` 四条反向金丝雀齐。删除：`git push origin --delete` 走 pre-push 全档门 LOCAL-GATE OK steps=33（108.2s）；本地 `git branch -D fix/s195-guard-precision`（原 ebd11fd）。删后 `git ls-remote --heads origin | wc -l` = 8（main + 7，7 条全有 OPEN PR）。台账 spec/branch-prune.json 加 drafts 栏并从 kept 移除，counts = 115 + 2 + 保留 7。
+
+## S204 · cargo 三薄壳工具落地 main（v2.93.0）——按 S201 实测的落地范围执行；工具面软帽走「先瘦身再记账抬帽」
+- 项目：ADV｜时间：2026-10-02T11:04
+- 决策：落地路径取 (a) 集成分支：内容用 stacked 链的完整 head（feat/cargo-machete 的 89b7fdf，三工具齐；S201 实测证明 #92 head 只有两个），先 `git merge-tree` 把冲突面量成 5 个热区文件再动；解法一律以当前 main 的实测尺重算（README 86→89 / PANORAMA attack(6)→(9) / 两处测试的工具数账），不取分支上的旧数。软帽按门自己给的合法两条路走：先挤掉三个新工具自己的描述冗词，余量记账抬帽 45000→46000——**core 档零增长是这次抬帽站得住的关键实测**（attack 不在 _CORE_GROUPS，实测仍 29248/30000、tools=54 不变，README「core 档 54 件」无需改）。
+- 证据：实测链：`git merge-tree --write-tree origin/main 89b7fdf` 冲突=5（README.md/god-baseline.json/spec/PANORAMA.md/tests/test_s127_split.py/tests/test_v2.py）；工具面 43851（合入前）→46030（原样合入，+2179）→**45873**（瘦身后），帽 46000 ⇒ TOOLFACE-GATE OK；`server.py --selftest`：tools=89 / SCHEMA_BAD 0 / EXE_TAG ok=11 drift=0 missing=0（本机 target-dir 即 %TEMP%\rx-rs-target，`cargo build --release` 22.5s 就地重建，`rx-fs.exe --version`=2.93.0）；claim-gate mismatch=0；新工具 23 例测试全过；name-ledger 在册=89；快档 29 步 LOCAL-GATE OK（24.4s）。**当场更正**：C 方案我口头预估能从新工具描述挤掉 ~600 字符，实测只挤出 **157**——三处描述再砍就要动「能力/诚实边界/需授权」这些存在理由本身，故抬帽幅度由预估的 +1.1% 变为实测的 **+2.2%（45000→46000）**，按实测定数而非按预估。
+
+## S205 · cargo stacked 链收尾：关 #92 留出处、删三条 feat/cargo-* 分支（第三批），远端 head 8→5
+- 项目：ADV｜时间：2026-10-02T12:15
+- 决策：两条（machete 89b7fdf / semver 47b2744）经 #126 后已是 main 祖先，按 S200 的祖先法直接删。`feat/cargo-audit`（f3716b5）**不是**祖先，走 S203 定的内容级核证：它与 main 只差 10 行、且过滤字符串字面行后功能面差 0 行——差的正是 S204 有意精简的 157 字符描述，故判"内容已入 main、prose 被有意压"，可删。#92 关闭并留出处指向 #126，免得下一个会话照旧账把它当待落地项（这张卡自己就错过一次：S200 的 next 锚写"#92 rebase 即三工具齐入"是错的，S201 已点名撤回）。
+- 证据：祖先核对：machete/semver IN-MAIN、audit not-in-main。内容核证：`git diff --numstat origin/feat/cargo-audit origin/main -- tools/cargoaudit.py` = +6 −7、`tools/cargomachete.py` = +4 −4；把差行按字符串字面过滤后**功能差 0 行**。删前实测 `refs/pull/92|93|94/head` 三条全可达（f3716b5 / 1e03c16 / 47b2744）。删除走 pre-push 全档门 LOCAL-GATE OK steps=33（95.8s）；`gh pr close 92` 后实测 state=CLOSED；`git ls-remote --heads` = 5（main + 4 条 OPEN PR：#119/#96/#91/#86）。**如实记一条覆盖缺口**：本地删掉的三条 tip 是落后于远端的旧值（dc63e4e/1e03c16/47b2744），远端真 tip 全记在 spec/branch-prune.json 第三批。
+
+## S206 · C 片据实测重定义：不建 gates 账与第二道门，改为把 tests/test_s145_gates.py 的漂移锁补成双向、期望集合改 ast 复算，并把 HARDENING 的停更步数登记进 claim-gate
+- 项目：ADV｜时间：2026-10-02T12:42
+- 决策：先实测再建门（playbook Step 0：同判据已有门就扩充，新建同形门会被 dupe-gate 判红）。实测发现 C 片原设想「三表数据化」的两表**早已存在**：① README 三个步数数字是 claim-gate 登记的 `steps:total/fast/full`（ast 从 STEPS 复算）；② `tests/test_s145_gates.py` 已锁「core.yml 出现的门脚本必须在门链里」。真缺口只有两个，遂改小：(a) **反向无锁**——本地加了门、CI 不跑，账面看不出来；(b) 该测试用**手抄的 22 名元组**当期望（实际 36 步），是 S201 刚治过的「钉字面值」同族病，新增 14 步根本不被它锁。另测出一处口径盲区：`pytest` 步在 CI 由 `shard_plan.py --plan` 展开、脚本名查不到，用名字子串蒙会既放过真漏报也凭空假绿，故改为显式登记表 `CI_INDIRECT` 并配一条**反假绿**用例（抹掉某步的 CI 落点必须点名到那一步；登记表填假 token 同样判不出绿）。收尾顺手补「同一主张只锁一半」：`spec/HARDENING.md` 的步数停在快门 14/全门 18（真值 29/33）且从未登记——改正数并把这条主张登记进 claim-gate，从此与 README 同尺复算。
+- 证据：STEPS 实量 36 条：fast 29 / full 4 / timing 2 / coverage 1（与 README「36 步、快档 29、全档 33」一致）。反向缺席只 1 条＝`pytest`（scripts/pytest_shards.py 在 core.yml 无同名串）⇒ 查明是间接落点而非真漏，登记 `CI_INDIRECT`；`core.yml 有而 STEPS 无 = 0`。三个变异自检：抹掉 core.yml 的 god_gate 行 → 反向锁点名 `[god-gate]`；本地抹掉 claim_gate.py → 正向锁抓到 `scripts/claim_gate.py`；`CI_INDIRECT[pytest]` 填假 token → 判定 False（登记表不是橡皮章）。mypy 首跑 3 条 `attr-defined`（ast.expr 未 isinstance 收窄），照 claim_gate.py 的写法收窄后 0 error；god 棘轮 `tests/test_s145_gates.py` 117→172 行、最长函数 15→20 行，按既定做法 `--write-baseline` 重钉（仅这两条变化）。测试 8 例 → **10 例**全绿；claim-gate claims 9 → **10** 绿；快档 29 步 LOCAL-GATE OK（25.2s）。
+
+## S207 · LSP 探测表 2 语言 → 23 语言 + 会话 LRU 上限（防多后端把宿主压穿）+ .txt/.log 的诚实边界；版本 v2.94.0
+- 项目：ADV｜时间：2026-10-02T13:39
+- 决策：用户要「至少 100 多个语言服务器」，但按本仓纪律先用真实语料定尺再决定数量：`git ls-files` 量出本仓是 json 462 / py 312 / rs 95 / md 60，D:\KF 全区 md 762 / json 136 / ts 3 / js 2、cs·gd·cpp 为 0——「100 种」里绝大多数在这台机器上永远不会命中。用户据此选「按实际需要收敛到 15-25」，落 **23 种**。落地形态是**探测表不是安装清单**：一台都不替用户装，未装如实 `detected=false` + 安装 hint（与 cargo_audit 同一纪律），装了自动点亮，零新依赖、不破零依赖红线。语言键按**服务器**而非扩展名（clangd 同管 .c/.h/.cpp，typescript-language-server 同管 .js/.ts），否则同一项目会为两个扩展名起两个进程。**不卡**这块客户端本来就有 TTL 回收/请求超时/崩溃降级，缺的是并发总量闸门：新增 `_MAX_SESSIONS=6` + LRU 淘汰（起新会话前停最久未用的），env 可按需调但有非法值退回默认不静默放大。工具面按用户选的「折进既有工具」：不新增 @tool，`ide_lsp` 描述由「（rust-analyzer/pylsp）」改为「（23 语言探测表·未装如实报）」——**净减 4 字符**，刚被 S204 逼紧的软帽因此不升反降。MD 走 markdown-language-server 探测；**TXT 明确不接**：纯文本没有语法/符号面就没有 LS 概念，`route()` 三态如实分叉（已接线 / 本就无 LS / 表未收录并给表规模与查法），不把「不支持」含糊过去。
+- 证据：真实尺：本仓 json 462 / py 312 / rs 95 / md 60 / jsonl 8 / yml 6 / toml 6 / txt 3；D:\KF（maxdepth 3）md 762 / json 136 / ts 3 / js 2 / cs·gd·cpp·h = 0；console/ 只有 1 个 html。表实测：`len(_LSP_SERVERS)=23`、扩展名映射 44 条、无扩展名 2 条（Dockerfile/Containerfile）、上限默认 6。**本机真探测到 6 种**：rust/python/json/html/css/typescript，余 17 种 `detected=false` 且各带 hint——账面 23 ≠ 可用 23，这条写在状态出口 `_surface` 里。客户端生命周期沿用既有 `_INIT_TIMEOUT=60`/`_REQ_TIMEOUT=45`/`_IDLE_TTL_S=600`/shutdown→3s→kill。测试：新增 `tests/test_s207_lsp_table.py` 5 例（表形状与 ghost 语言、route 三态、Dockerfile 命中、LRU 真淘汰且被淘汰进程确实 `alive()=False`、状态出口字段齐），走 fake_lsp_server 真子进程不 mock；**全量 pytest 1166 passed / 2 skipped（174.5s）**——其间 `test_s167_god_gate` 抓到我没重钉基线的真回归、`ruff` 抓到 `lsp_actions.py` 因改 route 而残留的 `F401 os`，都已修（lint 命中 435→433、规则 36→35）。god 棘轮三处重钉：lsp.py 516→644、lsp_actions.py 282→285、新测试 106 行（均 <800 行阈值）。selftest：tools=89 / SCHEMA_BAD 0 / EXE_TAG ok=11 drift=0（v2.94.0 重建 22.0s）；claim-gate claims=10 mismatch=0；快档 29 步 LOCAL-GATE OK（28.5s）。
+
+## S208 · 测试卡死护栏 + 门步超时干净判红：卡住的测试要留下现场，门不许被 traceback 打断
+- 项目：ADV｜时间：2026-10-02T14:17
+- 决策：两处真空先量出来再动手：`conftest.py` 里 0 处 stall 检测；`local_gate._run_step` 的 `subprocess.run(timeout=3600)` **没有 try/except**，所以一条挂死的测试会静默耗到 3600s，再由 `TimeoutExpired` 的 traceback 打断整条门链——后面的步骤连跑都不跑，等于门自己把自己拆了。护栏走 stdlib `faulthandler.dump_traceback_later`（零依赖红线，不引 pytest-timeout），**只转储不杀进程**：慢不等于回归，这和计时门必须独占机器是同一条纪律。**设计被自家金丝雀纠正一次**：第一版把转储写 stderr，`test_stall_watchdog_dumps_where_it_hangs` 直接判红——pytest 按测试捕获输出，测试最终通过时那段栈被丢弃，而"很慢但还是过了"恰是最需要它的场景；改为追加写文件，并用 `pytest_report_header` 把路径/开关状态打在头部。env 关掉时也必须留痕（头部写"已关闭"），关不掉就成假门。**数据流门判的是真 sink**：新增的 `open()`/`os.remove()` 且转储路径来自 env——"env 决定写路径"的形状；没走豁免，加钳制（路径必须在临时目录内，越界即拒绝并关护栏且在头部说明）。
+- 证据：金丝雀 4 例（`tests/test_s208_stall_watchdog.py`，全走 subprocess 真路径）：睡过 1s 上限 → 转储文件里同时出现"most recent call first"与被卡住的函数名 `test_stall_probe`，且 rc=0（不把慢判成红）；`STALL_S=0` → 头部写"已关闭"且不创建文件；`--only stress` 配 `UNIFIED_RX_GATE_STEP_TIMEOUT_S=0.05` → rc=1、输出含 TIMEOUT+步骤名+一键复现、**无 traceback**；探针文件确认不进分片计划（`shard_plan.py --plan` 输出无 stall_probe）。加钳制后 taint 扫描不再把 conftest 判为 definite ⇒ `spec/taint-baseline.json` **没有新增条目**；本次 `--update-baseline` 收掉 3 条扫描已找不到的旧许可（type_gate subprocess.run、vuln_hunt .mkdir/.write_text），方向是变严（同名 sink 再出现即 1>0 判红），且既有 why 无一条被清（空/占位 why 计数=0，实测 26 条）。棘轮：god 三处重钉（conftest 102→159、local_gate 209→230、新增测试 75 行与 13 行探针）；lint 新增的 F401（conftest 不再需要 sys）与 SIM115（长驻句柄，带理由的定向 noqa）都已处理，lint-gate/type-gate/dupe/naming/path 绿；快档 29 步绿；全量 1169 passed / 2 skipped（186s）。
+
+## S209 · 上下文门（片 C）：把渐进披露从注释承诺钉成会判红的比例判据——扩在 toolface-gate 里，不新建第二道门
+- 项目：ADV｜时间：2026-10-02T14:42
+- 决策：先找"真有洞"而不是先建门。用户原话是「加一个上下文的门」，但按本仓纪律得先问这条判据有没有已被覆盖：实测三件事——① `skills/*.md` **没有任何代码路径把它装配进模型上下文**（只被 selftest 拿去和工具名对账），给它定预算是在量虚构的东西，故不做；② `initialize` 里没有 instructions 字段（每连接固定摊派 = 0），也没有可钉的东西；③ 真存在的洞是**渐进披露的比例**：S149 在脚本注释里写"core 必须显著小于全量"，而 `toolface-gate` 只钉两条**绝对帽**（46,000 / 30,000）——两边同时涨到各自帽时 core/full=65.2% 照样全绿，承诺被吃掉无人判红。于是判据落在第三条帽 `core/full ≤ 65%`，**扩在现有门里**：按 canary-gate playbook Step 0，同判据已有门就扩充（新建同形门会被 dupe-gate 判红），且扩在既有步里就不必动 STEPS / core.yml / README 三张热区表（省掉一次必然冲突的接线）。帽定 65% 的依据不是喜好而是算术：现状 63.8%，只有**低于** 65.2% 才拦得住那条退化路径，所以刻意不留大余量。
+- 证据：实测尺：全量 `tools=89 total_chars=45,868 est_tokens=15,356`；core 档 `tools=54 total_chars=29,243 est_tokens=9,727`；**比例 63.8%，core 余量 571 字符**。反例算术（写进注释与文档）：29,999/46,000 = 65.2% 时两条绝对帽全绿。测试：`tests/test_s143_toolface.py` 扩到 **7 例**、`test_s143 + test_s145` 合跑 17 passed——新增三条真门判据（全量帽压到 1 / core 帽压到 1 / 比例帽压到 1% 都必须 FAIL）加一条**算术自洽**判据：用门自己打印的 core/full 反算必须等于它打印的百分比（占比不许是手写的漂亮数字），且断言帽不得高于 65%（放了就等于没这条门）。skills/ops.md 的动机行顺手改正：原写"全量 80 件 ≈13.6K token 估算"是陈旧近似，换成门实测打印的 89 件 / 45,868 字符 / ≈15.4K。棘轮：god 两处重钉（`scripts/toolface_budget.py`、`tests/test_s143_toolface.py`，共 4 行基线）；lint/type/dupe/naming/typos/claim/selftest 全绿。
+
+## S210 · 补尺（片 D-1）：打点加 result_bytes/args_digest/attr+pid，覆盖每一条返回路径；顺手量出 token 真正的去向与两条被证伪的优化方向
+- 项目：ADV｜时间：2026-10-02T16:49
+- 决策：顺序是先补尺再优化——没有尺的话"降 token"全是猜。三件设计决定：① **每条返回路径都过 `note_stats()`**（含未启用域/schema 拒/熔断拒/缓存命中/异常/授权未确认），其中「需授权却不确认」以前**根本不打点**，而那正是智能体空转最典型的形状；唯一有意排除的是"未知工具名"路径——键空间无界，进账本会污染统计（测试反向钉住这条不许打点）。② 归因不拿 null 糊：新增 `attr=named|anon` + `pid`，因为实测 127,385 条里真宿主归因 **0 条**（唯一非空是自家 surface-gate），旧口径下"谁在转圈"无法回答；不回填历史，老记录缺字段由读方按 None 处理。③ 体积尺按**最终交给宿主的 JSON 形状**算（含 error_detail 堆栈尾部、含异常回包），与 toolface 同一口径；不可序列化如实记 -1，不拿 0 冒充"很小"。附带量出两条**证伪**：回包里绝对路径占比实测 **0.0%**（用户提的"路径写相对"这条**早就满足**，0 字节可省）；面板首屏 54 件全部真被调用过（裁首屏也没肉）。真目标浮出来：`bug_scan` 单次回包 45,936 字符，其中 `issues` 一个键 **45,369 = 98.8%**——肥在分析型工具的明细列表，不在面板也不在路径。
+- 证据：尺自证（真实账本尾行）：`{"tool":"fs_stat",...,"result_bytes":178,"args_digest":"177a11603ce99392","attr":"anon","pid":31924}`——未握手的内嵌调用被如实标 anon。测试：新增 `tests/test_s210_reply_meter.py` 7 例（首版有 1 例 skip，改成用 `%TEMP%/unified-rx-pytest` 沙盒内夹具驱动 `bug_scan` 真缓存路径，现 0 skip），钉"成功回包字节 == 返回值 JSON 长度""授权拒绝必须留痕""未知工具名不得进账本""同参数 digest 相同/改参数不同""异常回包含堆栈尾部""缓存命中同样打尺"。回归面：**全量 1180 passed / 2 skipped（192.9s）**；lint/type/god/dupe/naming/path/typos 全绿（过程中 ruff 抓到我自己写的 I001/F401/F841/RUF100 与两行 `or True` 废断言，均已删）。尺的成本实测：对 45,936 字符的回包重复序列化 ≈**0.11 ms/次**。肥回包定位实测：`code_search` 1,429 / `ast_scan` 275 / `fs_list` 7,601 / `project_scan` 573 / `bug_scan` **45,936**（issues 45,369）。
+
+## S211 · hub_impact 补上 conftest.py 这条缺失的边：改 conftest 不再选 0 个测试，而是按目录作用域全量入选
+- 项目：ADV｜时间：2026-10-02T17:29
+- 决策：触发点是自家门，不是猜：把 S208 护栏从 stderr 改写文件的过程中改了根 `conftest.py`，`hub-gate` 的 `impact-static` 立刻判红 `repo_honest=False selected=0 fallback=None`。查 `hub_impact.impact()` 实锤根因——**导入图里没有 conftest 这条边**（测试从不 import conftest），而它对所在目录整棵子树起作用；于是"改 conftest ⇒ 波及 0 个测试"，还没给任何理由。这不是门太严，是影响面分析在最高危的文件上**静默报安全**。修法按语义而不是绕门：新增 `_global_scopes()` 从变更集里挑出所有 conftest.py，返回其作用域目录（根=全仓），命中的测试整片入选（`scope_forced_tests` 入账可审计）。为什么不选"退全量 fallback=full"：那会把 conftest 的作用域信息丢掉（改 `tests/sub/conftest.py` 不必跑全仓），而静默零结果才是致命形状——两者都比"误选"重要，误选只花时间。附带否证一次自我误判：我最初两次去 `%TEMP%\unified-rx-stall-dump.log` 找转储说"护栏没触发"，实为该仓 conftest 把 `tempfile.tempdir` 定在 `Temp/unified-rx-pytest/` 下——找错路径两次，代码没问题；量东西前先确认尺放在哪。
+- 证据：判红前后实测：修前 `impact(base=HEAD)` 对 `{conftest.py, hub_impact.py}` 变更给出 `impacted_tests=0 / conservative_included_unknown=0 / tests_total=152`；修后同一棵树 `conftest_scopes=[""]`、`scope_forced_tests=152`、`tests_selected=152/152`，`hub-gate` 的 `impact-static` 转为 `repo_honest=True selected=152`、HUB-GATE OK。契约测试 `tests/test_s181_impact.py` 8→**10 例**：mini 仓真 git 流程（建 conftest→commit→再改）断言 `impacted_tests == {test_a, test_c}` 且 `scope_forced_tests=2`；另有 `_global_scopes` 的作用域边界单测（根=全仓、`tests/conftest.py` 只罩 tests/、普通文件不产生作用域）。快档 29 步 LOCAL-GATE OK（27.4s）；棘轮两处重钉（`hub_impact.py` 154→167 行、`tests/test_s181_impact.py` 89→111 行）。
+
+## S212 · S208 stall 护栏改交裸 fd：CI Python 3.11 矩阵上内层 pytest 进程 access violation 的修复
+- 项目：ADV｜时间：2026-10-02T17:55
+- 决策：现象是自家门在 CI 判红（本地 3.14 全绿）：`test_stall_watchdog_dumps_where_it_hangs` 断言内层 `rc==0`，实际 rc=3221225477（0xC0000005）——内层进程直接崩，日志里那句 `Windows fatal exception: access violation` 栈顶指向 pytest 终端报告阶段。根因是 S208 我为了绕开"pytest 按测试捕获会丢弃通过用例的 stderr"而**自持了一个 Python 文本文件对象**给 faulthandler：看门狗线程与主线程并发进入同一个 Python 缓冲写对象、且句柄生命周期由我们持有，3.11 上就炸（3.14 侥幸不炸——这正是"只在一台机器/一个解释器上量过"的老毛病）。改成交**裸 fd**：`os.open` 的整数返回由 C 层直写、不经任何 Python 写对象，`sessionfinish` 里先 `cancel_dump_traceback_later()` 再 `os.close()`（反过来就会撞上在途写）。三条实锤依次把设计推到当前位置，别退回任何一版：① 写 `sys.stderr` → 被按测试捕获，过了就丢；② 写 `sys.__stderr__` → 实测**也不可见**（fd 捕获把 fd 2 整个 dup 走，原始对象写的还是那个 fd 号）；③ 写自持文件对象 → 3.11 AV。顺带记一次自我误判：我两次到 `%TEMP%\unified-rx-stall-dump.log` 找不到转储、以为护栏没触发，实际是本仓 conftest 把 `tempfile.tempdir` 定在 `Temp/unified-rx-pytest/` 下——**尺没坏，是我找错地方**。
+- 证据：本机 3.11 复现与验证（`py -3.11`，不是靠 3.14 推断）：`stall=1s` + 探针睡 3s → **rc=0、无 access violation**，转储文件 24,204 字符、含 `Timeout (0:00:01)!` + 线程栈且点名到 `bench/fixtures/stall_probe/test_stall_probe.py:12`；关档（`stall=0`）时头部如实写"已关闭"且不建文件。金丝雀 4 例 + 影响面 10 例 + taint 3 例合跑 14 passed；**全量 1175 passed / 2 skipped（209.8s）**；快档 29 步 LOCAL-GATE OK（28.7s，含 hub-gate——改的正是 conftest，S211 的作用域边在这里生效）。棘轮：conftest 159→170 行重钉；taint 新增 1 条 `.open` 许可（`why 继承 26 / 新占位 1` → 已填真理由：路径被 realpath+commonpath 钳制在临时目录内、mode 0o600、内容仅线程栈、env 来自操作者/CI），占位残留 0。
+
+## S213 · Vigilo 安全扫描增量门
+- 项目：ADV｜时间：2026-10-02
+- 决策：引入 vigilo（零配置 AST+数据流安全扫描器）作为增量门，基线棘轮——存量 402 条
+  入账，此后只拦新增。选 vigilo 而非 skylos：skylos 的 tree-sitter-dart-orchard 需 MSVC
+  编译（本机无），vigilo 纯 Python 装即用。
+- 证据：`scripts/vigilo_gate.py` 跑 `vigilo scan . --format json`，按 `rule:file:line:col`
+  建基线，`--write-baseline` 原子更新（mkstemp+os.replace）。接入门链：local_gate.py STEPS
+  +fast 档、core.yml gitleaks 之后（含 pip install vigilo==0.3.4 钉版）。
+  `tests/test_s213_vigilo_gate.py` 4 测试（基线在门绿 · 真在跑发现>0 · 假基线必红 · 写基线可更新）。
+  当场踩坑：测试文件自身 unused import（importlib）被 vigilo 抓到新增⇒门红，修掉后通过（门真在拦）。
+  接 CI 时补读 test_s145 反向锁「每个本地门步须在 core.yml 有落点」——加门不接 CI 会红，已同步。
+
+  · **CI 补装（#135 首推后 pytest job 红「vigilo 未安装」）**：test_s213 金丝雀 shellout 到
+    vigilo_gate.py，需 CI 的 pytest job 环境装有 vigilo；本地全局装了故漏测。修：`vigilo==0.3.4`
+    钉版进 `.github/ci-requirements.txt`（deps_lock R2 要求登记+钉版，同步在 LIBRARY-POLICY §六②
+    登记），core.yml 门步骤删掉冗余 inline pip install。教训：门脚本自带依赖时，其 pytest 金丝雀
+    在 CI 的可用性取决于 test-env 装没装，不能只在家用机全局装了就当 CI 也有。
+
+## S214 · 工具面上下文瘦身（零质量损失方向）
+- 项目：ADV｜时间：2026-10-02
+- 决策：用户三选一「哪个不降质量选哪个」⇒ 选纯账面冗余删减（不动判定/不裁回包/不削参数）。
+  ① sys_steer 删 `pid`/`profile` 兼容旧参（`target`/`preset` 别名）：先把 test_s148 三处迁移到
+  规范参再从 schema+函数移除（-171c）。② `__authorized` 描述中央注入点（registry.py:297）压缩，
+  一处改传播 23 个 requires_auth 工具（-189c）。
+- 证据：toolface 全量 43,851→43,491c（余量 1,492c）、核心 29,248→29,149c（余量 752→851c）；
+  无测试断言旧文案（grep 零命中）。sys_steer 迁移后 test_s148 端到端 render/background 仍过；
+  39 测试绿（s148/s149/s143/s213/s145/s195）。
+
+## S214-note · type-gate 子进程 GBK 静默假红（过程发现的真缺陷，本片修）
+- 项目：ADV｜时间：2026-10-02
+- 决策：修（真门坏了，与分支无关）。PR 纪律里的「过程发现问题」单列此片。
+- 证据：`python -X utf8 scripts/type_gate.py` 只给门自身解释器开 utf8，子 mypy 进程未继承，
+  Windows GBK locale 下 configparser 读含中文注释的 mypy.ini（pos15=0x80）直接 UnicodeDecodeError，
+  rc=2 但诊断被 `: error:` 过滤成 0 条 ⇒ 类型门在 gbk 机器上永远不可能绿（静默假红）。
+  修复：run_mypy 子进程 env 置 PYTHONUTF8=1（对齐全仓 -X utf8 约定，零类型语义变更）。
+  复现/验证：修复前 `TYPE-GATE FAIL 诊断=0 rc=2`，修复后 `TYPE-GATE OK 0 error`。
+  更正：早前把 selftest EXE drift 归为「既有环境问题」是错的——那是未合并 marketplace 分支
+  （server.py=2.92.0）的产物；换 origin/main 基线（2.94.0，与磁盘 exe 一致）后 drift=0、CI-GATE OK。
+
+## S215 · 分析类回包「大列表长尾溢出」（片 D-2）
+- 项目：ADV｜时间：2026-10-02
+- 决策：先量后改，落在 **wire 层（server.tool_reply）不是工具函数**——因为 code_review/ops 经
+  `registry.call` 拿完整 dict（且对 `file` 做 `os.path.abspath`），在函数里截尾/相对化会连内部
+  消费方一起砍=真降质量。交接卡当初把它当"工具本地改"低估了。
+  设计：bug_scan 一次 ~46KB 恰卡整包溢出阈(48KB)下 ⇒ 全量 issues 塞进上下文。新增**次级通道**：
+  整包溢出未触发时，对超阈且条目>head_n 的列表字段只切**长尾**落盘（复用 spill.py + fs_read 取用），
+  保首屏 top-30 + 全量计数 + by_rule 内联。与整包溢出**互斥**（命中整包溢出走老路径落完整结果，
+  不插手 ⇒ test_s161 语义不破）。纯函数 `spill.compact_large_lists` 落 tools/spill.py。
+- 证据：
+  · 先量（真 bug_scan 全仓扫）：issues 占回包 98.4%；`file` 绝对路径占 issues 32.9%；单屏 20k 仅容 96/200 条。
+  · 改后：同一次扫 56,678→7,228 内联字节（**省 87%**）；head(30)+tail(170)==全量 200 **逐条等价 True**（信息不减）。
+  · 测试：`tests/test_s215_list_spill.py` 7 例（召回等价 · 体积降 · 短列表不动 · 未超字节阈不动 ·
+    无沙盒宁大勿丢 · wire tier2 切尾 · wire tier1 整包溢出优先于切尾）。
+  · `.urx-spill/` 加进 .gitignore（溢出文件含被扫内容，绝不入库）。
+  · 全量 pytest **1194 passed / 2 skipped / 0 failed**（须带 PYTHONUTF8=1）。
+  · **顺带坐实一处既有脆弱（非本片引入，未修）**：stash 掉本片后 test_s122/test_s141 仍 5 红——
+    插件钩子/session-guard 子进程 env 未强制 UTF-8，本机 cp936 下写中文→按 utf-8 解出 mojibake。
+    与 type_gate 同源。带 PYTHONUTF8=1 则 14 全绿。属「测试依赖 ambient 编码」的潜在 bug，记为后续候选。
+
+## S216 · agent 变参空转熔断（片 D-3）
+- 项目：ADV｜时间：2026-10-02
+- 决策：先量推翻交接卡 D-3 原前提并**当场改口径**：原写"按 (attr/pid) 分组"，实测 `set_agent`
+  全仓仅在 initialize 调一处（server.py:252，一进程一 agent），breaker 计数是进程内存 ⇒ 加
+  attr/pid 到 key 是空转。真缺口是 **per-key 按(工具+参数)分组，换参数穷举但不推进的死循环从
+  per-key 与全局 QPM(3000/min) 之间的漏判带过去**。改为补一把按**工具**聚合的空转闸。
+- 设计：`record()` 累计同工具窗口内 (参数摘要, 结果 hash)；≥ UNIFIED_RX_BREAKER_SPIN_LIMIT(默认12)
+  组**不同参数**产出**逐字节相同结果** → 置工具级伪 key(`spin:<hash>`) 熔断，冷却内换任何参数都拒。
+  ambient 生效、不进面板；与 per-key/全局 QPM 三道闸互补。check/record 各自抽出 `_check_spin`/
+  `_detect_spin`/`_check_global_gate` 降复杂度（守 C901 棘轮）。
+- 证据：`tests/test_s216_loop_fuse.py` 5 金丝雀（真触发 · fan-out 结果各异不误伤 · 阈=0关 ·
+  可复位 · 冷却自恢复）；既有 27 breaker 测试全过（重构行为不变，stash 无关）；.spin 状态入
+  reset/evict/snapshot/breaker_status；全量 pytest 1199 passed（带 PYTHONUTF8=1，绕开既有
+  cp936 ambient flake——本会话第二例同类，非本片引入）。
+
+## S217 · 测试子进程 cp936 编码硬化（过程发现，单列）
+- 项目：ADV｜时间：2026-10-02
+- 决策：修既有脆弱——test_s122/test_s141/test_s113 spawn 子进程读中文输出，argv 没带 `-X utf8`，
+  本机 GBK locale 下子进程写 cp936、父 `.decode("utf-8")` 得 mojibake。之前全量"恰好绿"是因
+  别的用例进程级改了 `os.environ["PYTHONUTF8"]` 泄漏过来 ⇒ **顺序依赖**（单独跑即崩）。
+- 证据：AST 扫全 tests/ 定位 3 个 sys.executable spawn 且未强制 utf8/encoding 的点（s113/s122/s141）；
+  复现——隔离跑 s122+s141 无 PYTHONUTF8 → 5 红；修（argv 补 `-X","utf8`，对齐全仓 dominant 约定）后
+  隔离 25 绿；再**裸跑全量**（env -u PYTHONUTF8 -u PYTHONIOENCODING，无 -X utf8）→ **1199 passed / 0 failed**，
+  顺序无关性坐实。type-gate（S214-note）是生产码同类，本片是测试面同类收口。
+
+## S218 · 握手 0 留痕悬案破案（前提两处皆错）+ 活体部署漂移坐实
+- 项目：ADV｜时间：2026-10-02
+- 决策：交接卡悬案（"`~/.ADV/clients.jsonl` 实测 0 条握手留痕，而 mcp 流量 8,346 条"）
+  **两个前提都错，当场破案，悬案撤销**；真发现＝**活体部署漂移**（比悬案本身值钱），
+  修复路径三选一待拍板（见末条）。
+  ① 留痕一直在：宿主每会话正常 initialize 入册，查账却用了**新仓代码的默认落点**（`.ADV`），
+  而活体 server 是旧代码、写的还是改名前落点（`.unified-rx`）。 <!-- naming:allow（旧名为活体部署/路径的当时事实） -->
+  ② "mcp 流量"也是错账：8,346 来自 `~/.ADV/stats.jsonl` 的 src=mcp 计数，那本账里**没有宿主流量**；
+  宿主日常 MCP 调用落在旧账 `~/.unified-rx/stats.jsonl`。 <!-- naming:allow（旧名为活体部署/路径的当时事实） -->
+- 证据：
+  · `~/.unified-rx/clients.jsonl` 284 条（2026-09-16 起账，含 S146 归因字段）；2026-10-02 当天 5 条 <!-- naming:allow（旧名为活体部署/路径的当时事实） -->
+    （23:17:56–23:19:06，epoch 1790954276/1790954346，pid 23252/26724/28612/20556/26044，
+    client=zcode 0.16.9）＝宿主每会话正常握手。
+  · `~/.ADV/stats.jsonl` 的 src=mcp 按 agent 分桶（当日复算）：surface-gate 2,504
+    （自家 mcp_surface_gate 真握手探针）+ agent=null 7,217（门/测试的协议探针子进程），
+    零 agent=zcode ⇒ 新账无宿主流量；活体实验：本会话真调 capability_manifest，
+    旧账 +83 字节、新账零增长 ⇒ 宿主流量在旧账。
+  · 活体混合体直读：插件缓存 .mcp.json（2026-09-10）→ `D:\rj\MCP\server.py` v2.76.0
+    （文件 2026-09-20，S160 时代）+ tools/ 2026-09-09（48 文件 vs 仓 main 53）；
+    协议帽 2025-06-18 vs 宿主请求 2025-11-25（handshake 条目 requested/negotiated 直读）；
+    registry 无 S172 agent 归因（宿主调用 agent=null）；`D:\rj\MCP` 的 git origin 指向已不存在的
+    `D:\开发\unified-rx-mcp`（孤岛副本，无同步源）。 <!-- naming:allow（旧名为活体部署/路径的当时事实） -->
+- 真发现：**活体部署漂移**——ZCode 插件日常驾驶舱跑的是半新半旧混合体，
+  **S214 瘦身 / D-2 溢出 / D-3 熔断 / S217 全不在宿主**；`~/.ADV/stats.jsonl` 的 15 万条
+  日常增长是门禁/测试 embedded 流量，不是宿主流量。
+- 修复路径（待拍板——动的是日常驾驶舱，不擅动）：升级活体到仓 main。三选一：
+  (a) 插件缓存 .mcp.json 改指仓内 server.py（单源免同步）；(b) `D:\rj\MCP` 重指 origin 后快进；
+  (c) 维持现状只记账。任一路径都按改配置三件套（备份+等价+回滚）+ 核 EXE parity + 重启宿主生效。

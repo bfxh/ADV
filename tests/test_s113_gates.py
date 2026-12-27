@@ -31,7 +31,7 @@ import tools  # noqa: F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KNOWN_GROUPS = {"fs", "scan", "ide", "search", "guard", "learn", "ops",
-                "game", "engine", "attack", "appaudit", "meta", "metrics", "sys"}
+                "game", "engine", "attack", "appaudit", "meta", "metrics", "sys", "hub"}
 
 # 尺寸上限（超限先拆分再谈功能；上调需在 workflow.md 原则 8 写明理由）
 _MAX_TOOL_LINES = 900
@@ -54,9 +54,10 @@ def _groups():
 def test_readme_counts_match_registry():
     readme = _read("README.md")
     n = registry.tool_count()
-    pats = [r"\*\*当前 v[\d.]+（S\d+）\*\*：(\d+) 工具 / 14 域",
-            r"## 工具面（14 域 · (\d+) 工具）",
-            r"\*\*(\d+) 个组合工具 / 14 域\*\*"]
+    dom = len(_groups())
+    pats = [rf"\*\*当前 v[\d.]+（S\d+）\*\*：(\d+) 工具 / {dom} 域",
+            rf"## 工具面（{dom} 域 · (\d+) 工具）",
+            rf"\*\*(\d+) 个组合工具 / {dom} 域\*\*"]
     for pat in pats:
         m = re.search(pat, readme)
         assert m, f"README 缺少计数模式: {pat}"
@@ -66,8 +67,9 @@ def test_readme_counts_match_registry():
 def test_panorama_counts_match_registry():
     pan = _read("spec/PANORAMA.md")
     n = registry.tool_count()
-    m = re.search(r"\*\*工具面 (\d+)/14 组\*\*", pan)
-    assert m and int(m.group(1)) == n, f"PANORAMA 工具数不一致: {m and m.group(1)} != {n}"
+    m = re.search(r"\*\*工具面 (\d+)/(\d+) 组\*\*", pan)
+    assert m and int(m.group(1)) == n and int(m.group(2)) == len(_groups()), \
+        f"PANORAMA 工具/域数不一致: {m and m.groups()} != ({n}, {len(_groups())})"
     m2 = re.search(r"（selftest 口径）：(.+?)。", pan, re.DOTALL)
     assert m2, "PANORAMA 缺分组清单"
     pairs = dict(re.findall(r"(\w+)\((\d+)\)", m2.group(1)))
@@ -193,7 +195,7 @@ def test_no_stale_tool_count_assertions():
 def test_impact_check_runs_and_emits_json(tmp_path):
     """跨面检查器自检：能跑、末行是 JSON、六类面齐全。"""
     script = os.path.join(ROOT, "bench", "impact_check.py")
-    cp = subprocess.run([sys.executable, script, "tools/scan.py"],
+    cp = subprocess.run([sys.executable, "-X", "utf8", script, "tools/scan.py"],
                         capture_output=True, timeout=120, shell=False)
     out = (cp.stdout or b"").decode("utf-8", "replace").strip().splitlines()
     assert out, cp.stderr

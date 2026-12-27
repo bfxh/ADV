@@ -14,6 +14,9 @@ from . import (
     attack,  # noqa: F401,E402  # S7 默认化：攻击面工具随包常驻
     bevy,  # noqa: F401,E402
     breaker,  # noqa: F401,E402  # S122：工具熔断（同工具+参数重复超限即断）
+    cargoaudit,  # Rust 依赖安全审计（RustSec/cargo-audit 薄壳；__all__ 已导出）
+    cargomachete,  # Rust 未使用依赖检测（cargo-machete 薄壳；__all__ 已导出）
+    cargosemver,  # Rust API 兼容检查（cargo-semver-checks 薄壳；__all__ 已导出）
     code_review,  # noqa: F401,E402  # S127：评审域自 scan.py 拆出（上帝对象 P0）
     engine,  # noqa: F401,E402
     filescan,  # noqa: F401,E402  # S115：文件扫描（签名/熵/哈希，GPU 加速熵）
@@ -21,6 +24,7 @@ from . import (
     game,  # noqa: F401,E402
     gpu,  # noqa: F401,E402  # S114：GPU 计算支持（OpenCL/ctypes，零 pip 依赖）
     guard,  # noqa: F401,E402
+    hub,  # S176 平台域（管线/账本/触发；spec/HUB.md）——不挂 noqa：F401/E402 未启用，挂了撞 RUF100 门
     ide,  # noqa: F401,E402
     ide_autopilot,  # noqa: F401,E402  # S69：开发目录自动驾驶（启动自动体检+打开）
     ide_callgraph,  # noqa: F401,E402  # S125：真调用图（同 nameres 作用域引擎 + stitch）
@@ -55,6 +59,9 @@ __all__ = [
     "attack",
     "bevy",
     "breaker",
+    "cargoaudit",
+    "cargomachete",
+    "cargosemver",
     "code_review",
     "engine",
     "filescan",
@@ -62,6 +69,7 @@ __all__ = [
     "game",
     "gpu",
     "guard",
+    "hub",
     "ide",
     "ide_autopilot",
     "ide_callgraph",

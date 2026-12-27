@@ -6,7 +6,7 @@ on:
   pull_request:
   workflow_dispatch:
 
-# 最小权限：CI 只读仓库内容（本仓没有需要写权限的步骤）——与 RUST WL 仓同款纪律。
+# 最小权限：CI 只读仓库内容（本仓没有需要写权限的步骤）——与 RUST WL 仓同款纪律。  # naming:allow
 permissions:
   contents: read
 
@@ -82,6 +82,12 @@ jobs:
         shell: pwsh
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}\rust\target
+          # S199：CI 编出来的 exe **只用于跑测试**（不发布）⇒ 用"测试档"：关 fat LTO、放开 codegen-units。
+          # 实测（本机冷编译）：24s → 6s（4×）；判据 = 用快档 exe 跑全量 pytest：1049 passed / 2 skipped
+          # （与常规档**同一结果**）⇒ 行为等价。发布档 [profile.release] 的 lto="fat"/cgu=1 **原样保留**
+          # ——那是发布产物的体积/内联取舍，与 CI 无关（详见 spec/BUILD-SPEED.md）。
+          CARGO_PROFILE_RELEASE_LTO: "false"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
         run: |
           cargo build --release --manifest-path rust/Cargo.toml
           $dst = Join-Path $env:TEMP 'rx-rs-target\release'
@@ -92,6 +98,10 @@ jobs:
       # 先扫再建 target：秘密门禁的扫描面 = 干净工作树
       - name: Secrets gate（明文红线：critical/high 不得出测试区）
         run: python -X utf8 scripts/ci_secrets_gate.py
+
+      - name: Naming gate（命名纪律：主名 ADV 白名单外全专业；占位词/杂物/退役旧名）
+        # PhysArena 是测试场的合法主名，不进 --forbid；--forbid 里是 ADV 旧名与物理引擎（BSHSQ）的旧仓名
+        run: python -X utf8 scripts/naming_gate.py --forbid "RUST WL" --forbid "RUST-WL" --forbid unified-rx --allow-name unified-rx-rs --allow-name unified-rx-pytest  # naming:allow（退役旧名作为门参数传入）
 
       - name: Self-attack gate（S138：attack_cruise 判定必须 clean）
         run: python -X utf8 scripts/attack_gate.py
@@ -108,7 +118,35 @@ jobs:
       - name: Path gate（S162：符号链接/文件名卫生/≤1MB/越界写/软链接逃逸——与 key 门并列）
         run: python -X utf8 scripts/path_gate.py
 
-      - name: Deps-lock gate（S147：rust 依赖段恒空红线机器化）
+      # S188：架构守卫（声明式 import 禁向规则，spec/arch-rules.json；违规定位到行；fail-closed）。
+      # 规则必须是"今天已成立"的纪律（棘轮钉现状）；新增架构约束 = 加规则条目，不是加代码。
+      - name: Arch gate（架构守卫：分层禁向规则 × import 边）
+        run: python -X utf8 scripts/arch_gate.py
+
+      # S194：主张可复算门（spec/claim-checks.json：文档里的数字主张 ↔ 真值源）。
+      # 治的是"把当时的观察固化成文档事实"——README 的 71 工具 / 18 步曾长期陈旧。
+      - name: Claim gate（主张可复算：文档数字 ↔ 真值源）
+        run: python -X utf8 scripts/claim_gate.py
+
+      # S195：守卫判定金丝雀（spec/guard-corpus.json：判定形状逐项复算）。
+      # claim_gate 管文档数字、H2 管文件一致率；工具名误杀/静默消失/钳制被拆归这道门。
+      - name: Guard canary gate（守卫判定金丝雀：真值语料逐项复算）
+        run: python -X utf8 scripts/guard_gate.py
+
+      # S197：名字账（claim-gate 的名字版）——路由意图表/能力清单/README 工具面 ↔ 在册闭集。
+      - name: Name ledger gate（镜像面上的工具名不在册且无豁免即红）
+        run: python -X utf8 scripts/name_ledger_gate.py
+
+      # S198：测量锚账——bench 的仓外路径必须登记；detached 锚的 consumer 必走 ANCHOR-MISSING 出口。
+      - name: Bench anchor gate（量空气防线：锚登记表 ↔ bench 路径引用名实相符）
+        run: python -X utf8 scripts/bench_anchor_gate.py
+
+      # S200：交接卡账——会话交接从 session sqlite 搬进仓内账（spec/handoff.json）。
+      # ghost 轮次/ghost 锚=完整性红（--allow-stale 不豁免）；轮次滞后=节奏黄可显式放行。
+      - name: Handoff gate（交接卡账：卡轮次 ↔ ROUNDLOG、next 锚可达）
+        run: python -X utf8 scripts/handoff_gate.py
+
+      - name: Deps-lock gate（S147 加严：Cargo 恒空 / CI 依赖登记+钉版 / workflow 钉 sha）
         run: python -X utf8 scripts/deps_lock.py
 
       - name: Selftest hard gate（对账行从"提示"升为"退出码"）
@@ -178,6 +216,19 @@ jobs:
       - name: Gitleaks gate（凭据泄漏——业界规则库，零容忍）
         run: python -X utf8 scripts/gitleaks_gate.py
 
+      # S213：安全扫描增量门（vigilo AST+数据流）——补 secrets/gitleaks 之外的代码级
+      # 漏洞/正确性面（路径遍历/SQL 注入/未定义名/裸 open）。基线棘轮：存量 408 条入
+      # spec/vigilo-baseline.json，只拦新增。vigilo 钉版在 .github/ci-requirements.txt（缺则
+      # 脚本 sys.exit(2)，不静默降级）。
+      - name: Vigilo security gate（安全扫描增量——基线棘轮）
+        run: python -X utf8 scripts/vigilo_gate.py
+
+      # S176：平台层防骗判据门（spec/HUB.md §6.3）——平台跑 vs 直跑 parity、金丝雀三态
+      # （必绿/必红/含 SKIP 只算 green_with_skips）、账本链 + 篡改注入必红、复核计划真执行、
+      # 授权矩阵。判据先于平台：门红 = 平台当前不可信。
+      - name: Hub gate（平台层防骗判据）
+        run: python -X utf8 scripts/hub_gate.py
+
       # S173：质量-速度契约门——perf 提交必须带 EVIDENCE 行（对拍一致/行为变更+理由/
       # 基础设施 三选一，见 spec/CD-PLATFORM.md §三）。提速不得是质量的债务转移。
       - name: Quality pact gate（perf 提交必须带 EVIDENCE）
@@ -196,7 +247,7 @@ jobs:
 
       # S172：Rust 覆盖率棘轮（llvm-cov 只准升）。基线首次由本 job 取数（本地 windows-gnu
       # 无 profiler runtime / msvc 无 link.exe，测不了——coverage_gate.py 文档串有实测记录）。
-      # install-action 钉 SHA（test_s124 机器锁要求）；llvm-cov 版本 0.9.1（与 RUST-WL 同钉）。
+      # install-action 钉 SHA（test_s124 机器锁要求）；llvm-cov 版本 0.9.1（与 BSHSQ 同钉）。
       - name: Install cargo-llvm-cov 0.9.1
         uses: taiki-e/install-action@9983c65e42da123ff25d1f78505eb6de315aa172 # v2.87.20
         with:
@@ -261,6 +312,12 @@ jobs:
         shell: pwsh
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}\rust\target
+          # S199：CI 编出来的 exe **只用于跑测试**（不发布）⇒ 用"测试档"：关 fat LTO、放开 codegen-units。
+          # 实测（本机冷编译）：24s → 6s（4×）；判据 = 用快档 exe 跑全量 pytest：1049 passed / 2 skipped
+          # （与常规档**同一结果**）⇒ 行为等价。发布档 [profile.release] 的 lto="fat"/cgu=1 **原样保留**
+          # ——那是发布产物的体积/内联取舍，与 CI 无关（详见 spec/BUILD-SPEED.md）。
+          CARGO_PROFILE_RELEASE_LTO: "false"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
         run: |
           cargo build --release --manifest-path rust/Cargo.toml
           $dst = Join-Path $env:TEMP 'rx-rs-target\release'
@@ -277,10 +334,14 @@ jobs:
         shell: pwsh
         run: rustup component add rust-analyzer
 
-      - name: Full test suite（分片 ${{ matrix.shard }}/2）
+      - name: Full test suite（分片 ${{ matrix.shard }}/2 —— 按耗时权重 LPT 均衡）
         shell: bash
         run: |
-          files=$(python -c "import pathlib;fs=sorted(p.as_posix() for p in pathlib.Path('tests').glob('test_*.py'));i=${{ matrix.shard }}-1;print(' '.join(fs[i::2]))")
+          # S186：分片从"按文件名轮询"改为"按耗时权重 LPT"（实测旧法 256s vs 57s，4.5× 不均，
+          # 墙钟被最慢分片支配）。计划器带**覆盖等价断言**（并集=全部 test_*.py、无重复）——
+          # 丢测试即 exit 1；权重表缺失时回退中位数估（均衡略差但不丢覆盖）。
+          python -X utf8 scripts/shard_plan.py --verify 2
+          files=$(python -X utf8 scripts/shard_plan.py --plan 2 --shard ${{ matrix.shard }})
           echo "分片 ${{ matrix.shard }}/2：$(echo $files | wc -w) 个测试文件"
           python -X utf8 -m pytest -q $files
 
@@ -318,10 +379,13 @@ jobs:
       - name: cargo test（双绿纪律的 Rust 侧）
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}\rust\target
+          # S199：与本地门链同口径（debuginfo 不影响行为；CI 不需要调试信息 ⇒ 编得更快、产物更小）。
+          CARGO_PROFILE_DEV_DEBUG: "0"
         run: cargo test --manifest-path rust/Cargo.toml
       - name: cargo clippy（零告警红线）
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}\rust\target
+          CARGO_PROFILE_DEV_DEBUG: "0"
         run: cargo clippy --manifest-path rust/Cargo.toml -- -D warnings
 
   # ── ④ 高压语料（S163 补齐）：此前只在本地全门里跑。独立 job ⇒ 不占别人的墙钟；
@@ -364,6 +428,12 @@ jobs:
         shell: pwsh
         env:
           CARGO_TARGET_DIR: ${{ github.workspace }}\rust\target
+          # S199：CI 编出来的 exe **只用于跑测试**（不发布）⇒ 用"测试档"：关 fat LTO、放开 codegen-units。
+          # 实测（本机冷编译）：24s → 6s（4×）；判据 = 用快档 exe 跑全量 pytest：1049 passed / 2 skipped
+          # （与常规档**同一结果**）⇒ 行为等价。发布档 [profile.release] 的 lto="fat"/cgu=1 **原样保留**
+          # ——那是发布产物的体积/内联取舍，与 CI 无关（详见 spec/BUILD-SPEED.md）。
+          CARGO_PROFILE_RELEASE_LTO: "false"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
         run: |
           cargo build --release --manifest-path rust/Cargo.toml
           $dst = Join-Path $env:TEMP 'rx-rs-target\release'
@@ -400,7 +470,12 @@ jobs:
         run: cargo test --manifest-path rust/Cargo.toml
         env:
           CARGO_TARGET_DIR: ${{ runner.temp }}/rx-target
+          # S199：与本地门链同口径（debuginfo 只影响回溯质量，不影响行为）——CI 不需要调试信息。
+          CARGO_PROFILE_DEV_DEBUG: "0"
       - name: cargo build --release（linux 产物可构建）
         run: cargo build --release --manifest-path rust/Cargo.toml
         env:
           CARGO_TARGET_DIR: ${{ runner.temp }}/rx-target
+          # S199：这一步只验"linux 上编得出"，同样用测试档（关 fat LTO / 放开 cgu）。
+          CARGO_PROFILE_RELEASE_LTO: "false"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
