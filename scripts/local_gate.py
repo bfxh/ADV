@@ -56,6 +56,8 @@ STEPS = [
      "名字账门（路由意图表/能力清单/README 工具面 ↔ 在册闭集；不在册且无豁免即红）"),
     ("bench-anchor", [PY, "-X", "utf8", "scripts/bench_anchor_gate.py"], "fast",
      "测量锚账（bench 仓外路径全入账；present 必存在、detached 必走 ANCHOR-MISSING 出口）"),
+    ("handoff-gate", [PY, "-X", "utf8", "scripts/handoff_gate.py"], "fast",
+     "交接卡账（卡轮次/锚可达=完整性红，--allow-stale 不豁免；轮次滞后=节奏黄可放行）"),
     ("self-attack", [PY, "-X", "utf8", "scripts/attack_gate.py"], "fast", "自攻门（巡航 clean）"),
     ("data-flow",   [PY, "-X", "utf8", "scripts/taint_gate.py"], "fast", "数据流门（taint 基线）"),
     ("secrets-history", [PY, "-X", "utf8", "scripts/secrets_history.py"], "fast", "历史 diff 明文红线"),
@@ -88,6 +90,8 @@ STEPS = [
      "拼写门（typos 零容忍；豁免/排除见 _typos.toml）"),
     ("gitleaks-gate", [PY, "-X", "utf8", "scripts/gitleaks_gate.py"], "fast",
      "凭据泄漏门（gitleaks 业界规则库，零容忍；豁免见 .gitleaks.toml）"),
+    ("vigilo-gate", [PY, "-X", "utf8", "scripts/vigilo_gate.py"], "fast",
+     "安全扫描增量门（vigilo 基线棘轮：只拦新增发现；基线见 spec/vigilo-baseline.json）"),
     ("quality-pact",  [PY, "-X", "utf8", "scripts/quality_pact_gate.py"], "fast",
      "质量-速度契约（perf 提交必须带 EVIDENCE 行；CD-PLATFORM §三）"),
     ("coverage-gate", [PY, "-X", "utf8", "scripts/coverage_gate.py"], "coverage",
@@ -112,13 +116,34 @@ def _child_env(step_name):
     return env
 
 
+def _step_budget_s():
+    """单步时间预算：默认 3600s 沿用既有宽松口径（不许拿慢当回归）；env 可压小，
+    用于演练这条超时路径本身（S208 的金丝雀就这么触发）。"""
+    raw = (os.environ.get("UNIFIED_RX_GATE_STEP_TIMEOUT_S") or "").strip()
+    try:
+        val = float(raw) if raw else 3600.0
+    except ValueError:
+        val = 3600.0
+    return val if val > 0 else 3600.0
+
+
 def _run_step(name, argv, force_fail=None):
     if force_fail == name:
         return False, 0.0, f"[自检注入] UNIFIED_RX_GATE_FORCE_FAIL={name}"
     t0 = time.time()
-    cp = subprocess.run(argv, cwd=ROOT, env=_child_env(name), shell=False,
-                        capture_output=True, text=True, encoding="utf-8",
-                        errors="replace", timeout=3600)
+    budget = _step_budget_s()
+    try:
+        cp = subprocess.run(argv, cwd=ROOT, env=_child_env(name), shell=False,
+                            capture_output=True, text=True, encoding="utf-8",
+                            errors="replace", timeout=budget)
+    except subprocess.TimeoutExpired:
+        # S208：超时必须是**这一步判红**，不是让 TimeoutExpired 的 traceback 打断整条门链
+        # （实测原实现如此：一挂死就连后面几步都不跑了，等于把门自己拆掉）。
+        return False, time.time() - t0, (
+            f"TIMEOUT：步骤 {name} 超过预算 {budget:.0f}s 未返回，已终止该子进程。\n"
+            f"  复现：python -X utf8 scripts/local_gate.py --only {name}\n"
+            f"  卡在哪个测试：跑 pytest 时设 UNIFIED_RX_TEST_STALL_S（默认 180s），"
+            f"到点会转储全部线程栈（conftest 的 S208 护栏）。")
     out = (cp.stdout or "") + (("\n" + cp.stderr) if cp.stderr else "")
     return cp.returncode == 0, time.time() - t0, out
 
@@ -193,6 +218,11 @@ def main(argv):
     print(f"LOCAL-GATE {'OK' if not failed else 'FAIL'} steps={len(rows)} "
           f"skipped={skipped or '[]'} failed={failed} total={total:.1f}s")
     if failed:
+        # S199 防假绿三防：一键复现命令行（外层管道常把上文截掉）+ CI 下 ::error:: 注解
+        print(f"  复现：python -X utf8 scripts/local_gate.py --only {','.join(failed)}")
+        if os.environ.get("GITHUB_ACTIONS") == "1":
+            for n in failed:
+                print(f"::error::local-gate step failed: {n}（完整输出见落盘日志）")
         sys.exit(1)
     return 0
 

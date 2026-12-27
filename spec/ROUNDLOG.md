@@ -1852,3 +1852,230 @@ HEAD
   非本仓缺陷）；新增测试 34 例（s195×10 · s197×10 · s198×11 · test_v2×3）；变异自检
   两轮均抓到红（guard_gate 判据置空、name_ledger 比对置空）后还原。四片均未 commit
   （本仓常态）；README 步数 35/28/32 由 claim-gate 复算钉住。
+
+## S199 · 账本可达性（ghost 不可放行）+ 门链防假绿三防——并行会话两坑入宪
+- 项目：ADV｜时间：2026-09-30T22:30
+- 决策：并行长会话收编 PR 时连续踩到两类坑，全部变成机器判据：
+  ① **audit-ledger ghost**——rebase/force-push 抹掉历史后，账本 head 指向不存在的
+  commit，旧口径把它归"过期"、`--allow-stale` 一并放行（完整性问题被当节奏问题），
+  三个 CI 步同根因红。新判据：凡登记 head 的条目必须 `git cat-file -e` 可达，
+  ghost 走形状/对账硬红、**不随 --allow-stale 豁免**；早期无 head 条目祖父化不追溯。
+  ② **管道假绿/静默跳段**——`cmd | tail` 吞真退出码、`&&` 链把后半段静默跳过，
+  本 session 内两次实锤。local_gate 红步起打印一键复现行（`--only a,b` 逗号列），
+  CI 环境（GITHUB_ACTIONS=1）追加逐步 `::error::` 注解。
+  ③ 顺带修 worktree 兼容：secrets_history 的 dump 落 `ROOT/.git`——linked worktree 里
+  那是文件不是目录，直接崩；改 `rev-parse --absolute-git-dir` 取真实 gitdir，
+  落在根外时把**本次自有临时目录**（不给整个 gitdir 开口子）显式加进沙盒白名单。
+- 证据：`tests/test_s199_audit_reachability.py` 6 例——真仓绿（既有 7 条 head 全部可达，
+  前 2 条无 head 走祖父化）· 篡 head ⇒ rc1 点名"不可达"且 `--allow-stale` 仍红 ·
+  local_gate FORCE_FAIL 复现行与 `::error::` 注解各 1 例；ghost 根因实锤见 CI run
+  36725078316（gates+pytest 3 红同因，STALE 文案点名 ghost commit）。快档 28 步 +
+  全量 pytest 复跑见本 PR CI。
+## S200 · 交接卡门（handoff-gate）——「继续链」会话的交接上下文进仓内账：卡轮次↔ROUNDLOG、next 锚可达
+
+- 决策：zcode 会话 049206af 实锤——423 条消息的并行长会话全靠「继续」链推进，任务意图只活在
+  session sqlite/artifacts 里，第三方重建必须考古。新增 `spec/handoff.json`（round/as_of/branch/
+  now/next/open）+ `scripts/handoff_gate.py`，把「在做什么/下一步锚/未决账」变成仓内硬账，接进
+  local_gate 快档与 CI。判据分两级（沿用 audit-ledger 的 S199 口径）：**完整性红不可放行**——
+  ghost 轮次（卡 round 未在 ROUNDLOG 记账）、ghost 锚（next/open 里带路径分隔符的仓内锚不存在，
+  与 ghost commit 同罪）；**节奏黄可显式放行**——卡滞后 ROUNDLOG 最新轮 > MAX_BEHIND（默认 1），
+  `--allow-stale` 豁免。fail-closed：卡缺失/坏 JSON/缺字段/next 为空即红。金丝雀走 env 自带输入
+  （`UNIFIED_RX_HANDOFF{,_LOG,_ROOT,_MAX_BEHIND}`，同 S199 实测教训：靠仓内状态的金丝雀会假绿）。
+  卡内锚只许指**当次提交即可达**的文件——指向本 PR 新建路径会在合并前 CI 自判红（本片首稿就踩中，
+  已改为指既成事实）。
+- 证据：门接成快档第 29 步；`tests/test_s200_handoff_gate.py` 10 例（真仓绿 · 卡形状 ·
+  ghost 轮次/ghost 锚双向不可放行 · 裸文件名不算锚 · LAG 红可 --allow-stale · MAX_BEHIND env 可调 ·
+  缺失/坏 JSON/缺字段/空 next 四态 fail-closed）。
+- 未决账（本 session 分支清理实查，2026-10-02；含一处错判当场更正）：清理"已合并残余
+  分支"时发现——GitHub 标 MERGED 的 #93（cargo-machete）/#94（cargo-semver-checks），
+  其 head（1e03c16/47b2744）**不是当前 main（591 提交）的祖先**，三个薄壳工具
+  （cargo_audit/cargo_machete/cargo_semver_checks）也不在 main。首版把这事定性为
+  "历史重写、与 S199 ghost commit 同构"——**错了，点名撤回**：真因是 **stacked PR 链**
+  （#92 base=main 仍 OPEN ← #93 base=feat/cargo-audit ← #94 base=feat/cargo-machete），
+  MERGED 指并入栈内上游分支、不是 main。代码零丢失（远端 tip f3716b5/89b7fdf/47b2744
+  完好）。可用结论仍成立两条：① **分支删除判据 = `git merge-base --is-ancestor` /
+  `git cherry` 对当前 main；"PR MERGED" ≠ 已入 main**（stacked 链尤其如此）；
+  ② 「三条 cargo 分支是一整条链，#92 rebase 合并后三个工具会一起进 main」——**这条也错了，
+  2026-10-02 复测点名撤回（见 S201）**：栈底不会自动回灌，三工具齐的内容在 #93 head
+  （89b7fdf），不在 #92 head（f3716b5）。仍成立的结论：三条分支在落地片合入 main 前**不删**
+  （本轮所删 8 条均过 --merged 核实，无误删）。`fix/s195-guard-precision`（#113 CLOSED）
+  四条判据的进化版已经 21c20f8→#112 入 main，属可删草稿，待口令。wt-s95/
+  feat/deps-redline-strict 已按树级核证（磁盘整树与已合并 PR tip `git diff` 零差异）收掉。
+
+## S201 · cargo 薄壳工具落地范围复测：#92 head 只含 2 个工具、三工具齐在 #93 head——S200 未决账 ② 点名撤回
+- 项目：ADV｜时间：2026-10-02T08:23
+- 决策：触发点：#122 合并后照交接卡 next[0] 推进「#92 rebase 即三工具一起入 main」，实测坐实这条锚会把落地片引到只进 2 个工具的路径上，故先清账再动手。判据升级：stacked 链的**落地范围**不能靠祖先关系推——`--is-ancestor` 只证明「某提交的内容在该分支」，不证明下游分支后来的并入会回灌上游分支；范围要用 head 树的文件清单实测（`git ls-tree -r --name-only <tip> -- tools`）。据此定落地路径：从当前 main 切集成分支、按现行门口径（naming/lint/type/name-ledger/toolface/claim）重写三个工具的接线并随片补版本 bump + EXE 重建；三条 cargo 分支在合入前继续不删；用集成分支还是复用 #92/#93 待用户拍板。
+- 证据：2026-10-02 实测（origin/main=caacc89）：`git ls-tree -r --name-only f3716b5 -- tools` → cargoaudit.py + cargomachete.py（2 个，无 semver）；同法量 89b7fdf → audit + machete + cargosemver.py（3 个齐）；caacc89 的 tools/ 清单 grep cargo|semver|machete 零命中（三工具都不在 main）；`git merge-base --is-ancestor 89b7fdf f3716b5` 为假（NOT-ancestor）、`--is-ancestor 47b2744 89b7fdf` 为真（#94 只并进了 machete 分支）；`git rev-list --left-right --count` 对 origin/main → audit 93/3、machete 93/4。本片 handoff-gate / claim-gate / god-gate 绿，pre-commit 快档 29 步 LOCAL-GATE OK。
+- 附带（同片治根）：pre-push 全档首跑判红 1 例——`tests/test_s200_handoff_gate.py::test_real_repo_green`
+  把期望轮次钉成字面 `round=S200`，而「卡推进轮次」正是这张卡的正常用法，于是每次交接必红
+  （热区假红，与 C 片要治的「门步骤三表钉死数据」同族病）；改为从 `spec/handoff.json` 读 round
+  再比对，该文件 10 例全绿（god 棘轮随之重钉：`god-baseline.json` 仅此一条 143→145）。本片含这 1 处测试断言修正，无新增门步、无产品面改动，按 S199/S200
+  门片口径不 bump 版本。
+
+## S202 · 按 S201 判据清账：删 115 条内容已入 main 的远端旧分支，删除台账进仓内账（spec/branch-prune.json）
+- 项目：ADV｜时间：2026-10-02T09:45
+- 决策：分支堆积到 125 条，其中绝大多数 head 早已是 main 祖先——按 S200/S201 钉的判据（删除看 `git merge-base --is-ancestor` 对当前 main，PR 状态仅供参考）批量清掉。双重排除：① not-in-main 一律不删（cargo 三条是待落地的唯一副本、5 条有 OPEN PR、`ci/strict-and-parallel`/`fix/s195-guard-precision` 属待口令草稿）；② 有 OPEN PR 的 head 一律不删（删了牵连 PR）。台账以**文件**进仓（`spec/branch-prune.json`，记全 40 位 sha + 恢复命令 `git branch <name> <sha>`），核验在删除**之前**做完并落盘，符合「核验必须在删除前做完」的既有纪律。附带更正：本 session 早前口头报的「108 条」是眼估打印列表所得（混进了 `origin` 这个 HEAD 别名），实测为 **115 条**，按点名撤回口径更正。
+- 证据：删前逐条核 origin/* 124 条 + main：`--is-ancestor` 真 = 115、假 = 9；删除 push 走 pre-push 全档门，首跑被 typos 门拦下（台账首版记 7 位短 sha，其中两条的字母段被词典判成错词）⇒ **远端一条未删**，fail-closed 生效；改记全 40 位 sha 并按「生成物排除」原则把该台账加进 `_typos.toml` 的 extend-exclude（附理由）后放行。删后实测：`git ls-remote --heads origin | wc -l` = 10（main + 9 保留，算术 115+9+1=125 对账通过）；5 条 OPEN PR（#119/#96/#92/#91/#86）的 head 逐条 `ls-remote` 复查全在；本地同步删掉 2 条已合并分支（`git branch -d`，19dbe09/888ef4a）。
+
+## S203 · 清掉第二批 2 条草稿分支（not-in-main），并把「MERGED 但 head 不在 main」的成因分辨法升级入宪
+- 项目：ADV｜时间：2026-10-02T10:11
+- 决策：用户口令删 `ci/strict-and-parallel` 与 `fix/s195-guard-precision`。这**不是** S202 那批的同类：两条都非 main 祖先，`--is-ancestor` 判不了「有没有唯一副本」，`git cherry` 又只到补丁粒度（进化版改写必然不匹配）。故改做**内容级核证**：三点 diff 圈出提议面，再逐条在 main 里找落点。核出真机制——#84 是 **squash 合并**（合并提交 c9a7bd6 只有一个父 b81d426），squash 会让分支全部提交永久不成祖先，所以「MERGED + head 非祖先」有两种成因：squash（内容已入 main，正常形态）与 stacked 链（#93/#94，内容未必入）。S200 那条判据据此加限定：分辨看合并提交单父/双父，兜底一律内容级核证。删前另核一件事——两条的原始提交删后仍可从 `refs/pull/84|113/head` 取回（实测可达），所以删分支不等于丢历史。
+- 证据：实测：`git show origin/main:.github/workflows/core.yml` 里并发组键 `head_ref || ref_name` 在、pytest 矩阵 `python-version: [3.11, 3.14]` + `shard: [1, 2]` 在、gates job 有 `pip install -r .github/ci-requirements.txt` 且该文件含 `pytest==9.1.1`、"构建缓存"被 main 的 S165 定论注释否证（不缓存 86 MB rust target）；`origin/main:tools/guard.py` 含 `1 <= int(lineno) <= n`、`_SYM_CAP`/`_scan_symbols`、形态规则退役注记，`tests/test_s195_guard_gate.py` 四条反向金丝雀齐。删除：`git push origin --delete` 走 pre-push 全档门 LOCAL-GATE OK steps=33（108.2s）；本地 `git branch -D fix/s195-guard-precision`（原 ebd11fd）。删后 `git ls-remote --heads origin | wc -l` = 8（main + 7，7 条全有 OPEN PR）。台账 spec/branch-prune.json 加 drafts 栏并从 kept 移除，counts = 115 + 2 + 保留 7。
+
+## S204 · cargo 三薄壳工具落地 main（v2.93.0）——按 S201 实测的落地范围执行；工具面软帽走「先瘦身再记账抬帽」
+- 项目：ADV｜时间：2026-10-02T11:04
+- 决策：落地路径取 (a) 集成分支：内容用 stacked 链的完整 head（feat/cargo-machete 的 89b7fdf，三工具齐；S201 实测证明 #92 head 只有两个），先 `git merge-tree` 把冲突面量成 5 个热区文件再动；解法一律以当前 main 的实测尺重算（README 86→89 / PANORAMA attack(6)→(9) / 两处测试的工具数账），不取分支上的旧数。软帽按门自己给的合法两条路走：先挤掉三个新工具自己的描述冗词，余量记账抬帽 45000→46000——**core 档零增长是这次抬帽站得住的关键实测**（attack 不在 _CORE_GROUPS，实测仍 29248/30000、tools=54 不变，README「core 档 54 件」无需改）。
+- 证据：实测链：`git merge-tree --write-tree origin/main 89b7fdf` 冲突=5（README.md/god-baseline.json/spec/PANORAMA.md/tests/test_s127_split.py/tests/test_v2.py）；工具面 43851（合入前）→46030（原样合入，+2179）→**45873**（瘦身后），帽 46000 ⇒ TOOLFACE-GATE OK；`server.py --selftest`：tools=89 / SCHEMA_BAD 0 / EXE_TAG ok=11 drift=0 missing=0（本机 target-dir 即 %TEMP%\rx-rs-target，`cargo build --release` 22.5s 就地重建，`rx-fs.exe --version`=2.93.0）；claim-gate mismatch=0；新工具 23 例测试全过；name-ledger 在册=89；快档 29 步 LOCAL-GATE OK（24.4s）。**当场更正**：C 方案我口头预估能从新工具描述挤掉 ~600 字符，实测只挤出 **157**——三处描述再砍就要动「能力/诚实边界/需授权」这些存在理由本身，故抬帽幅度由预估的 +1.1% 变为实测的 **+2.2%（45000→46000）**，按实测定数而非按预估。
+
+## S205 · cargo stacked 链收尾：关 #92 留出处、删三条 feat/cargo-* 分支（第三批），远端 head 8→5
+- 项目：ADV｜时间：2026-10-02T12:15
+- 决策：两条（machete 89b7fdf / semver 47b2744）经 #126 后已是 main 祖先，按 S200 的祖先法直接删。`feat/cargo-audit`（f3716b5）**不是**祖先，走 S203 定的内容级核证：它与 main 只差 10 行、且过滤字符串字面行后功能面差 0 行——差的正是 S204 有意精简的 157 字符描述，故判"内容已入 main、prose 被有意压"，可删。#92 关闭并留出处指向 #126，免得下一个会话照旧账把它当待落地项（这张卡自己就错过一次：S200 的 next 锚写"#92 rebase 即三工具齐入"是错的，S201 已点名撤回）。
+- 证据：祖先核对：machete/semver IN-MAIN、audit not-in-main。内容核证：`git diff --numstat origin/feat/cargo-audit origin/main -- tools/cargoaudit.py` = +6 −7、`tools/cargomachete.py` = +4 −4；把差行按字符串字面过滤后**功能差 0 行**。删前实测 `refs/pull/92|93|94/head` 三条全可达（f3716b5 / 1e03c16 / 47b2744）。删除走 pre-push 全档门 LOCAL-GATE OK steps=33（95.8s）；`gh pr close 92` 后实测 state=CLOSED；`git ls-remote --heads` = 5（main + 4 条 OPEN PR：#119/#96/#91/#86）。**如实记一条覆盖缺口**：本地删掉的三条 tip 是落后于远端的旧值（dc63e4e/1e03c16/47b2744），远端真 tip 全记在 spec/branch-prune.json 第三批。
+
+## S206 · C 片据实测重定义：不建 gates 账与第二道门，改为把 tests/test_s145_gates.py 的漂移锁补成双向、期望集合改 ast 复算，并把 HARDENING 的停更步数登记进 claim-gate
+- 项目：ADV｜时间：2026-10-02T12:42
+- 决策：先实测再建门（playbook Step 0：同判据已有门就扩充，新建同形门会被 dupe-gate 判红）。实测发现 C 片原设想「三表数据化」的两表**早已存在**：① README 三个步数数字是 claim-gate 登记的 `steps:total/fast/full`（ast 从 STEPS 复算）；② `tests/test_s145_gates.py` 已锁「core.yml 出现的门脚本必须在门链里」。真缺口只有两个，遂改小：(a) **反向无锁**——本地加了门、CI 不跑，账面看不出来；(b) 该测试用**手抄的 22 名元组**当期望（实际 36 步），是 S201 刚治过的「钉字面值」同族病，新增 14 步根本不被它锁。另测出一处口径盲区：`pytest` 步在 CI 由 `shard_plan.py --plan` 展开、脚本名查不到，用名字子串蒙会既放过真漏报也凭空假绿，故改为显式登记表 `CI_INDIRECT` 并配一条**反假绿**用例（抹掉某步的 CI 落点必须点名到那一步；登记表填假 token 同样判不出绿）。收尾顺手补「同一主张只锁一半」：`spec/HARDENING.md` 的步数停在快门 14/全门 18（真值 29/33）且从未登记——改正数并把这条主张登记进 claim-gate，从此与 README 同尺复算。
+- 证据：STEPS 实量 36 条：fast 29 / full 4 / timing 2 / coverage 1（与 README「36 步、快档 29、全档 33」一致）。反向缺席只 1 条＝`pytest`（scripts/pytest_shards.py 在 core.yml 无同名串）⇒ 查明是间接落点而非真漏，登记 `CI_INDIRECT`；`core.yml 有而 STEPS 无 = 0`。三个变异自检：抹掉 core.yml 的 god_gate 行 → 反向锁点名 `[god-gate]`；本地抹掉 claim_gate.py → 正向锁抓到 `scripts/claim_gate.py`；`CI_INDIRECT[pytest]` 填假 token → 判定 False（登记表不是橡皮章）。mypy 首跑 3 条 `attr-defined`（ast.expr 未 isinstance 收窄），照 claim_gate.py 的写法收窄后 0 error；god 棘轮 `tests/test_s145_gates.py` 117→172 行、最长函数 15→20 行，按既定做法 `--write-baseline` 重钉（仅这两条变化）。测试 8 例 → **10 例**全绿；claim-gate claims 9 → **10** 绿；快档 29 步 LOCAL-GATE OK（25.2s）。
+
+## S207 · LSP 探测表 2 语言 → 23 语言 + 会话 LRU 上限（防多后端把宿主压穿）+ .txt/.log 的诚实边界；版本 v2.94.0
+- 项目：ADV｜时间：2026-10-02T13:39
+- 决策：用户要「至少 100 多个语言服务器」，但按本仓纪律先用真实语料定尺再决定数量：`git ls-files` 量出本仓是 json 462 / py 312 / rs 95 / md 60，D:\KF 全区 md 762 / json 136 / ts 3 / js 2、cs·gd·cpp 为 0——「100 种」里绝大多数在这台机器上永远不会命中。用户据此选「按实际需要收敛到 15-25」，落 **23 种**。落地形态是**探测表不是安装清单**：一台都不替用户装，未装如实 `detected=false` + 安装 hint（与 cargo_audit 同一纪律），装了自动点亮，零新依赖、不破零依赖红线。语言键按**服务器**而非扩展名（clangd 同管 .c/.h/.cpp，typescript-language-server 同管 .js/.ts），否则同一项目会为两个扩展名起两个进程。**不卡**这块客户端本来就有 TTL 回收/请求超时/崩溃降级，缺的是并发总量闸门：新增 `_MAX_SESSIONS=6` + LRU 淘汰（起新会话前停最久未用的），env 可按需调但有非法值退回默认不静默放大。工具面按用户选的「折进既有工具」：不新增 @tool，`ide_lsp` 描述由「（rust-analyzer/pylsp）」改为「（23 语言探测表·未装如实报）」——**净减 4 字符**，刚被 S204 逼紧的软帽因此不升反降。MD 走 markdown-language-server 探测；**TXT 明确不接**：纯文本没有语法/符号面就没有 LS 概念，`route()` 三态如实分叉（已接线 / 本就无 LS / 表未收录并给表规模与查法），不把「不支持」含糊过去。
+- 证据：真实尺：本仓 json 462 / py 312 / rs 95 / md 60 / jsonl 8 / yml 6 / toml 6 / txt 3；D:\KF（maxdepth 3）md 762 / json 136 / ts 3 / js 2 / cs·gd·cpp·h = 0；console/ 只有 1 个 html。表实测：`len(_LSP_SERVERS)=23`、扩展名映射 44 条、无扩展名 2 条（Dockerfile/Containerfile）、上限默认 6。**本机真探测到 6 种**：rust/python/json/html/css/typescript，余 17 种 `detected=false` 且各带 hint——账面 23 ≠ 可用 23，这条写在状态出口 `_surface` 里。客户端生命周期沿用既有 `_INIT_TIMEOUT=60`/`_REQ_TIMEOUT=45`/`_IDLE_TTL_S=600`/shutdown→3s→kill。测试：新增 `tests/test_s207_lsp_table.py` 5 例（表形状与 ghost 语言、route 三态、Dockerfile 命中、LRU 真淘汰且被淘汰进程确实 `alive()=False`、状态出口字段齐），走 fake_lsp_server 真子进程不 mock；**全量 pytest 1166 passed / 2 skipped（174.5s）**——其间 `test_s167_god_gate` 抓到我没重钉基线的真回归、`ruff` 抓到 `lsp_actions.py` 因改 route 而残留的 `F401 os`，都已修（lint 命中 435→433、规则 36→35）。god 棘轮三处重钉：lsp.py 516→644、lsp_actions.py 282→285、新测试 106 行（均 <800 行阈值）。selftest：tools=89 / SCHEMA_BAD 0 / EXE_TAG ok=11 drift=0（v2.94.0 重建 22.0s）；claim-gate claims=10 mismatch=0；快档 29 步 LOCAL-GATE OK（28.5s）。
+
+## S208 · 测试卡死护栏 + 门步超时干净判红：卡住的测试要留下现场，门不许被 traceback 打断
+- 项目：ADV｜时间：2026-10-02T14:17
+- 决策：两处真空先量出来再动手：`conftest.py` 里 0 处 stall 检测；`local_gate._run_step` 的 `subprocess.run(timeout=3600)` **没有 try/except**，所以一条挂死的测试会静默耗到 3600s，再由 `TimeoutExpired` 的 traceback 打断整条门链——后面的步骤连跑都不跑，等于门自己把自己拆了。护栏走 stdlib `faulthandler.dump_traceback_later`（零依赖红线，不引 pytest-timeout），**只转储不杀进程**：慢不等于回归，这和计时门必须独占机器是同一条纪律。**设计被自家金丝雀纠正一次**：第一版把转储写 stderr，`test_stall_watchdog_dumps_where_it_hangs` 直接判红——pytest 按测试捕获输出，测试最终通过时那段栈被丢弃，而"很慢但还是过了"恰是最需要它的场景；改为追加写文件，并用 `pytest_report_header` 把路径/开关状态打在头部。env 关掉时也必须留痕（头部写"已关闭"），关不掉就成假门。**数据流门判的是真 sink**：新增的 `open()`/`os.remove()` 且转储路径来自 env——"env 决定写路径"的形状；没走豁免，加钳制（路径必须在临时目录内，越界即拒绝并关护栏且在头部说明）。
+- 证据：金丝雀 4 例（`tests/test_s208_stall_watchdog.py`，全走 subprocess 真路径）：睡过 1s 上限 → 转储文件里同时出现"most recent call first"与被卡住的函数名 `test_stall_probe`，且 rc=0（不把慢判成红）；`STALL_S=0` → 头部写"已关闭"且不创建文件；`--only stress` 配 `UNIFIED_RX_GATE_STEP_TIMEOUT_S=0.05` → rc=1、输出含 TIMEOUT+步骤名+一键复现、**无 traceback**；探针文件确认不进分片计划（`shard_plan.py --plan` 输出无 stall_probe）。加钳制后 taint 扫描不再把 conftest 判为 definite ⇒ `spec/taint-baseline.json` **没有新增条目**；本次 `--update-baseline` 收掉 3 条扫描已找不到的旧许可（type_gate subprocess.run、vuln_hunt .mkdir/.write_text），方向是变严（同名 sink 再出现即 1>0 判红），且既有 why 无一条被清（空/占位 why 计数=0，实测 26 条）。棘轮：god 三处重钉（conftest 102→159、local_gate 209→230、新增测试 75 行与 13 行探针）；lint 新增的 F401（conftest 不再需要 sys）与 SIM115（长驻句柄，带理由的定向 noqa）都已处理，lint-gate/type-gate/dupe/naming/path 绿；快档 29 步绿；全量 1169 passed / 2 skipped（186s）。
+
+## S209 · 上下文门（片 C）：把渐进披露从注释承诺钉成会判红的比例判据——扩在 toolface-gate 里，不新建第二道门
+- 项目：ADV｜时间：2026-10-02T14:42
+- 决策：先找"真有洞"而不是先建门。用户原话是「加一个上下文的门」，但按本仓纪律得先问这条判据有没有已被覆盖：实测三件事——① `skills/*.md` **没有任何代码路径把它装配进模型上下文**（只被 selftest 拿去和工具名对账），给它定预算是在量虚构的东西，故不做；② `initialize` 里没有 instructions 字段（每连接固定摊派 = 0），也没有可钉的东西；③ 真存在的洞是**渐进披露的比例**：S149 在脚本注释里写"core 必须显著小于全量"，而 `toolface-gate` 只钉两条**绝对帽**（46,000 / 30,000）——两边同时涨到各自帽时 core/full=65.2% 照样全绿，承诺被吃掉无人判红。于是判据落在第三条帽 `core/full ≤ 65%`，**扩在现有门里**：按 canary-gate playbook Step 0，同判据已有门就扩充（新建同形门会被 dupe-gate 判红），且扩在既有步里就不必动 STEPS / core.yml / README 三张热区表（省掉一次必然冲突的接线）。帽定 65% 的依据不是喜好而是算术：现状 63.8%，只有**低于** 65.2% 才拦得住那条退化路径，所以刻意不留大余量。
+- 证据：实测尺：全量 `tools=89 total_chars=45,868 est_tokens=15,356`；core 档 `tools=54 total_chars=29,243 est_tokens=9,727`；**比例 63.8%，core 余量 571 字符**。反例算术（写进注释与文档）：29,999/46,000 = 65.2% 时两条绝对帽全绿。测试：`tests/test_s143_toolface.py` 扩到 **7 例**、`test_s143 + test_s145` 合跑 17 passed——新增三条真门判据（全量帽压到 1 / core 帽压到 1 / 比例帽压到 1% 都必须 FAIL）加一条**算术自洽**判据：用门自己打印的 core/full 反算必须等于它打印的百分比（占比不许是手写的漂亮数字），且断言帽不得高于 65%（放了就等于没这条门）。skills/ops.md 的动机行顺手改正：原写"全量 80 件 ≈13.6K token 估算"是陈旧近似，换成门实测打印的 89 件 / 45,868 字符 / ≈15.4K。棘轮：god 两处重钉（`scripts/toolface_budget.py`、`tests/test_s143_toolface.py`，共 4 行基线）；lint/type/dupe/naming/typos/claim/selftest 全绿。
+
+## S210 · 补尺（片 D-1）：打点加 result_bytes/args_digest/attr+pid，覆盖每一条返回路径；顺手量出 token 真正的去向与两条被证伪的优化方向
+- 项目：ADV｜时间：2026-10-02T16:49
+- 决策：顺序是先补尺再优化——没有尺的话"降 token"全是猜。三件设计决定：① **每条返回路径都过 `note_stats()`**（含未启用域/schema 拒/熔断拒/缓存命中/异常/授权未确认），其中「需授权却不确认」以前**根本不打点**，而那正是智能体空转最典型的形状；唯一有意排除的是"未知工具名"路径——键空间无界，进账本会污染统计（测试反向钉住这条不许打点）。② 归因不拿 null 糊：新增 `attr=named|anon` + `pid`，因为实测 127,385 条里真宿主归因 **0 条**（唯一非空是自家 surface-gate），旧口径下"谁在转圈"无法回答；不回填历史，老记录缺字段由读方按 None 处理。③ 体积尺按**最终交给宿主的 JSON 形状**算（含 error_detail 堆栈尾部、含异常回包），与 toolface 同一口径；不可序列化如实记 -1，不拿 0 冒充"很小"。附带量出两条**证伪**：回包里绝对路径占比实测 **0.0%**（用户提的"路径写相对"这条**早就满足**，0 字节可省）；面板首屏 54 件全部真被调用过（裁首屏也没肉）。真目标浮出来：`bug_scan` 单次回包 45,936 字符，其中 `issues` 一个键 **45,369 = 98.8%**——肥在分析型工具的明细列表，不在面板也不在路径。
+- 证据：尺自证（真实账本尾行）：`{"tool":"fs_stat",...,"result_bytes":178,"args_digest":"177a11603ce99392","attr":"anon","pid":31924}`——未握手的内嵌调用被如实标 anon。测试：新增 `tests/test_s210_reply_meter.py` 7 例（首版有 1 例 skip，改成用 `%TEMP%/unified-rx-pytest` 沙盒内夹具驱动 `bug_scan` 真缓存路径，现 0 skip），钉"成功回包字节 == 返回值 JSON 长度""授权拒绝必须留痕""未知工具名不得进账本""同参数 digest 相同/改参数不同""异常回包含堆栈尾部""缓存命中同样打尺"。回归面：**全量 1180 passed / 2 skipped（192.9s）**；lint/type/god/dupe/naming/path/typos 全绿（过程中 ruff 抓到我自己写的 I001/F401/F841/RUF100 与两行 `or True` 废断言，均已删）。尺的成本实测：对 45,936 字符的回包重复序列化 ≈**0.11 ms/次**。肥回包定位实测：`code_search` 1,429 / `ast_scan` 275 / `fs_list` 7,601 / `project_scan` 573 / `bug_scan` **45,936**（issues 45,369）。
+
+## S211 · hub_impact 补上 conftest.py 这条缺失的边：改 conftest 不再选 0 个测试，而是按目录作用域全量入选
+- 项目：ADV｜时间：2026-10-02T17:29
+- 决策：触发点是自家门，不是猜：把 S208 护栏从 stderr 改写文件的过程中改了根 `conftest.py`，`hub-gate` 的 `impact-static` 立刻判红 `repo_honest=False selected=0 fallback=None`。查 `hub_impact.impact()` 实锤根因——**导入图里没有 conftest 这条边**（测试从不 import conftest），而它对所在目录整棵子树起作用；于是"改 conftest ⇒ 波及 0 个测试"，还没给任何理由。这不是门太严，是影响面分析在最高危的文件上**静默报安全**。修法按语义而不是绕门：新增 `_global_scopes()` 从变更集里挑出所有 conftest.py，返回其作用域目录（根=全仓），命中的测试整片入选（`scope_forced_tests` 入账可审计）。为什么不选"退全量 fallback=full"：那会把 conftest 的作用域信息丢掉（改 `tests/sub/conftest.py` 不必跑全仓），而静默零结果才是致命形状——两者都比"误选"重要，误选只花时间。附带否证一次自我误判：我最初两次去 `%TEMP%\unified-rx-stall-dump.log` 找转储说"护栏没触发"，实为该仓 conftest 把 `tempfile.tempdir` 定在 `Temp/unified-rx-pytest/` 下——找错路径两次，代码没问题；量东西前先确认尺放在哪。
+- 证据：判红前后实测：修前 `impact(base=HEAD)` 对 `{conftest.py, hub_impact.py}` 变更给出 `impacted_tests=0 / conservative_included_unknown=0 / tests_total=152`；修后同一棵树 `conftest_scopes=[""]`、`scope_forced_tests=152`、`tests_selected=152/152`，`hub-gate` 的 `impact-static` 转为 `repo_honest=True selected=152`、HUB-GATE OK。契约测试 `tests/test_s181_impact.py` 8→**10 例**：mini 仓真 git 流程（建 conftest→commit→再改）断言 `impacted_tests == {test_a, test_c}` 且 `scope_forced_tests=2`；另有 `_global_scopes` 的作用域边界单测（根=全仓、`tests/conftest.py` 只罩 tests/、普通文件不产生作用域）。快档 29 步 LOCAL-GATE OK（27.4s）；棘轮两处重钉（`hub_impact.py` 154→167 行、`tests/test_s181_impact.py` 89→111 行）。
+
+## S212 · S208 stall 护栏改交裸 fd：CI Python 3.11 矩阵上内层 pytest 进程 access violation 的修复
+- 项目：ADV｜时间：2026-10-02T17:55
+- 决策：现象是自家门在 CI 判红（本地 3.14 全绿）：`test_stall_watchdog_dumps_where_it_hangs` 断言内层 `rc==0`，实际 rc=3221225477（0xC0000005）——内层进程直接崩，日志里那句 `Windows fatal exception: access violation` 栈顶指向 pytest 终端报告阶段。根因是 S208 我为了绕开"pytest 按测试捕获会丢弃通过用例的 stderr"而**自持了一个 Python 文本文件对象**给 faulthandler：看门狗线程与主线程并发进入同一个 Python 缓冲写对象、且句柄生命周期由我们持有，3.11 上就炸（3.14 侥幸不炸——这正是"只在一台机器/一个解释器上量过"的老毛病）。改成交**裸 fd**：`os.open` 的整数返回由 C 层直写、不经任何 Python 写对象，`sessionfinish` 里先 `cancel_dump_traceback_later()` 再 `os.close()`（反过来就会撞上在途写）。三条实锤依次把设计推到当前位置，别退回任何一版：① 写 `sys.stderr` → 被按测试捕获，过了就丢；② 写 `sys.__stderr__` → 实测**也不可见**（fd 捕获把 fd 2 整个 dup 走，原始对象写的还是那个 fd 号）；③ 写自持文件对象 → 3.11 AV。顺带记一次自我误判：我两次到 `%TEMP%\unified-rx-stall-dump.log` 找不到转储、以为护栏没触发，实际是本仓 conftest 把 `tempfile.tempdir` 定在 `Temp/unified-rx-pytest/` 下——**尺没坏，是我找错地方**。
+- 证据：本机 3.11 复现与验证（`py -3.11`，不是靠 3.14 推断）：`stall=1s` + 探针睡 3s → **rc=0、无 access violation**，转储文件 24,204 字符、含 `Timeout (0:00:01)!` + 线程栈且点名到 `bench/fixtures/stall_probe/test_stall_probe.py:12`；关档（`stall=0`）时头部如实写"已关闭"且不建文件。金丝雀 4 例 + 影响面 10 例 + taint 3 例合跑 14 passed；**全量 1175 passed / 2 skipped（209.8s）**；快档 29 步 LOCAL-GATE OK（28.7s，含 hub-gate——改的正是 conftest，S211 的作用域边在这里生效）。棘轮：conftest 159→170 行重钉；taint 新增 1 条 `.open` 许可（`why 继承 26 / 新占位 1` → 已填真理由：路径被 realpath+commonpath 钳制在临时目录内、mode 0o600、内容仅线程栈、env 来自操作者/CI），占位残留 0。
+
+## S213 · Vigilo 安全扫描增量门
+- 项目：ADV｜时间：2026-10-02
+- 决策：引入 vigilo（零配置 AST+数据流安全扫描器）作为增量门，基线棘轮——存量 402 条
+  入账，此后只拦新增。选 vigilo 而非 skylos：skylos 的 tree-sitter-dart-orchard 需 MSVC
+  编译（本机无），vigilo 纯 Python 装即用。
+- 证据：`scripts/vigilo_gate.py` 跑 `vigilo scan . --format json`，按 `rule:file:line:col`
+  建基线，`--write-baseline` 原子更新（mkstemp+os.replace）。接入门链：local_gate.py STEPS
+  +fast 档、core.yml gitleaks 之后（含 pip install vigilo==0.3.4 钉版）。
+  `tests/test_s213_vigilo_gate.py` 4 测试（基线在门绿 · 真在跑发现>0 · 假基线必红 · 写基线可更新）。
+  当场踩坑：测试文件自身 unused import（importlib）被 vigilo 抓到新增⇒门红，修掉后通过（门真在拦）。
+  接 CI 时补读 test_s145 反向锁「每个本地门步须在 core.yml 有落点」——加门不接 CI 会红，已同步。
+
+  · **CI 补装（#135 首推后 pytest job 红「vigilo 未安装」）**：test_s213 金丝雀 shellout 到
+    vigilo_gate.py，需 CI 的 pytest job 环境装有 vigilo；本地全局装了故漏测。修：`vigilo==0.3.4`
+    钉版进 `.github/ci-requirements.txt`（deps_lock R2 要求登记+钉版，同步在 LIBRARY-POLICY §六②
+    登记），core.yml 门步骤删掉冗余 inline pip install。教训：门脚本自带依赖时，其 pytest 金丝雀
+    在 CI 的可用性取决于 test-env 装没装，不能只在家用机全局装了就当 CI 也有。
+
+## S214 · 工具面上下文瘦身（零质量损失方向）
+- 项目：ADV｜时间：2026-10-02
+- 决策：用户三选一「哪个不降质量选哪个」⇒ 选纯账面冗余删减（不动判定/不裁回包/不削参数）。
+  ① sys_steer 删 `pid`/`profile` 兼容旧参（`target`/`preset` 别名）：先把 test_s148 三处迁移到
+  规范参再从 schema+函数移除（-171c）。② `__authorized` 描述中央注入点（registry.py:297）压缩，
+  一处改传播 23 个 requires_auth 工具（-189c）。
+- 证据：toolface 全量 43,851→43,491c（余量 1,492c）、核心 29,248→29,149c（余量 752→851c）；
+  无测试断言旧文案（grep 零命中）。sys_steer 迁移后 test_s148 端到端 render/background 仍过；
+  39 测试绿（s148/s149/s143/s213/s145/s195）。
+
+## S214-note · type-gate 子进程 GBK 静默假红（过程发现的真缺陷，本片修）
+- 项目：ADV｜时间：2026-10-02
+- 决策：修（真门坏了，与分支无关）。PR 纪律里的「过程发现问题」单列此片。
+- 证据：`python -X utf8 scripts/type_gate.py` 只给门自身解释器开 utf8，子 mypy 进程未继承，
+  Windows GBK locale 下 configparser 读含中文注释的 mypy.ini（pos15=0x80）直接 UnicodeDecodeError，
+  rc=2 但诊断被 `: error:` 过滤成 0 条 ⇒ 类型门在 gbk 机器上永远不可能绿（静默假红）。
+  修复：run_mypy 子进程 env 置 PYTHONUTF8=1（对齐全仓 -X utf8 约定，零类型语义变更）。
+  复现/验证：修复前 `TYPE-GATE FAIL 诊断=0 rc=2`，修复后 `TYPE-GATE OK 0 error`。
+  更正：早前把 selftest EXE drift 归为「既有环境问题」是错的——那是未合并 marketplace 分支
+  （server.py=2.92.0）的产物；换 origin/main 基线（2.94.0，与磁盘 exe 一致）后 drift=0、CI-GATE OK。
+
+## S215 · 分析类回包「大列表长尾溢出」（片 D-2）
+- 项目：ADV｜时间：2026-10-02
+- 决策：先量后改，落在 **wire 层（server.tool_reply）不是工具函数**——因为 code_review/ops 经
+  `registry.call` 拿完整 dict（且对 `file` 做 `os.path.abspath`），在函数里截尾/相对化会连内部
+  消费方一起砍=真降质量。交接卡当初把它当"工具本地改"低估了。
+  设计：bug_scan 一次 ~46KB 恰卡整包溢出阈(48KB)下 ⇒ 全量 issues 塞进上下文。新增**次级通道**：
+  整包溢出未触发时，对超阈且条目>head_n 的列表字段只切**长尾**落盘（复用 spill.py + fs_read 取用），
+  保首屏 top-30 + 全量计数 + by_rule 内联。与整包溢出**互斥**（命中整包溢出走老路径落完整结果，
+  不插手 ⇒ test_s161 语义不破）。纯函数 `spill.compact_large_lists` 落 tools/spill.py。
+- 证据：
+  · 先量（真 bug_scan 全仓扫）：issues 占回包 98.4%；`file` 绝对路径占 issues 32.9%；单屏 20k 仅容 96/200 条。
+  · 改后：同一次扫 56,678→7,228 内联字节（**省 87%**）；head(30)+tail(170)==全量 200 **逐条等价 True**（信息不减）。
+  · 测试：`tests/test_s215_list_spill.py` 7 例（召回等价 · 体积降 · 短列表不动 · 未超字节阈不动 ·
+    无沙盒宁大勿丢 · wire tier2 切尾 · wire tier1 整包溢出优先于切尾）。
+  · `.urx-spill/` 加进 .gitignore（溢出文件含被扫内容，绝不入库）。
+  · 全量 pytest **1194 passed / 2 skipped / 0 failed**（须带 PYTHONUTF8=1）。
+  · **顺带坐实一处既有脆弱（非本片引入，未修）**：stash 掉本片后 test_s122/test_s141 仍 5 红——
+    插件钩子/session-guard 子进程 env 未强制 UTF-8，本机 cp936 下写中文→按 utf-8 解出 mojibake。
+    与 type_gate 同源。带 PYTHONUTF8=1 则 14 全绿。属「测试依赖 ambient 编码」的潜在 bug，记为后续候选。
+
+## S216 · agent 变参空转熔断（片 D-3）
+- 项目：ADV｜时间：2026-10-02
+- 决策：先量推翻交接卡 D-3 原前提并**当场改口径**：原写"按 (attr/pid) 分组"，实测 `set_agent`
+  全仓仅在 initialize 调一处（server.py:252，一进程一 agent），breaker 计数是进程内存 ⇒ 加
+  attr/pid 到 key 是空转。真缺口是 **per-key 按(工具+参数)分组，换参数穷举但不推进的死循环从
+  per-key 与全局 QPM(3000/min) 之间的漏判带过去**。改为补一把按**工具**聚合的空转闸。
+- 设计：`record()` 累计同工具窗口内 (参数摘要, 结果 hash)；≥ UNIFIED_RX_BREAKER_SPIN_LIMIT(默认12)
+  组**不同参数**产出**逐字节相同结果** → 置工具级伪 key(`spin:<hash>`) 熔断，冷却内换任何参数都拒。
+  ambient 生效、不进面板；与 per-key/全局 QPM 三道闸互补。check/record 各自抽出 `_check_spin`/
+  `_detect_spin`/`_check_global_gate` 降复杂度（守 C901 棘轮）。
+- 证据：`tests/test_s216_loop_fuse.py` 5 金丝雀（真触发 · fan-out 结果各异不误伤 · 阈=0关 ·
+  可复位 · 冷却自恢复）；既有 27 breaker 测试全过（重构行为不变，stash 无关）；.spin 状态入
+  reset/evict/snapshot/breaker_status；全量 pytest 1199 passed（带 PYTHONUTF8=1，绕开既有
+  cp936 ambient flake——本会话第二例同类，非本片引入）。
+
+## S217 · 测试子进程 cp936 编码硬化（过程发现，单列）
+- 项目：ADV｜时间：2026-10-02
+- 决策：修既有脆弱——test_s122/test_s141/test_s113 spawn 子进程读中文输出，argv 没带 `-X utf8`，
+  本机 GBK locale 下子进程写 cp936、父 `.decode("utf-8")` 得 mojibake。之前全量"恰好绿"是因
+  别的用例进程级改了 `os.environ["PYTHONUTF8"]` 泄漏过来 ⇒ **顺序依赖**（单独跑即崩）。
+- 证据：AST 扫全 tests/ 定位 3 个 sys.executable spawn 且未强制 utf8/encoding 的点（s113/s122/s141）；
+  复现——隔离跑 s122+s141 无 PYTHONUTF8 → 5 红；修（argv 补 `-X","utf8`，对齐全仓 dominant 约定）后
+  隔离 25 绿；再**裸跑全量**（env -u PYTHONUTF8 -u PYTHONIOENCODING，无 -X utf8）→ **1199 passed / 0 failed**，
+  顺序无关性坐实。type-gate（S214-note）是生产码同类，本片是测试面同类收口。
+
+## S218 · 握手 0 留痕悬案破案（前提两处皆错）+ 活体部署漂移坐实
+- 项目：ADV｜时间：2026-10-02
+- 决策：交接卡悬案（"`~/.ADV/clients.jsonl` 实测 0 条握手留痕，而 mcp 流量 8,346 条"）
+  **两个前提都错，当场破案，悬案撤销**；真发现＝**活体部署漂移**（比悬案本身值钱），
+  修复路径三选一待拍板（见末条）。
+  ① 留痕一直在：宿主每会话正常 initialize 入册，查账却用了**新仓代码的默认落点**（`.ADV`），
+  而活体 server 是旧代码、写的还是改名前落点（`.unified-rx`）。 <!-- naming:allow（旧名为活体部署/路径的当时事实） -->
+  ② "mcp 流量"也是错账：8,346 来自 `~/.ADV/stats.jsonl` 的 src=mcp 计数，那本账里**没有宿主流量**；
+  宿主日常 MCP 调用落在旧账 `~/.unified-rx/stats.jsonl`。 <!-- naming:allow（旧名为活体部署/路径的当时事实） -->
+- 证据：
+  · `~/.unified-rx/clients.jsonl` 284 条（2026-09-16 起账，含 S146 归因字段）；2026-10-02 当天 5 条 <!-- naming:allow（旧名为活体部署/路径的当时事实） -->
+    （23:17:56–23:19:06，epoch 1790954276/1790954346，pid 23252/26724/28612/20556/26044，
+    client=zcode 0.16.9）＝宿主每会话正常握手。
+  · `~/.ADV/stats.jsonl` 的 src=mcp 按 agent 分桶（当日复算）：surface-gate 2,504
+    （自家 mcp_surface_gate 真握手探针）+ agent=null 7,217（门/测试的协议探针子进程），
+    零 agent=zcode ⇒ 新账无宿主流量；活体实验：本会话真调 capability_manifest，
+    旧账 +83 字节、新账零增长 ⇒ 宿主流量在旧账。
+  · 活体混合体直读：插件缓存 .mcp.json（2026-09-10）→ `D:\rj\MCP\server.py` v2.76.0
+    （文件 2026-09-20，S160 时代）+ tools/ 2026-09-09（48 文件 vs 仓 main 53）；
+    协议帽 2025-06-18 vs 宿主请求 2025-11-25（handshake 条目 requested/negotiated 直读）；
+    registry 无 S172 agent 归因（宿主调用 agent=null）；`D:\rj\MCP` 的 git origin 指向已不存在的
+    `D:\开发\unified-rx-mcp`（孤岛副本，无同步源）。 <!-- naming:allow（旧名为活体部署/路径的当时事实） -->
+- 真发现：**活体部署漂移**——ZCode 插件日常驾驶舱跑的是半新半旧混合体，
+  **S214 瘦身 / D-2 溢出 / D-3 熔断 / S217 全不在宿主**；`~/.ADV/stats.jsonl` 的 15 万条
+  日常增长是门禁/测试 embedded 流量，不是宿主流量。
+- 修复路径（待拍板——动的是日常驾驶舱，不擅动）：升级活体到仓 main。三选一：
+  (a) 插件缓存 .mcp.json 改指仓内 server.py（单源免同步）；(b) `D:\rj\MCP` 重指 origin 后快进；
+  (c) 维持现状只记账。任一路径都按改配置三件套（备份+等价+回滚）+ 核 EXE parity + 重启宿主生效。

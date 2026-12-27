@@ -1,0 +1,16 @@
+{
+  "_doc": "会话交接卡（S200，scripts/handoff_gate.py 消费）。为什么存在：并行长会话靠「继续」链接续，上下文藏在 session sqlite/artifacts 里——第三方（或下一个会话）重建意图只能考古。本卡把「在做什么/下一步锚/未决账」变成仓内账：ROUNDLOG 推进而卡不更新 ⇒ 门红；锚里写的仓内路径必须真实存在（ghost 锚与 ghost commit 同罪，不可放行）。字段：round=卡片代表的轮次（必须已在 ROUNDLOG 记账）；branch=当前工作分支（自由文本）；next/open 每条都要具体到文件/门/PR 号。",
+  "round": "S218",
+  "as_of": "2026-10-02",
+  "branch": "docs/handshake-ledger-resolved",
+  "now": "S218 破案（证据与旧名沿革全在 spec/ROUNDLOG.md S218 证据栏）：握手留痕一直在旧落点 clients.jsonl（284 条，宿主每会话 initialize 入册，2026-10-02 当天 5 条 zcode 0.16.9）；「0 留痕 vs 8346 流量」两前提皆错（查错落点 + 把门/测试探针当宿主流量）。真发现＝活体部署漂移：插件活体是半旧混合体，S214/D-2/D-3/S217 全不在宿主。",
+  "next": [
+    "活体部署漂移升级（S218 破案产物，待拍板）：ZCode 插件活体 = 旧部署副本的 server 脚本（rj 盘 MCP 目录，v2.76.0；S160 时代；协议帽 2025-06-18、宿主请求 2025-11-25 被降档；tools 2026-09-09 的 48 文件 vs 仓 main 53；tool_count 80 vs 89；副本 origin 指向已废弃旧仓路径成孤岛）——S214/D-2/D-3/S217 全不在宿主。三选一：(a) 插件 mcp 配置改指仓内 server 脚本；(b) 副本重指 origin 快进；(c) 维持现状。位置沿革与升级 runbook 全文见 spec/ROUNDLOG.md S218 修复路径栏（workspace 另有 2026-10-03 落盘的 runbook 与分诊报告）。动手须走改配置三件套（备份+等价+回滚）+ 核 EXE parity + 重启宿主生效",
+    "D-3 后续可选：变参空转目前要求『结果逐字节相同』，若循环里结果微变（如时间戳）会漏判——待有真实误漏数据再收紧（先量，别过早加规则）"
+  ],
+  "open": [
+    "分支删除判据（S200→S201→S203 三轮打磨）：① 祖先法 `git merge-base --is-ancestor` 对当前 main 只能判「内容是否可达」，不能反判「有唯一副本」——**squash 合并会让分支全部提交永久不成祖先**（#84 实证：合并提交 c9a7bd6 单父）；② 「MERGED 但不在 main」两种成因：squash（已入，正常）vs stacked 链（#93/#94，未必入），分辨看合并提交单/双父；③ 兜底一律内容级核证（三点 diff 圈提议面 → 在 main 逐条找落点）；④ **范围**看 head 树文件清单实测，不能由祖先关系推；⑤ 删前核 `refs/pull/N/head` 是否仍可达（删分支 ≠ 丢历史），有 OPEN PR 的 head 不删",
+    "版本头：main=**v2.94.0**（#129 落 LSP 探测表时按既定节奏 bump：server.py / rust/Cargo.toml / README 三处锁步 + 11 个 exe 重建，selftest EXE_TAG ok=11 drift=0、SCHEMA_BAD 0）；S206-S212 均为门禁/测试/尺强化片，按门片口径不 bump；工具面软帽 46000（实测 45873，core 档帽 30000 未动，另 S209 加了首屏占比帽 65%）",
+    "LSP 探测表的已知边界（别误读账面）：登记 23 种语言 ≠ 23 种可用——本机实测真探测到 6 种（rust/python/json/html/css/typescript），其余 17 种 detected=false 带安装 hint；TXT/LOG 故意不接；并存会话上限 6（UNIFIED_RX_LSP_MAX_SESSIONS），超出走 LRU 停旧进程。测试面 stall 护栏：UNIFIED_RX_TEST_STALL_S 默认 180 秒、0=关；转储默认落在 %TEMP%/unified-rx-pytest/stall-dump.log，且路径被钳制在临时目录内（越界即拒绝并关护栏——数据流门对 env 决定写路径判红后加的钳制，不是豁免）"
+  ]
+}
