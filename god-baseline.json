@@ -959,6 +959,11 @@
   "max_fn_lines": 15,
   "max_type_members": 0
  },
+ "tests/test_installerscan.py": {
+  "file_lines": 189,
+  "max_fn_lines": 10,
+  "max_type_members": 0
+ },
  "tests/test_lsp.py": {
   "file_lines": 97,
   "max_fn_lines": 14,
@@ -1635,12 +1640,12 @@
   "max_type_members": 0
  },
  "toolmeta.py": {
-  "file_lines": 154,
+  "file_lines": 155,
   "max_fn_lines": 3,
   "max_type_members": 0
  },
  "tools/__init__.py": {
-  "file_lines": 95,
+  "file_lines": 97,
   "max_fn_lines": 0,
   "max_type_members": 0
  },
@@ -1823,6 +1828,11 @@
   "file_lines": 249,
   "max_fn_lines": 48,
   "max_type_members": 0
+ },
+ "tools/installerscan.py": {
+  "file_lines": 425,
+  "max_fn_lines": 37,
+  "max_type_members": 1
  },
  "tools/learn.py": {
   "file_lines": 109,

@@ -28,6 +28,7 @@ TOOL_TITLES = {
     "file_scan": "文件签名与熵扫描",
     "near_dupes": "近似重复聚类",
     "secrets_hunt": "密钥泄漏扫描",
+    "installer_scan": "伪造安装包扫描",
     "cargo_audit": "Rust 依赖安全审计",
     "cargo_machete": "Rust 未使用依赖检测",
     "cargo_semver_checks": "Rust API 兼容检查",
