@@ -39,11 +39,29 @@ CARGO = shutil.which("cargo") or "cargo"
 # tests/test_s145_gates.py 锁：core.yml 里出现的门脚本必须都在这里）。
 STEPS = [
     ("secrets",     [PY, "-X", "utf8", "scripts/ci_secrets_gate.py"], "fast", "明文红线（key 门）"),
+    # PhysArena 是**测试场**的合法主名（不是退役旧名），不进 --forbid；
+    # --forbid 里是 ADV 自己的旧名与物理引擎（BSHSQ）的旧仓名，见下行参数。
+    ("naming-gate", [PY, "-X", "utf8", "scripts/naming_gate.py",
+                     "--forbid", "RUST WL", "--forbid", "RUST-WL", "--forbid", "unified-rx",  # naming:allow（退役旧名作为门参数传入）
+                     "--allow-name", "unified-rx-rs", "--allow-name", "unified-rx-pytest"],
+     "fast", "命名纪律门（占位词/杂物/退役旧名；主名 ADV 白名单外全专业）"),
     ("path-gate",   [PY, "-X", "utf8", "scripts/path_gate.py"], "fast", "路径门（符号链接/文件名卫生/越界写）"),
+    ("arch-gate",   [PY, "-X", "utf8", "scripts/arch_gate.py"], "fast",
+     "架构守卫（声明式 import 禁向规则；违规定位到行；规则文件 fail-closed）"),
+    ("claim-gate",  [PY, "-X", "utf8", "scripts/claim_gate.py"], "fast",
+     "主张可复算门（文档里的数字主张 ↔ 真值源；不一致/找不到即红）"),
+    ("guard-gate",  [PY, "-X", "utf8", "scripts/guard_gate.py"], "fast",
+     "守卫判定金丝雀（真值语料逐项复算：误杀复活/静默回归/钳制被拆即红；双沙盒口径）"),
+    ("name-ledger", [PY, "-X", "utf8", "scripts/name_ledger_gate.py"], "fast",
+     "名字账门（路由意图表/能力清单/README 工具面 ↔ 在册闭集；不在册且无豁免即红）"),
+    ("bench-anchor", [PY, "-X", "utf8", "scripts/bench_anchor_gate.py"], "fast",
+     "测量锚账（bench 仓外路径全入账；present 必存在、detached 必走 ANCHOR-MISSING 出口）"),
+    ("handoff-gate", [PY, "-X", "utf8", "scripts/handoff_gate.py"], "fast",
+     "交接卡账（卡轮次/锚可达=完整性红，--allow-stale 不豁免；轮次滞后=节奏黄可放行）"),
     ("self-attack", [PY, "-X", "utf8", "scripts/attack_gate.py"], "fast", "自攻门（巡航 clean）"),
     ("data-flow",   [PY, "-X", "utf8", "scripts/taint_gate.py"], "fast", "数据流门（taint 基线）"),
     ("secrets-history", [PY, "-X", "utf8", "scripts/secrets_history.py"], "fast", "历史 diff 明文红线"),
-    ("deps-lock",   [PY, "-X", "utf8", "scripts/deps_lock.py"], "fast", "依赖红线（Cargo 恒空）"),
+    ("deps-lock",   [PY, "-X", "utf8", "scripts/deps_lock.py"], "fast", "依赖/供应链红线（Cargo 恒空 / CI 依赖登记+钉版 / workflow 钉 sha）"),
     ("audit-freshness", [PY, "-X", "utf8", "scripts/audit_ledger.py"], "fast", "审计时效/账本对账"),
     ("toolface",    [PY, "-X", "utf8", "scripts/toolface_budget.py"], "fast", "工具面体量软帽"),
     ("tool-evals",  [PY, "-X", "utf8", "bench/tool_evals.py", "--check"], "fast", "任务级评测基线"),
@@ -54,6 +72,10 @@ STEPS = [
     ("perf-gate",   [PY, "-X", "utf8", "scripts/perf_gate.py"], "timing",
      "性能门：并行/串行比值（需独占机器：UNIFIED_RX_TIMING_GATES=1）"),
     ("mcp-surface", [PY, "-X", "utf8", "scripts/mcp_surface_gate.py"], "fast", "协议面门：真握手契约"),
+    ("shard-plan",  [PY, "-X", "utf8", "scripts/shard_plan.py", "--verify", "2"], "fast",
+     "分片计划（覆盖等价 + 预估均衡——分片改动不许丢测试）"),
+    ("hub-gate",    [PY, "-X", "utf8", "scripts/hub_gate.py"], "fast",
+     "平台层防骗判据（parity/金丝雀三态/链+篡改必红/复核计划真执行/授权矩阵）"),
     ("model-fit",   [PY, "-X", "utf8", "scripts/model_fit_gate.py"], "fast", "模型适配门（弱模型模拟 + 回包预算）"),
     ("selftest",    [PY, "-X", "utf8", "scripts/ci_gate.py"], "fast", "对账硬门（SCHEMA/EXE/VERSION）"),
     ("god-gate",    [PY, "-X", "utf8", "scripts/god_gate.py"], "fast",
@@ -74,11 +96,14 @@ STEPS = [
      "拼写门（typos 零容忍；豁免/排除见 _typos.toml）"),
     ("gitleaks-gate", [PY, "-X", "utf8", "scripts/gitleaks_gate.py"], "fast",
      "凭据泄漏门（gitleaks 业界规则库，零容忍；豁免见 .gitleaks.toml）"),
+    ("vigilo-gate", [PY, "-X", "utf8", "scripts/vigilo_gate.py"], "fast",
+     "安全扫描增量门（vigilo 基线棘轮：只拦新增发现；基线见 spec/vigilo-baseline.json）"),
     ("quality-pact",  [PY, "-X", "utf8", "scripts/quality_pact_gate.py"], "fast",
      "质量-速度契约（perf 提交必须带 EVIDENCE 行；CD-PLATFORM §三）"),
     ("coverage-gate", [PY, "-X", "utf8", "scripts/coverage_gate.py"], "coverage",
      "Rust 覆盖率棘轮（llvm-cov 只准升；本机测不了——见 UNIFIED_RX_COVERAGE_GATES=1）"),
-    ("pytest",      [PY, "-m", "pytest", "tests/", "-q"], "full", "全量测试"),
+    ("pytest",      [PY, "-X", "utf8", "scripts/pytest_shards.py", "--jobs", "4"],
+     "full", "全量测试（shard_plan 权重分片 × 4 进程并发；判据=覆盖等价+计数一致）"),
     # 归 full：逐门注入 ⇒ 每道门跑两遍（约 1–2 分钟），放进 pre-commit 会把每次提交拖慢；
     # CI 的 core.yml 显式跑它，pre-push（全门）也会跑。
     ("gate-probe",  [PY, "-X", "utf8", "scripts/gate_probe.py"], "full",
@@ -101,15 +126,62 @@ def _child_env(step_name):
     return env
 
 
+def _step_budget_s():
+    """单步时间预算：默认 3600s 沿用既有宽松口径（不许拿慢当回归）；env 可压小，
+    用于演练这条超时路径本身（S208 的金丝雀就这么触发）。"""
+    raw = (os.environ.get("UNIFIED_RX_GATE_STEP_TIMEOUT_S") or "").strip()
+    try:
+        val = float(raw) if raw else 3600.0
+    except ValueError:
+        val = 3600.0
+    return val if val > 0 else 3600.0
+
+
 def _run_step(name, argv, force_fail=None):
     if force_fail == name:
         return False, 0.0, f"[自检注入] UNIFIED_RX_GATE_FORCE_FAIL={name}"
     t0 = time.time()
-    cp = subprocess.run(argv, cwd=ROOT, env=_child_env(name), shell=False,
-                        capture_output=True, text=True, encoding="utf-8",
-                        errors="replace", timeout=3600)
+    budget = _step_budget_s()
+    try:
+        cp = subprocess.run(argv, cwd=ROOT, env=_child_env(name), shell=False,
+                            capture_output=True, text=True, encoding="utf-8",
+                            errors="replace", timeout=budget)
+    except subprocess.TimeoutExpired:
+        # S208：超时必须是**这一步判红**，不是让 TimeoutExpired 的 traceback 打断整条门链
+        # （实测原实现如此：一挂死就连后面几步都不跑了，等于把门自己拆掉）。
+        return False, time.time() - t0, (
+            f"TIMEOUT：步骤 {name} 超过预算 {budget:.0f}s 未返回，已终止该子进程。\n"
+            f"  复现：python -X utf8 scripts/local_gate.py --only {name}\n"
+            f"  卡在哪个测试：跑 pytest 时设 UNIFIED_RX_TEST_STALL_S（默认 180s），"
+            f"到点会转储全部线程栈（conftest 的 S208 护栏）。")
     out = (cp.stdout or "") + (("\n" + cp.stderr) if cp.stderr else "")
     return cp.returncode == 0, time.time() - t0, out
+
+
+def _skip_why(name, tier, want_fast, no_cargo, timing_ok, coverage_ok, only):
+    """返回 (动作, 说明)：动作 ∈ {"skip", "fail", "run"}——档位/选择器/工具链的跳过与硬失败。
+
+    顺序承重：计时/覆盖率档判定必须在 `--fast` 档位过滤**之前**（否则被档位静默吃掉，
+    `skipped` 里看不到——实测首版顺序反了，快档跑完 skipped=[] ⇒ 等于静默跳过）；
+    fast 过滤要放行**显式开档**的 tier（否则"开开关"被 --fast 静默吞掉，金丝雀会空过——
+    S172 补的洞）。skip 且 note 为 None = 纯过滤（不打印、不进 skipped）。
+    """
+    if tier == "timing" and not timing_ok:
+        return "skip", "计时档：需独占机器（设 UNIFIED_RX_TIMING_GATES=1，或交给 CI）"
+    if tier == "coverage" and not coverage_ok:
+        # 覆盖率档（S172）：llvm-cov 编译要 profiler runtime/link.exe——本机 gnu 无
+        # profiler、msvc 无 link ⇒ 测量在 CI；有 VS Build Tools 的机器可显式开。
+        return "skip", "覆盖率档：本机测量受限（设 UNIFIED_RX_COVERAGE_GATES=1，或交给 CI）"
+    explicit_on = (tier == "timing" and timing_ok) or (tier == "coverage" and coverage_ok)
+    if want_fast and tier != "fast" and not explicit_on:
+        return "skip", None
+    if only is not None and name not in only:
+        return "skip", None
+    if no_cargo and name in ("cargo-test", "clippy"):
+        return "skip", "--no-cargo（显式跳过，红线语义：不算双绿）"
+    if name in ("cargo-test", "clippy") and not shutil.which("cargo"):
+        return "fail", "cargo 不可用——不静默降级（--no-cargo 显式跳过）"
+    return "run", None
 
 
 def main(argv):
@@ -128,32 +200,11 @@ def main(argv):
     force_fail = os.environ.get("UNIFIED_RX_GATE_FORCE_FAIL")
     rows, failed, skipped = [], [], []
     for name, cmd, tier, why in STEPS:
-        # 计时档判定要在 `--fast` 档位过滤**之前**：否则被档位静默吃掉，`skipped` 里看不到
-        # （实测：首版顺序反了，快档跑完 skipped=[] ⇒ 等于静默跳过）。
-        if tier == "timing" and not timing_ok:
-            print(f"SKIP {name:12s} 计时档：需独占机器（设 UNIFIED_RX_TIMING_GATES=1，或交给 CI）")
-            skipped.append(name)
-            continue
-        if tier == "coverage" and not coverage_ok:
-            # 覆盖率档（S172）：llvm-cov 编译要 profiler runtime/link.exe——本机 gnu 无
-            # profiler、msvc 无 link ⇒ 测量在 CI；有 VS Build Tools 的机器可显式开。
-            print(f"SKIP {name:12s} 覆盖率档：本机测量受限（设 UNIFIED_RX_COVERAGE_GATES=1，"
-                  f"或交给 CI）")
-            skipped.append(name)
-            continue
-        # ⭐ fast 过滤要放行**显式开档**的 tier（timing/coverage）——否则"开开关"被
-        # --fast 静默吞掉（金丝雀会空过，S172 补的洞）
-        explicit_on = (tier == "timing" and timing_ok) or (tier == "coverage" and coverage_ok)
-        if want_fast and tier != "fast" and not explicit_on:
-            continue
-        if only is not None and name not in only:
-            continue
-        if no_cargo and name in ("cargo-test", "clippy"):
-            print(f"SKIP {name:12s} --no-cargo（显式跳过，红线语义：不算双绿）")
-            continue
-        if name in ("cargo-test", "clippy") and not shutil.which("cargo"):
-            print(f"FAIL {name:12s} cargo 不可用——不静默降级（--no-cargo 显式跳过）")
-            failed.append(name)
+        act, note = _skip_why(name, tier, want_fast, no_cargo, timing_ok, coverage_ok, only)
+        if act != "run":
+            if note:                       # 纯过滤（fast/only）不打印、不进 skipped
+                print(f"{'SKIP' if act == 'skip' else 'FAIL'} {name:12s} {note}")
+                (skipped if act == "skip" else failed).append(name)
             continue
         ok, secs, out = _run_step(name, cmd, force_fail)
         rows.append((name, ok, secs, why, out))
@@ -177,6 +228,11 @@ def main(argv):
     print(f"LOCAL-GATE {'OK' if not failed else 'FAIL'} steps={len(rows)} "
           f"skipped={skipped or '[]'} failed={failed} total={total:.1f}s")
     if failed:
+        # S199 防假绿三防：一键复现命令行（外层管道常把上文截掉）+ CI 下 ::error:: 注解
+        print(f"  复现：python -X utf8 scripts/local_gate.py --only {','.join(failed)}")
+        if os.environ.get("GITHUB_ACTIONS") == "1":
+            for n in failed:
+                print(f"::error::local-gate step failed: {n}（完整输出见落盘日志）")
         sys.exit(1)
     return 0
 

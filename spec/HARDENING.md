@@ -11,7 +11,7 @@
    配置、commit message、issue 里。真凭据只放环境变量或本机 config，且该 config
    不得位于任何 git 仓库内。
 2. **现状实锤（2026-09-14 盘点）**：
-   - 本仓（unified-rx-mcp）当前树 + 全部 git 历史（`git log --all -S` 对
+   - 本仓（ADV）当前树 + 全部 git 历史（`git log --all -S` 对
      config 值前缀实查）：**零真实凭据**；
    - Yan Agent 配置（`AppData/Roaming/yan-agent/YanData/config.json`）10 个
      secret 形字段**全在本机 AppData，向上无任何 .git——物理上进不了 GitHub**；
@@ -72,11 +72,13 @@
   push protection 兜底；改史治理走第 4 条泄漏响应顺序）。
 - **本地优先（S145，用户指令「把审核搞强点，不需要用 GitHub 和 Linux」；S147 再上强度）**：
   以上全部门禁已收敛为**一条本地命令** `python -X utf8 scripts/local_gate.py`
-  （快门 14 步秒级 / 全门 18 步含双测与 clippy），与 CI **同一套脚本**——CI 降格为
+  （快档 30 步秒级 / 全档 34 步含双测与 clippy），与 CI **同一套脚本**——CI 降格为
   镜像/备份通道，审核在本机（Windows + ZCode）即可完整跑完。`.githooks/`
   版本化钩子（pre-commit 快门、pre-push 全门）经 `git config core.hooksPath
-  .githooks` 一次安装；本地门与 CI 的**不漂移**由 tests/test_s145_gates.py 锁死
-  （core.yml 出现的门脚本必须在 local_gate 步骤里）；真门验证
+  .githooks` 一次安装；本地门与 CI 的**不漂移**由 tests/test_s145_gates.py **双向**锁死
+  （CI 出现的门脚本必须在 STEPS 里，**且** STEPS 每一步都必须在 CI 有落点——期望集合从
+  `local_gate.py` 源码 ast 复算，不再手抄名单；pytest/cargo 这类按脚本名查不到的间接项
+  走显式登记表 `CI_INDIRECT`，登记表造假也会被反假绿用例抓到）；真门验证
   （`UNIFIED_RX_GATE_FORCE_FAIL` 注入必红）入册。另：`taint_gate.py --update-baseline`
   曾把既有 why 全清成占位（实锤）——已修为按 (file,sink) 继承旧 why，只新条目落
   占位（记账动作不许销毁人工结论）。
@@ -109,7 +111,10 @@ CI 侧对应的自动化门 = **Self-attack gate**（`scripts/attack_gate.py`：
 | 复审二（S143 后） | TEMP/urx-audit-copy @4eae149 | sha256:426d0a37… | 57 | inconclusive | added=0；gone=2（均为已修的命令注入，对照的是修复前基线——S137 首轮报告留档） |
 | 复审三（S144 后） | TEMP/urx-audit-copy-s144 @6e1a837 | sha256:dc2b9a97… | 57 | inconclusive | **added=0；gone=0（零漂移）** |
 | 复审四（S169 函数级瘦身期） | MIMOSA `scan-2026-09-23T16-29-40.701Z-7f210a999686`（**扫描输出目录，非源码副本**；工作树直扫 @1a84f79） | sha256:0f92c279… | 58 | **none**（`verdictEffect=none`：静态面，未做运行时验证） | 条数 57→58；**待 triage**（未与上轮逐条比对） |
-
+| 复审五（BSHSQ/ADV 主名体系 + 命名纪律门期） | **ADV 自带扫描**（`bug_scan` + `std_check`；MIMOSA 本机不可用，工具面与复审四不同——**条数不可直接比对**）→ `%TEMP%/urx-audit-copy-2026-09-28/scan.json`（扫描输出，非源码副本；工作树直扫 @b5ae2ce） | sha256:ce1b8665… | 400 | inconclusive（本机无 MIMOSA，换用仓内自带扫描面；**未逐条 triage**） | 主名改名 66+49 文件 + naming-gate 接入期；扫描面 400 条待 triage |
+| 复审六（主张可复算/守卫精度/编译账期；S190-S199 合并后） | **MIMOSA deep**（本机可用；`static_only_no_runtime_execution`／`verdictEffect=none`）`scan-2026-09-30T13-45-52.517Z-49b9e47c918f`（扫描输出目录，非源码副本；工作树直扫 @22fe6ee；原记 @f74a2d2 系分支上被 amend 掉的提交，已修正） | sha256:7d861f5b… | 46 | inconclusive（**未逐条 triage**） | **抽样分诊三类**：①`path-traversal` 34 条集中在 `bench/` 与门禁脚手架（路径来自本机操作者/夹具，非不可信输入面）②知识库/文档**文本**命中（如 `vulnkb.py` 里描述 pickle/yaml 的文本）③已挂 `__authorized` 授权门的调试器语义（`ide_debug` 表达式求值）。条数 400→46 是**扫描面换了**（自带面 vs MIMOSA），不可直接比对 |
+| 复审七（D-2/D-3/S217/S218 栈期） | **MIMOSA deep**（static_only_no_runtime_execution／verdictEffect=none）`scan-2026-10-02T19-07-31.180Z-924ac30758a5`（扫描输出目录，非源码副本；工作树直扫 @c079e6c，含 D-2/D-3/S217 代码面） | sha256:d7c8996e… | 46 | inconclusive（**未逐条 triage**） | 族级粗分诊与复审六同分布：①`path-traversal` 34 条集中在 `bench/`（**含 manual_snaps 第三方语料快照本体被扫**）②知识库/文档**文本**命中（`vulnkb.py` 教材串）③`__authorized` 授权门语义（ide_debug）④`game.py` 127.0.0.1 本机 IPC；条数 46→46 同扫描面同分布；同轮另发现 **handoff-gate 锚检查被本机磁盘污染**（仓外绝对路径锚本地假绿/CI 真红，c079e6c 已改卡措辞，门本身修正待专片） |
+| 复审八（Rust 1.101 工具链升级后） | **ADV 自带 vuln_hunt**（副本 `D:\tmp\adv-audit-copy-20261228` @076fce6；本机无 MIMOSA）报告 `D:\tmp\adv-vuln-20261228.json` | sha256:fbe93e03… | 3 | issues（未逐条 triage；不宣称安全） | self_attack clean；taint 200 条（截断，bench 探针等）、secrets 29 命中（测试夹具/文档示例待复核）、audit 3 命中（文档示例私钥块）；扫描面与 MIMOSA 不同，条数不可直接比对 |
 **复审三记账（S144）**：副本 782 文件 / head=6e1a837（含 B3 注入前缀逻辑、
 `bench/tool_evals.py`、toolmeta 注入清单与 13 条瘦身描述）；深扫 10s；差量与
 上轮**完全一致**（57/57）——本轮回的改动面零新增零消失。运行状态照旧
