@@ -8,7 +8,7 @@
 > **库选型三问**（理念契合 > 版本前沿 > 省 token；本仓红线下的合法形态=探测薄壳，
 > 协助开发其他项目同此纪律——[spec/LIBRARY-POLICY.md](spec/LIBRARY-POLICY.md)）
 > 协作纪律：**一个 PR 一个功能**——过程发现的问题另开 PR 引用出处，依赖变更自成 PR 引用需求方，不搭车、不捆包（[spec/PR-DISCIPLINE.md](spec/PR-DISCIPLINE.md)）
-**当前 v2.94.0（S207）**：90 工具 / 15 域（core 档 54 件）；**平台层落地**——
+**当前 v2.94.0（S207）**：90 工具 / 15 域（core 档 55 件）；**平台层落地**——
 MCP 之外的第二协议通道（`server_web.py` + `console/`：团队网页面，与工具面**同一份能力层**）
 + **实时日志**（`/api/stream` SSE：**日志文件即总线**——跨进程且就是账上被哈希的那份；
 `read1` 真流式，判据"运行结束前可见"，实测 gap≈2 s）+ **防骗判据门**
@@ -83,7 +83,7 @@ shell=True→argv）；S125 `ide_callgraph` + CI 首绿（`SECRETS-GATE OK` / `C
 
 | | 旧 ADV | ADV（本仓） |
 |---|---|---|
-| 工具面 | 183（注入面 200+） | **90 个组合工具 / 15 域**（core 档 54 件） |
+| 工具面 | 183（注入面 200+） | **90 个组合工具 / 15 域**（core 档 55 件） |
 | server | 7462 行上帝文件 | 协议薄层 + tools/ 按域 |
 | 依赖 | mcp SDK + 多扩展 | **纯 stdlib 零依赖**（Rust 侧 `[dependencies]` 恒空） |
 | 写文件 | 授权剥离（写不了） | `__authorized` 直传，可控 |

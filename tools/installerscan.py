@@ -383,11 +383,10 @@ def _scan_one(path):
 
 
 @tool("installer_scan",
-      "伪造安装包扫描：数字签名（Authenticode：未签名/签后被改/吊销/过期/签名者≠自称厂商）"
-      "+ PE 版本资源（CompanyName/ProductName/FileVersion/OriginalFilename）"
-      "+ 文件名与来源启发式（破解/激活/keygen/双扩展名/MOTW）；"
-      "三档判定 signed-trusted/suspicious/likely-fake（+metadata-only）+ 逐条证据；"
-      "静态启发非保证——verdict 是线索不是结论，安装前人工确认",
+      "伪造安装包扫描：Authenticode 签名（未签/篡改/吊销/过期/厂商不符）"
+      "+ PE 版本资源 + 文件名/来源启发式（破解、keygen、双扩展名、MOTW）；"
+      "输出 signed-trusted/suspicious/likely-fake 三档及证据；"
+      "启发式非保证，安装前人工确认",
       "scan",
       {"type": "object",
        "properties": {

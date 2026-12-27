@@ -122,6 +122,7 @@
   "VIGILO-005:tests\\test_ide_fix.py:24:29",
   "VIGILO-005:tests\\test_ide_fix.py:35:10",
   "VIGILO-005:tests\\test_ide_fix.py:64:11",
+  "VIGILO-005:tests\\test_installerscan.py:166:9",
   "VIGILO-005:tests\\test_lsp.py:65:13",
   "VIGILO-005:tests\\test_lsp.py:72:11",
   "VIGILO-005:tests\\test_lsp.py:85:9",
@@ -221,6 +222,8 @@
   "VIGILO-005:tools\\ide_edit.py:294:21",
   "VIGILO-005:tools\\ide_riskrank.py:60:17",
   "VIGILO-005:tools\\impact.py:39:13",
+  "VIGILO-005:tools\\installerscan.py:233:13",
+  "VIGILO-005:tools\\installerscan.py:351:9",
   "VIGILO-005:tools\\learn.py:23:13",
   "VIGILO-005:tools\\learn.py:38:9",
   "VIGILO-005:tools\\lsp.py:246:18",
@@ -413,9 +416,9 @@
   "VIGILO-C04:bench\\unified_report.py:21:21",
   "VIGILO-C04:tools\\lsp.py:246:18"
  ],
- "count": 412,
+ "count": 415,
  "by_rule": {
-  "VIGILO-005": 234,
+  "VIGILO-005": 237,
   "VIGILO-001": 1,
   "VIGILO-006": 3,
   "VIGILO-003": 1,
