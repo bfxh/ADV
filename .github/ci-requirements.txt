@@ -1,4 +1,4 @@
-pytest==9.1.1
+pytest==9.2.0
 python-lsp-server==1.15.0
 jedi==0.20.1
 pyflakes==4.0.3
