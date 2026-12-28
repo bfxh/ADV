@@ -73,7 +73,7 @@ jobs:
 
       # ---- OSV-Scanner：开源漏洞数据库交叉验证 ----
       - name: OSV-Scanner 漏洞扫描（JSON）
-        uses: google/osv-scanner-action/osv-scanner-action@23f8850c0f6fc96b3324529b3f30665d63391634 # v2.2.2
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.2.2
         with:
           scan-args: |-
             --output=osv-results.json
@@ -128,7 +128,7 @@ jobs:
 
       # ---- TruffleHog：verified 密钥扫描（第二意见） ----
       - name: TruffleHog 密钥扫描（verified）
-        uses: trufflesecurity/trufflehog@e76dff8a7e57d6df0c60ad8cbf5d5cba505a8fc9 # v3.99.2
+        uses: trufflesecurity/trufflehog@3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47 # v3.101.0
         with:
           path: ./
           base: ${{ github.event.repository.default_branch }}
