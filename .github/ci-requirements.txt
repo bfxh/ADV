@@ -4,5 +4,5 @@ jedi==0.20.1
 pyflakes==4.0.3
 ruff==0.17.1
 mypy==2.4.0
-typos==1.51.1
+typos==1.53.0
 vigilo==0.3.4
